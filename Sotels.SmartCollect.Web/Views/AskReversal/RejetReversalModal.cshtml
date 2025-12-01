@@ -1,0 +1,125 @@
+﻿@model Sotels.SmartCollect.Web.Models.Reversal.ReversalRequestMd;
+@{
+    await Html.RenderPartialAsync("_ValidationScriptsPartial");
+};
+
+<div class="row">
+    <div class="col-md-4">
+        <form class="kt-form kt-form--label-right" id="docform">
+            @Html.AntiForgeryToken()
+            <div class="modal fade show" id="m_modal_1" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true" style="display: block;">
+                <div class="modal-dialog" role="document">
+                    <div class="modal-content">
+                        <div class="modal-header" style="background-color: #ec6374; color: white">
+                            <h5 class="modal-title" style=" color:white;font-size: 16px; font-weight: bold;" id="titleLabel">Rejet de reversement </h5>
+                            <div class="btn btn-sm btn-icon btn-active-color-white" onclick="CloseModal()">
+                                <!--begin::Svg Icon | path: icons/duotune/arrows/arr061.svg-->
+                                <span class="svg-icon svg-icon-1">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
+                                        <rect opacity="0.5" x="6" y="17.3137" width="16" height="2" rx="1" transform="rotate(-45 6 17.3137)" fill="black" />
+                                        <rect x="7.41422" y="6" width="16" height="2" rx="1" transform="rotate(45 7.41422 6)" fill="black" />
+                                    </svg>
+                                </span>
+                                <!--end::Svg Icon-->
+                            </div>
+                        </div>
+                        <div class="modal-body">
+                            @if (ViewBag.ErrorMsg != null)
+                            {
+                                <div style="background-color: white; color: red">@ViewBag.ErrorMsg</div>
+                            }
+                            else
+                            {
+                                <partial name="_rejetForm" model="Model" />
+                            }
+
+                        </div>
+                        <div class="modal-footer">
+
+                            @if (ViewBag.ErrorMsg == null)
+                            {
+                                <a id="submit" class="btn btn-success btn-sm btn btn-hover-scale me-5">
+                                    Enregistrer
+                                </a>
+                            }
+                            
+                            <a onclick="CloseModal()" class="btn btn-danger btn-sm btn btn-hover-scale me-5">
+                                <i class="fas fa-times fs-2 me-2"></i>Fermer
+                            </a>
+
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+
+
+<script src="~/lib/jquery-validation/dist/jquery.validate.min.js"></script>
+<script src="~/lib/jquery-validation-unobtrusive/jquery.validate.unobtrusive.min.js"></script>
+<script src="https://unpkg.com/sweetalert/dist/sweetalert.min.js"></script>
+
+<script type="text/javascript">
+
+    function CloseModal() {
+        $("#mymodal_activ").modal("hide");
+    }
+    $(document).ready(function () {
+
+        $('#submit').click(function (e) {
+
+            e.preventDefault();
+            var descript = $("#desid").val();
+            var isValid = true; 
+
+            if (!descript) {
+                $("#descriptError").text("Veuillez saisir le motif du rejet.");
+                isValid = false;
+            }
+            if (!isValid) {
+                return; // Ne pas continuer si des erreurs sont présentes
+            }
+
+            var form = $("#docform");
+            $("#submit").attr('disabled', true);
+            $("#chargeid").show();
+            $.ajax({
+                url: "@Url.Action("RejectReversal", "AskReversal")",
+                data: form.serialize(),
+                type: "POST",
+                success: function (result) {
+                    $("#chargeid").hide();
+                    if (!result.isSuccess) {
+                        $("#submit").attr('disabled', false);
+                        Swal.fire("", result.errorMessage, "error");
+                    }
+                    else {
+                        $("#mymodal_activ").modal("hide");
+                        Swal.fire("", "Cliquer pour fermer!", "success");
+                    }
+                },
+                error: function (xhr, status, error) {
+                    console.error(xhr);
+
+                    if (xhr.status == 0) {
+                        swal("Erreur !", "Network error", "error");
+                    }
+                    if (xhr.status == 400) {
+                        swal(error, xhr.responseText, "error");
+                    }
+                    else {
+                        var errorMessage = xhr.status + ': ' + xhr.statusText
+                        //swal(status, xhr.responseText, "error");
+                        swal("Erreur !", errorMessage, "error");
+
+                    }
+                }
+            }).always(function () {
+                // hideLoader("form .modal-dialog");
+            });
+        });
+
+    });
+</script>

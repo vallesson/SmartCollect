@@ -1,0 +1,199 @@
+﻿@model Collector
+
+<div>
+    <div class="kt-portlet__body">
+        <div class="form-group ">
+
+
+            <div class="form-group">
+                <div class="row">
+                    <div class="col-lg-6">
+                        <input type="hidden" asp-for="Collectorid" />
+                        <input type="hidden" asp-for="Collectorcode" />
+                        
+
+                        <label class="control-label" style="font-weight:bold">Région:</label><br />
+                      
+                        @if (Model.LocationidUserCurrent is Guid && Model.LocationidUserCurrent != Guid.Empty)
+                        {
+                            <select asp-for="Locationid" disabled="@ViewBag.DisabledLocation" id="comboboxLocationId"
+                                    class="form-select form-select-sm" data-control="select2" asp-items="ViewBag.Location">
+                                <option value="">Toutes les régions  </option>
+                            </select>
+                        }
+                        else
+                        {
+                            <select asp-for="Locationid" id="comboboxLocationId" class="form-select form-select-sm" data-control="select2" asp-items="ViewBag.Location">
+                                <option selected value="">Toutes les régions  </option>
+                            </select>
+                        }                       
+                      
+                        <br />
+                      
+                        <label class="control-label" style="font-weight:bold">Agence<b class="text-danger">*</b>:</label><br />
+                      
+                        @if (Model.AgencyidUserCurrent is Guid && Model.AgencyidUserCurrent != Guid.Empty)
+                        {
+                            <select disabled="@ViewBag.DisabledAgency" asp-for="Agencyid" id="comboboxAgencyId" class="form-select form-select-sm" data-control="select2" asp-items="ViewBag.Agencies">
+                                <option value="">Toutes les agences </option>
+                            </select>
+                            <input hidden asp-for="Agencyid" class="form-control" />
+                        }
+                        else
+                        {
+                            <select asp-for="Agencyid" id="comboboxAgencyId" class="form-select form-select-sm" data-control="select2" asp-items="ViewBag.Agencies">
+                                <option selected value=null>Toutes les agences </option>
+                            </select>
+                            <span asp-validation-for="Agencyid" class="text-danger"></span>
+                        }                        
+                        
+                        <br />
+                       
+                        <label class="control-label" style="font-weight:bold">Nom<b class="text-danger">*</b>:</label>
+                        <input asp-for="Contactpersonlastname" class="form-control btn-sm " id="contactpersonlastname" />
+                        <span asp-validation-for="Contactpersonlastname" class="text-danger"></span>
+                        <br />
+                        <label class="control-label" style="font-weight:bold">Prénom(s)<b class="text-danger">*</b>:</label>
+                        <input asp-for="Contactpersonfirstname" class="form-control btn-sm " id="contactpersonfirstname" />
+                        <span asp-validation-for="Contactpersonfirstname" class="text-danger"></span>
+                        <br />
+
+                        <label class="control-label" style="font-weight:bold">Sexe<b class="text-danger">*</b>:</label>
+                        <select id="gendid" asp-for="Gendercode" asp-items="ViewBag.Genders" class="form-select form-select-sm" data-control="select2">
+                            <option value=null selected disabled>Sélectionner</option>
+                            </select>
+                        <span asp-validation-for="Gendercode" class="text-danger"></span>
+
+                        <br />
+                        <label class="control-label" style="font-weight:bold">Localisation<b class="text-danger">*</b>:</label>
+                        <input asp-for="Localisation" class="form-control btn-sm " id="localisation" />
+                        <span asp-validation-for="Localisation" class="text-danger"></span>
+
+                        @*   <select asp-for="Nationnality" class="form-control btn-sm " id="countryid" asp-items="ViewBag.Nationalities">
+                        <option value=null selected disabled>Sélectionner</option>
+                        </select> *@
+
+                        <br />
+
+                        <label asp-for="Login" class="control-label" style="font-weight:bold">Identifiant<b class="text-danger">*</b>:</label>
+                        <input asp-for="Login" class="form-control btn-sm " id="login" />
+                        <span asp-validation-for="Login" class="text-danger"></span>
+                        <br />
+                        
+                    </div>
+
+                    <div class="col-lg-6">
+                       
+                        <div class="form-check form-switch form-check-custom form-check-solid me-10">
+                            <input asp-for="CommissioIsfix" class="form-check-input h-20px w-30px" id="commissioIsfix" />
+                            <label class="form-check-label" style="font-weight:bold" for="commissioIsfix">
+                                Commission fixe
+                            </label>
+                        </div>
+
+                        <br />
+                        <div id="displayCommissAmount">
+                            <label class="control-label" style="font-weight:bold">Montant commission<b class="text-danger">*</b>:</label>
+                            <input asp-for="CommissionAmount" class="form-control btn-sm " id="commissionAmount" oninput="this.value = this.value.replace(/[^0-9]/g, '').replace(/(\..*)\./g, '$1');" />
+                            <span asp-validation-for="CommissionAmount" class="text-danger"></span>
+                        </div>
+
+                        <div id="displayRateCommission">
+                        <label class="control-label" style="font-weight:bold">Taux Commission<b class="text-danger">*</b>:</label>
+                        <input asp-for="RateCommission" class="form-control btn-sm " id="rateCommission" oninput="this.value = this.value.replace(/[^0-9.]/g, '');" />
+                        @* <input asp-for="RateCommission" class="form-control btn-sm " id="rateCommission" oninput="this.value = this.value.replace(/[^0-9]/g, '').replace(/(\..*)\./g, '$1');" /> *@
+                            <span asp-validation-for="RateCommission" class="text-danger"></span>
+                        <br />
+                        </div>
+
+                        <label class="control-label" style="font-weight:bold">Mobile<b class="text-danger">*</b>:</label>
+                        <input asp-for="Tel1" oninput="this.value = this.value.replace(/[^0-9]/g, '').replace(/(\..*)\./g, '$1');" class="form-control  btn-sm " id="tel1" />
+                        <span asp-validation-for="Tel1" class="text-danger"></span>
+                        <br />
+                        <label class="control-label" style="font-weight:bold">Téléphone:</label>
+                        <input asp-for="Tel2" oninput="this.value = this.value.replace(/[^0-9]/g, '').replace(/(\..*)\./g, '$1');" class="form-control btn-sm " id="tel2" />
+                        <br />
+
+                        <label class="control-label" style="font-weight:bold">Email:</label>
+                        <input asp-for="Email" class="form-control btn-sm " id="email" />
+                        <span asp-validation-for="Email" class="text-danger"></span>
+                        <br />
+                        <label class="control-label" style="font-weight:bold">Montant maximal:</label>
+                        @*  <input asp-for="Maxallowedamountperday" class="form-control align-items-sm-start" /> *@
+                        <input asp-for="Maxallowedamountperday" type="text" class="form-control" min="1" id="amountid" oninput="this.value = this.value.replace(/[^0-9]/g, '').replace(/(\..*)\./g, '$1');" />
+                        <br />
+                       @*  <label asp-for="Isactive" class="control-label" style="font-weight:bold"></label>                  
+                        <span class="switch switch-outline switch-icon switch-primary">
+                            <label>
+                                <input type="checkbox" asp-for="Isactive" name="select" id="isactive" />
+                                <span></span>
+                            </label>
+                        </span> *@
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+<style>
+    .select2 {
+        width: 360px;
+    }
+</style>
+
+<script type="text/javascript">
+
+    //***** get agency by Location ***********************/
+    $("#comboboxLocationId").on('change', function () {
+        var Locationid = $('#comboboxLocationId option:selected').val();
+
+        $.ajax({
+            type: 'Get',
+            data: { Locationid: Locationid },
+            url: '@Url.Action("GetAgencyByLocation", "Location")',
+            success: function (result) {
+                var agency = '<option value=null>' + 'Toutes les agences' + '</option> ';
+                for (var i = 0; i < result.length; i++) {
+                    agency += '<option value="' + result[i].agencyid + '">' + result[i].name + '</ option> '
+                }
+                $('#comboboxAgencyId').html(agency);
+
+            }
+        })
+    });
+
+
+
+
+    $('#comboboxLocationId').select2({});
+    $('#comboboxAgencyId').select2({});
+
+
+    document.getElementById("displayCommissAmount").style.display = "none";
+    $("#commissioIsfix").on('change', function () {
+        document.getElementById("displayCommissAmount").style.display = "none";
+
+        if ($(this).is(':checked')) {
+           
+            document.getElementById("displayCommissAmount").style.display = "block";
+            document.getElementById("displayRateCommission").style.display = "none";
+           
+        } else {
+            document.getElementById("displayCommissAmount").style.display = "none";
+            document.getElementById("displayRateCommission").style.display = "block";
+        }
+
+    });
+
+
+
+
+
+    $('#gendid').select2({
+        placeholder: "Sélectionner",
+    });
+
+    
+
+</script>

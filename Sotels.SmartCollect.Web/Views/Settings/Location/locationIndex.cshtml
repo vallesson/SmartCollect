@@ -1,0 +1,435 @@
+﻿
+
+
+@{
+    ViewData["Title"] = "Régions";
+}
+
+
+<div id="mymodal" class="modal fade" tabindex="-1" role="dialog" aria-labelledby="appModalLabel" aria-hidden="true"></div>
+<div id="mymodalGameevent" class="modal  fade" role="dialog" aria-labelledby="appModalLabel" aria-hidden="true"></div>
+<div id="mymodalGameeventRunners" class="modal  fade" role="dialog" aria-labelledby="appModalLabel" aria-hidden="true"></div>
+
+<div class="modal fade" id="mydeletemodal" tabindex="-1" role="dialog" aria-labelledby="exampleModalCenterTitle" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="exampleModalLongTitle">Confirmation</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="alert alert-success" role="alert" id="success" style="display: none">
+                    <div class="alert-text">L'élément supprimez avec success !</div>
+                </div>
+                <div class="alert alert-danger" role="alert" id="danger" style="display: none">
+                    <div class="alert-text">Un problème est survenu !</div>
+                </div>
+                <p>Voulez-vous supprimer cet élément ?.</p>
+            </div>
+            <div class="modal-footer">
+                <button type="button" onclick="Delete()" class="btn btn-primary">Confirmer</button>
+                <button type="button" class="btn btn-secondary" data-dismiss="modal">Annuler</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+@* //********** Modal infos  *************************// *@
+<div class="modal fade" id="alert-modal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel"
+     aria-hidden="true" *ngIf="modal">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header" style="background-color: #ffa800; color:white">
+                <h5 class="modal-title" id="exampleModalLabel" style="text-align:center; color:white;padding-left: 190px;font-size: 16px; font-weight: bold;">Infos! </h5>
+                <div class="btn btn-sm btn-icon btn-active-color-white" data-bs-dismiss="modal">
+                    <!--begin::Svg Icon | path: icons/duotune/arrows/arr061.svg-->
+                    <span class="svg-icon svg-icon-1">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
+                            <rect opacity="0.5" x="6" y="17.3137" width="16" height="2" rx="1" transform="rotate(-45 6 17.3137)" fill="black" />
+                            <rect x="7.41422" y="6" width="16" height="2" rx="1" transform="rotate(45 7.41422 6)" fill="black" />
+                        </svg>
+                    </span>
+                    <!--end::Svg Icon-->
+                </div>
+            </div>
+            <div class="modal-body">
+                <h5 style=" text-align:center"> Sélectionner une région </h5>
+
+            </div>
+            <div class="modal-footer">
+
+                <div class="dropdown dropdown-inline mr-2">
+                    <a data-bs-dismiss="modal" class="btn btn-danger btn-sm btn btn-hover-scale me-5">
+                        <i class="fas fa-times fs-2 me-2"></i>Fermer
+                    </a>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>
+
+
+@* //********** Importation files  *************************// *@
+<div class="modal fade" id="modalImportlocation" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true" *ngIf="modal" data-backdrop="static">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header" style="        background-color: #5897ff; color: white">
+                <h5 class="modal-title" id="exampleModalLabel" style="text-align:center; color:white;padding-left: 190px;font-size: 16px; font-weight: bold;">Importation </h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="alert alert-primary" role="alert" id="charimpor" style="display: none">
+                    <div class="modal-body text-center">
+                        <div class="loader"></div>
+                        <div class="spinner-border text-primary" role="status">
+                            <span class="sr-only"></span>
+                        </div> Chargement en cours...
+                    </div>
+                </div>
+                <form enctype="multipart/form-data" method="post" class="row g-3">
+                    <div class="col-auto">
+                        <div class="uppy" id="kt_uppy_5">
+                            <div class="uppy-wrapper">
+                                <div class="uppy-Root uppy-FileInput-container">
+                                    <input class="uppy-FileInput-input uppy-input-control" type="file" name="csvfileselectedlocation" id="csvfileselectedlocation" accept=".csv">
+                                    <label class="uppy-input-label btn btn-light-primary btn-sm btn-bold" for="csvfileselectedlocation">Choisir un fichier csv</label>
+                                    <span class="form-text text-muted file-name"></span>
+                                    <span id="error-message" class="validation-error-label"></span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-auto">
+                        <button type="submit" asp-controller="Location" asp-action="DownloadCSVFile" class="btn btn-primary btn-sm  btn-shadow font-weight-bold mr-2">Modèle de fichier csv</button>
+                    </div>
+
+                </form>
+
+            </div>
+            <div class="modal-footer">
+                <button id="importMember" type="button" class="btn btn-sm btn-outline-success">Enregistrer</button>
+                <button id="cancelimportlocation" type="button" class="btn btn-sm btn-outline-danger">Fermer</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+<div class="d-flex flex-column-fluid">
+    <div class="container">
+
+        <!--begin::Card-->
+        <div class="card card-custom gutter-b">
+            <div class="card-header flex-wrap py-3">
+                <div class="card-title">
+                    <h3 class="card-label">
+                        Régions
+                        <span class="d-block text-muted pt-2 font-size-sm"> </span>
+                    </h3>
+                </div>
+                <div class="card-toolbar">
+                    <!--begin::Dropdown-->
+                   
+
+                    <div class="dropdown dropdown-inline mr-2">
+                        <a onclick="onEditLocationButtonClick()" class="btn btn-warning btn-sm btn btn-hover-scale me-5">
+                            <i class="fas fa-edit fs-2 me-2"></i>Gérer
+                        </a>
+                    </div>
+
+                    <div class="dropdown dropdown-inline mr-2">
+                        <a onclick="onAddLocationClick()" class="btn btn-success btn-sm btn btn-hover-scale me-5">
+                            <i class="fas fa-plus fs-2 me-2"></i>Créer
+                        </a>
+
+                    </div>
+
+                    @* <div class="card-toolbar">
+                        <div class="dropdown dropdown-inline" data-toggle="tooltip" title="" data-placement="left" data-original-title="Autres">
+                            <a href="#" class="btn btn-clean btn-hover-light-primary btn-sm btn-icon" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                                <i class="ki ki-bold-more-hor"></i>
+                            </a>
+                            <div class="dropdown-menu dropdown-menu-md dropdown-menu-right" style="">
+
+                                <ul class="navi navi-hover py-5">
+                                    <li class="navi-item">
+                                        <a href="#" class="navi-link" id="Show_ImportLocationModal">
+                                            <span class="navi-icon"> <i class="flaticon2-drop"></i> </span>
+                                            <span class="navi-text"> Importer une liste </span>
+                                        </a>
+                                    </li>
+
+                                </ul>
+
+                            </div>
+                        </div>
+                    </div> *@
+                    <!--end::Dropdown-->
+                    <!--begin::Button-->
+                    <!--end::Button-->
+                </div>
+            </div>
+            <div class="card-body">
+                <div class="alert alert-primary" role="alert" id="charglocatindex" style="display: none">
+                    <div class="modal-body text-center">
+                        <div class="loader"></div>
+                        <div class="spinner-border text-primary" role="status">
+                            <span class="sr-only"></span>
+                        </div> Chargement en cours...
+                    </div>
+                </div>
+                <!--begin: Datatable-->
+                <table class="table table-row-bordered gy-5" id="_location">
+                    <thead>
+                        <tr class="fw-bold fs-6 text-muted">
+                            <th hidden></th>
+                            <th>
+                                Nom
+                            </th>                          
+                        </tr>
+
+                    </thead>
+
+                </table>
+                <!--end: Datatable-->
+            </div>
+        </div>
+        <!--end::Card-->
+
+    </div>
+
+</div>
+
+<script src="~/js/jquery-3.7.1.js"></script>
+<script src="~/lib/jquery-validation/dist/jquery.validate.min.js"></script>
+<script src="~/lib/jquery-validation-unobtrusive/jquery.validate.unobtrusive.min.js"></script>
+<script src="https://unpkg.com/sweetalert/dist/sweetalert.min.js"></script>
+<script type="text/javascript">
+
+    $(document).ready(function () {
+    //***** Import list*/
+    $("#Show_ImportLocationModal").click(function (e) {
+        e.preventDefault();
+        $('#modalImportlocation').modal('show');
+
+    });
+    $("#cancelimportlocation").click(function (e) {
+        e.preventDefault();
+        $('#modalImportlocation').modal('hide');
+    });
+
+    $("#csvfileselectedlocation").change(function (event) {
+        var files = event.target.files;
+        var test = files[0].name.split('.');
+        if (test[1] == "csv" || test[1] == "CSV") {
+            // Get the selected file
+            const [file] = event.target.files;
+            // Get the file name and size
+            const { name: fileName, size } = file;
+            // Convert size in bytes to kilo bytes
+            const fileSize = (size / 1000).toFixed(2);
+
+            var file_size = files[0].size;
+            if (file_size > 2000000) {
+                $('#error-message').html("La taille limite de téléchargement est 2MB");
+                $('#error-message').css("display", "block");
+                $('#error-message').css("color", "red");
+            } else {
+                $('#error-message').css("display", "none");
+
+                // Set the text content
+                const fileNameAndSize = `${fileName} - ${fileSize}KB`;
+                document.querySelector('.file-name').textContent = fileNameAndSize;
+            }
+
+
+        }
+        else {
+            document.querySelector('.file-name').textContent = '';
+            $("#csvfileselectedlocation").val('');
+            swal('Attention', 'Choisir un fichier csv', "error");
+        }
+    });
+
+
+    $("#importMember").click(function (evt) {
+        var fileUpload = $("#csvfileselectedlocation").get(0);
+        var files = fileUpload.files;
+
+        if (files.length < 1) {
+            swal('Attention', 'Choisir un fichier csv', "error");
+        } else {
+            var file = document.querySelector('#csvfileselectedlocation').files[0];
+            var reader = new FileReader();
+            reader.readAsText(file);
+            var listlocations = [];
+            var datatosave = null;
+
+            var data = new FormData();
+
+            $("#charimpor").show();
+
+            reader.onload = function (event) {
+
+                //get the file.
+                var csv = event.target.result;
+
+                //split and get the rows in an array
+                var rows = csv.split('\n');
+
+                //move line by line
+                for (var i = 1; i < rows.length; i++) {
+                    //split by separator (,) and get the columns
+                    memb = rows[i].split(',');
+
+                    if (memb[0] != null && memb[0] != "" && memb[1] != null && memb[1] != "") {
+                        listlocations.push({
+                            name: memb[0]
+                        });
+                    }
+                    datatosave = JSON.stringify(listlocations);
+                }
+                data.append("Locations", datatosave);
+
+                $.ajax({
+                    type: "POST",
+                    url: '@Url.Action("UploadFileLocations", "Location")',
+                    contentType: false,
+                    processData: false,
+                    data: data,
+                    success: function (result) {
+
+                        document.querySelector('.file-name').textContent = '';
+                        $("#csvfileselectedlocation").val("");
+                        $("#charimpor").hide();
+                        if (result.isSuccess) {
+                            var table = $("#siege_table").DataTable();
+                            var table2 = $("#_location").DataTable();
+                            table.ajax.reload();
+                            table2.ajax.reload();
+                            $('#modalImportlocation').modal('hide');
+                            $("#mymodal_siege").modal("hide");
+                            $("#mymodal").modal("hide");
+                            swal('', "Importation effectuéée.", "success");
+
+                        } else {
+                            swal('Attention', result.message, "error");
+                        }
+
+                    },
+                    error: function (jqXhr, textStatus, errorMessage) {
+                        $("#charimpor").hide();
+                        swal(textStatus, jqXhr.responseText, "error");
+                    }
+                });
+            }
+        }
+
+    });
+
+
+
+    //**** Fin import liste*/
+
+
+
+
+    $("#_location").DataTable({
+        responsive: !0,
+        responsive: true,
+        select: {
+            style: 'single'
+        },
+            dom: "<'row'<'col-sm-3'f><'col-sm-8'><'col-sm-1 text-right'B>>\n" + // Recherche à gauche, Bouton à droite
+                "<'row'<'col-sm-12'tr>>\n" +
+                "<'row'<'col-sm-5'i><'col-sm-7'p>>",
+        buttons: [
+            {
+                extend: 'excelHtml5',
+                header: false,
+                filename: 'Liste des régions',
+                fieldBoundary: '',
+                customize: function (csvData, btn, tbl) {
+                    let firstHeader = '"Nom"\r\n'
+                    return firstHeader + csvData;
+                },
+                exportOptions: {
+                    columns: [1]
+                }
+            },
+        ],
+            language: {
+                decimal: ",",
+                thousands: ".",
+                info: "Affichage de _START_ à _END_ sur _TOTAL_ entrées",
+                infoEmpty: "Affichage de 0 à 0 sur 0 entrées",
+                infoFiltered: "(filtré de _MAX_ entrées au total)",
+                lengthMenu: "Afficher _MENU_ entrées",
+                loadingRecords: "Chargement...",
+                processing: "Traitement...",
+                search: "Rechercher:",
+                zeroRecords: "Aucun enregistrement trouvé",
+                paginate: {
+                    first: "Premier",
+                    last: "Dernier",
+                    next: "Suivant",
+                    previous: "Précédent"
+                },
+                aria: {
+                    sortAscending: ": activer pour trier la colonne par ordre croissant",
+                    sortDescending: ": activer pour trier la colonne par ordre décroissant"
+                }
+            },
+        //************* Url.Action("Fonction","Controller") *****//
+        ajax: "@Url.Action("GetAllLocations", "Location", new { parentid = 1 })",
+        "columns": [
+            { "data": "locationid", visible: false },
+            { "data": "name" }
+        ]
+
+    });
+
+
+    });
+
+
+
+    function onAddLocationClick() {
+        $("#charglocatindex").show();
+        var url = '@Url.Action("CreateformLocation", "Settings")';
+        $.get(url, { 'parentid': 1 },
+            function (result) {
+                $("#charglocatindex").hide();
+                $("#mymodal").html(result);
+                $('#mymodal').modal('show');
+            });
+    }
+
+    function onEditLocationButtonClick() {
+        var tableLocation = $('#_location').DataTable();
+        var id = tableLocation.cell('.selected', 0).data();
+        if (id == null) {
+            $('#alert-modal').modal('show'); return;
+        } else {
+            $("#charglocatindex").show();
+            var url = '@Url.Action("LocationEditForm", "Settings")';
+           
+            $.get(url, { 'id': id },
+                function (result) {
+                    $("#charglocatindex").hide();
+                    $("#mymodal").html(result);
+                    $('#mymodal').modal('show');
+                }).always(function () {
+                    hideLoader();
+                });
+        }
+
+    }
+
+</script>

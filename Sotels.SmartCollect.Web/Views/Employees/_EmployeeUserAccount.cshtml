@@ -1,0 +1,54 @@
+﻿@model Sotels.SmartCollect.Web.Models.EmployeeModel
+
+
+
+    <div class="card-body" id="divcardbody">
+        <h5 class="card-title">Identifiant / Mot de passe</h5>
+        <p class="card-text">Seul l'administrateur peut avoir accès au nom d'utilisateur et au mot de passe temporaire</p>
+        <div class="input-group mb-3">
+            <div class="input-group-prepend">
+                <span class="input-group-text" id="basic-addon-username">Identifiant</span>
+            </div>
+            <input type="text" asp-for="Login" class="form-control" id="basic-username" aria-describedby="basic-addon-username">
+        </div>
+        @if (Model.MustChangePassword)
+        {
+            <div class="input-group mb-3">
+                <div class="input-group-prepend">
+                    <span class="input-group-text" id="basic-addon-password">Mot de passe</span>
+                </div>
+                <input type="text" asp-for="Password" class="form-control" id="basic-password" aria-describedby="basic-addon-password">
+            </div>
+        }
+    </div>
+    @*<div class="card-footer">
+        <a onclick="onResetPassword()" href="#" class="btn btn-primary">Changer mot de passe</a>
+    </div>*@
+
+
+
+
+<script>
+    function onResetPassword() {
+        $.ajax({
+            url: '@Url.Action("ResetPassword")/@Model.Idemployee',
+            type: 'POST', 
+            success: function (data, status, xhr) {
+                $('#divcardbody').html("");
+                $('#divcardbody').html(data);
+            },
+            error: function (xhr, status, error) {
+                console.error(xhr);
+                if (xhr.status == 0) {
+                    swal("Erreur !", "Network error", "error");
+                }
+                if (xhr.status == 400) {
+                    swal(error, xhr.responseText, "error");
+                }
+                else {
+                    swal(status, xhr.responseText, "error");
+                }
+            }
+        });
+    }   
+</script>

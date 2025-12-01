@@ -1,0 +1,640 @@
+﻿@model Sotels.SmartCollect.Web.Models.Agency
+
+
+@{
+    ViewData["Title"] = "Editform";
+}
+<style>
+    #m_modal_1 {
+        overflow: scroll;
+    }
+</style>
+
+<form class="kt-form kt-form--label-right" id="gamevtModel_form">
+    @Html.AntiForgeryToken()
+    <div class="modal fade show" id="m_modal_1" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" style="display: block;">
+        <div class="modal-dialog modal-xl" role="document">
+            <div class="modal-content">
+              
+                <div class="modal-header bg-darkblue" style="background-color: @ViewBag.ModalHeaderColor">
+                    <h5 class="modal-title" id="exampleModalLabel" style=" color:white">@ViewBag.Name</h5>
+                    <div class="btn btn-sm btn-icon btn-active-color-white" onclick="closeAgencyEditmodal()">
+                        <!--begin::Svg Icon | path: icons/duotune/arrows/arr061.svg-->
+                        <span class="svg-icon svg-icon-1">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
+                                <rect opacity="0.5" x="6" y="17.3137" width="16" height="2" rx="1" transform="rotate(-45 6 17.3137)" fill="black" />
+                                <rect x="7.41422" y="6" width="16" height="2" rx="1" transform="rotate(45 7.41422 6)" fill="black" />
+                            </svg>
+                        </span>
+                        <!--end::Svg Icon-->
+                    </div>
+                </div>
+
+
+                <div class="modal-body">
+                    <div class="modal fade" id="alert-modal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true" *ngIf="modal">
+                        <div class="modal-dialog" role="document">
+                            <div class="modal-content">
+                                <div class="modal-header" style="background-color: #ffa800; color:white">
+                                    <h5 class="modal-title" id="exampleModalLabel" style="text-align:center; color:white;padding-left: 190px;font-size: 16px; font-weight: bold;">Infos! </h5>
+                                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                                        <span aria-hidden="true">&times;</span>
+                                    </button>
+                                </div>
+                                <div class="modal-body">
+                                    <h5 style=" text-align:center">Sélectionner un TPE</h5>
+
+                                </div>
+                                <div class="modal-footer">
+                                    <button type="button" class="btn-sm btn btn-outline-danger" id="alertmodal">Fermer</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                   
+
+
+
+
+                    <div class="d-flex flex-column-fluid">
+                        <div class="container">
+
+                            <!--begin::Card-->
+                            <div class="card card-custom gutter-b">
+                                <div class="card-header flex-wrap py-3">
+                                    <div class="card-title">
+                                        <h3 class="card-label">
+                                            @*@ViewData["Title"] -  @ViewData["child"]*@
+                                            Liste des terminaux
+                                            <span class="d-block text-muted pt-2 font-size-sm"> </span>
+                                        </h3>
+                                    </div>
+                                    <div class="card-toolbar">
+                                        <!--begin::Dropdown-->
+                                        <div class="dropdown dropdown-inline mr-2">
+                                          
+                                            <a id="ImportModal_Agency" class="btn btn-primary btn-sm btn btn-hover-scale me-5">
+                                                Importer
+                                            </a>
+                                        </div>
+                                        <div class="dropdown dropdown-inline mr-2">
+                                          
+                                            <a id="AffiliateAgencytpeModal" class="btn btn-success btn-sm btn btn-hover-scale me-5">
+                                                <i class="fas fa-plus fs-2 me-2"></i>Affilier
+                                            </a>
+                                        </div>
+
+                                        <div class="dropdown dropdown-inline mr-2">                                           
+
+                                            <a id="onDeleteDevice" class="btn btn-danger btn-sm btn btn-hover-scale me-5">
+                                                <i class="fas fa-trash-alt fs-2 me-2"></i>Dissocier
+                                            </a>
+                                        </div>
+
+                                    </div>
+                                </div>
+
+                                <div class="card-body">
+                                    <input id="locatcode" hidden="hidden" type="text" value="@ViewBag.agencyid" />
+                                     <div class="alert alert-primary" role="alert" id="chargeEditAgency" style="display: none">
+                                        <div class="modal-body text-center">
+                                            <div class="loader"></div>
+                                            <div class="spinner-border text-primary" role="status">
+                                                <span class="sr-only"></span>
+                                            </div> Chargement en cours...
+                                        </div>
+                                    </div>
+                                    <!--begin: Datatable-->
+                                    <table class="table table-bordered" id="tpeAgency_datatable">
+                                        <thead>
+                                            <tr>
+                                                <th style="font-weight:bold">
+                                                   Code
+                                                </th>
+                                                <th style="font-weight:bold">
+                                                    SN
+                                                </th>
+                                                <th style="font-weight:bold">
+                                                    IMEI
+                                                </th>
+                                            </tr>
+
+                                        </thead>
+
+                                    </table>
+                                    <!--end: Datatable-->
+                                </div>
+                            </div>
+                            <!--end::Card-->
+
+                        </div>
+
+                    </div>
+                    <style>
+                        .select2 {
+                            width: 450px;
+                        }
+                    </style>
+
+
+
+                </div>
+                <div class="modal-footer">                   
+                    <div class="dropdown dropdown-inline mr-2">                       
+                        <a onclick="closeAgencyEditmodal()" class="btn btn-danger btn-sm btn btn-hover-scale me-5">
+                            <i class="fas fa-times fs-2 me-2"></i>Fermer
+                        </a>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+</form>
+
+@* //********** Modal Affiliation TPE *************************// *@
+
+<div class="modal fade" id="modalAffiliatAgencypos" tabindex="-1" role="dialog" data-bs-backdrop="static">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header" style="  background-color: @ViewBag.ModalHeaderColor  color: white">
+                <h5 class="modal-title" id="exampleModalLabel" style="text-align:center; color:white;padding-left: 190px;font-size: 16px; font-weight: bold;">Affiliation </h5>
+
+            </div>
+            <div class="modal-body">
+                <div class="alert alert-primary" role="alert" id="chargaffiliate_agency" style="display: none">
+                    <div class="modal-body text-center">
+                        <div class="loader"></div>
+                        <div class="spinner-border text-primary" role="status">
+                            <span class="sr-only"></span>
+                        </div> Chargement en cours...
+                    </div>
+                </div>
+                <label style="font-weight:bold">TPE:</label>
+                <select class="form-control select2" style="width: 300px" id="Agencyaffiliation" multiple onclick="selectAll('selectbox1',true)">   </select>
+            </div>
+            <div class="modal-footer">
+
+                <a id="submitAgencyAffiliate" class="btn btn-success btn-sm btn btn-hover-scale me-5">
+                    <i class="fas fa-save fs-2 me-2"></i>Enregistrer
+                </a>
+                <a id="cancelmodalAffilagencytpe" class="btn btn-danger btn-sm btn btn-hover-scale me-5">
+                    <i class="fas fa-times fs-2 me-2"></i>Fermer
+                </a>
+
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<div class="modal fade" id="modalImportTpeagency" tabindex="-1" role="dialog" data-bs-backdrop="static">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header" style="        background-color: @ViewBag.ModalHeaderColor color: white">
+                <h5 class="modal-title" id="exampleModalLabel" style="text-align:center; color:white;padding-left: 190px;font-size: 16px; font-weight: bold;">Importation </h5>
+               
+            </div>
+            <div class="modal-body">
+                <div class="alert alert-primary" role="alert" id="chargImport_agency" style="display: none">
+                    <div class="modal-body text-center">
+                        <div class="loader"></div>
+                        <div class="spinner-border text-primary" role="status">
+                            <span class="sr-only"></span>
+                        </div> Chargement en cours...
+                    </div>
+                </div>
+               
+                <form enctype="multipart/form-data" method="post" class="row g-3">
+                    <div class="col-auto">
+                        <div class="uppy" id="kt_uppy_5">
+                        <div class="uppy-wrapper">
+                            <div class="uppy-Root uppy-FileInput-container">
+                                <input class="uppy-FileInput-input uppy-input-control" type="file" name="csvfileselectedTpe_agency" id="csvfileselectedTpe_agency" accept=".csv">
+                                @* <label class="uppy-input-label btn btn-light-primary btn-sm btn-bold" for="csvfileselectedTpe_agency">Choisir un fichier csv</label> *@
+                                <span class="form-text text-muted file-name_agency"></span>
+                                <span id="error-message" class="validation-error-label"></span>
+                                <input hidden value="@ViewBag.agencyid" />
+                                <input hidden value="@ViewBag.agencycode" />
+                                <input hidden value="@ViewBag.locationid" />
+                            </div>
+                        </div>
+                    </div>
+                    </div>
+
+                    @*<div class="col-auto">
+                        <button type="submit" asp-controller="Tms" asp-action="DownloadCSVFile" class="btn btn-primary btn-sm  btn-shadow font-weight-bold mr-2">Modèle de fichier csv</button>
+                    </div>*@
+
+                </form>
+
+            </div>
+            <div class="modal-footer">
+
+                <a id="importTPE_Agency" class="btn btn-success btn-sm btn btn-hover-scale me-5">
+                    <i class="fas fa-save fs-2 me-2"></i>Enregistrer
+                </a>
+                <a id="cancelimportTpe_Agency" class="btn btn-danger btn-sm btn btn-hover-scale me-5">
+                    <i class="fas fa-times fs-2 me-2"></i>Fermer
+                </a>
+
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .codelocat {
+        width: 450px;
+    }
+
+    .namelocat {
+        width: 450px;
+    }
+</style>
+<script src="~/lib/jquery-validation/dist/jquery.validate.min.js"></script>
+<script src="~/lib/jquery-validation-unobtrusive/jquery.validate.unobtrusive.min.js"></script>
+<script src="https://unpkg.com/sweetalert/dist/sweetalert.min.js"></script>
+
+<script type="text/javascript">
+    function closeAgencyEditmodal() {
+        $("#mymodalAgency").modal("hide");
+    }
+   
+
+    $(document).ready(function() {
+         $("#tpeAgency_datatable").DataTable({
+            responsive: !0,
+            responsive: true,
+           select: {
+                style: 'multiple'
+            },
+            dom: "<'row'<'col-sm-3'f><'col-sm-8'><'col-sm-1 text-right'B>>\n" + // Recherche à gauche, Bouton à droite
+                "<'row'<'col-sm-12'tr>>\n" +
+                "<'row'<'col-sm-5'i><'col-sm-7'p>>",
+            
+            buttons: [
+                //{ extend: 'csvHtml5' },
+                // {
+                //     selectAll: "Tout sélectionner",
+                //     selectNone: "Désélectionner",
+                // },
+                {
+                    extend: 'csvHtml5',
+                    header: false,
+                    filename: 'Liste TPE Agence',
+                    fieldBoundary: '',
+                    customize: function (csvData, btn, tbl) {
+                        let firstHeader = '"code","serialnumber"\r\n'
+                        return firstHeader + csvData;
+                    },
+                    exportOptions: {
+                        columns: [0, 1]
+                    }
+                },
+            ],
+            language: {
+                decimal: ",",
+                thousands: ".",
+                info: "Affichage de _START_ à _END_ sur _TOTAL_ entrées",
+                infoEmpty: "Affichage de 0 à 0 sur 0 entrées",
+                infoFiltered: "(filtré de _MAX_ entrées au total)",
+                lengthMenu: "Afficher _MENU_ entrées",
+                loadingRecords: "Chargement...",
+                processing: "Traitement...",
+                search: "Rechercher:",
+                zeroRecords: "Aucun enregistrement trouvé",
+                paginate: {
+                    first: "Premier",
+                    last: "Dernier",
+                    next: "Suivant",
+                    previous: "Précédent"
+                },
+                aria: {
+                    sortAscending: ": activer pour trier la colonne par ordre croissant",
+                    sortDescending: ": activer pour trier la colonne par ordre décroissant"
+                }
+            },
+            //************* Url.Action("Fonction","Controller") *****//
+            ajax: "@Url.Action("GetListAgencyPos", "Tms", new { id = ViewBag.agencyid })",
+            "columns": [
+                { "data": "posid" },
+                { "data": "serialnumber" },
+                { "data": "imei" },
+            ]
+
+        });
+
+
+        //**** Importer TE *********************************************
+
+        $("#ImportModal_Agency").click(function(e) {
+            e.preventDefault();
+            $('#modalImportTpeagency').modal('show');
+
+        });
+        $("#cancelimportTpe_Agency").click(function(e) {
+            e.preventDefault();
+            $('#modalImportTpeagency').modal('hide');
+        });
+        $("#csvfileselectedTpe_agency").change(function(event) {
+            var files = event.target.files;
+            console.log(files);
+            var test = files[0].name.split('.');
+         
+
+            if (test[1] == "csv" || test[1] == "CSV") {
+                // Get the selected file
+                const [file] = event.target.files;
+                // Get the file name and size
+                const { name: fileName, size } = file;
+                // Convert size in bytes to kilo bytes
+                const fileSize = (size / 1000).toFixed(2);
+
+                var file_size = files[0].size;
+                  if(file_size > 2000000){
+                    $('#error-message').html("La taille limite de téléchargement est 2MB");
+                    $('#error-message').css("display","block");
+                    $('#error-message').css("color","red");
+                  }else{
+                    $('#error-message').css("display","none");
+
+                     // Set the text content
+                const fileNameAndSize = `${fileName} - ${fileSize}KB`;
+                document.querySelector('.file-name_agency').textContent = fileNameAndSize;
+                  }
+
+               
+            }
+            else {
+                document.querySelector('.file-name_agency').textContent = '';
+                $("#csvfileselectedTpe_agency").val('');
+                swal('Attention', 'Choisir un fichier csv', "error");
+            }
+        });
+
+        $("#importTPE_Agency").click(function(evt) {
+            var fileUpload = $("#csvfileselectedTpe_agency").get(0);
+            var files = fileUpload.files;
+
+            if (files.length < 1) {
+                Swal.fire('Attention', 'Choisir un fichier csv', "error");
+            } else {
+                var file = document.querySelector('#csvfileselectedTpe_agency').files[0];
+                var reader = new FileReader();
+                reader.readAsText(file);
+                var listpos = [];
+                var datatosave = null;
+
+                var data = new FormData();
+            var oStudent = {
+
+                agencyid: '@ViewBag.agencyid', locationid: '@ViewBag.locationid', agencycode: '@ViewBag.agencycode'
+
+            };
+            data.append("Agency", JSON.stringify(oStudent));
+           
+                $("#chargImport_agency").show();
+
+                reader.onload = function (event) {
+
+                    //get the file.
+                    var csv = event.target.result;
+
+                    //split and get the rows in an array
+                    var rows = csv.split('\n');
+
+                    //move line by line
+                    for (var i = 1; i < rows.length; i++) {
+                        //split by separator (,) and get the columns
+                        cols = rows[i].split(',');
+
+                        if (cols[0] != null && cols[0] != "" && cols[1] != null && cols[1] != "") {
+                            listpos.push({
+                                code: cols[0],
+                                serialnumber: cols[1]
+                            });
+                        }
+                        datatosave = JSON.stringify(listpos);
+                    }
+                    data.append("PosList", datatosave);
+
+                $.ajax({
+                    type: "POST",
+                    url: '@Url.Action("UploadFileAgencyTPE", "Tms")',
+                    contentType: false,
+                    processData: false,
+                    data: data,
+                    success: function(result) {
+
+                        document.querySelector('.file-name_agency').textContent = '';
+                        $("#csvfileselectedTpe_agency").val("");
+                        $("#chargImport_agency").hide();
+                        if (result.isSuccess) {
+                            var table = $('#tpeAgency_datatable').DataTable();
+                            table.ajax.reload();
+                              $('#modalImportTpeagency').modal('hide');
+                                Swal.fire('', "Importation effectuéée.", "success");
+                           
+                        } else {
+                                Swal.fire('Attention', result.errorMessage, "error");
+                        }
+
+                    },
+                    error: function(jqXhr, textStatus, errorMessage) {
+                        $("#chargImport_agency").hide();
+                            Swal.fire(textStatus, jqXhr.responseText, "error");
+                    }
+                });
+            }
+            }
+
+        });
+
+        //*************************** Fin Import *************************************************************//
+
+
+
+        $("#cancelmodalAffilagencytpe").click(function(e) {
+            e.preventDefault();
+            $('#modalAffiliatAgencypos').modal('hide');
+        });
+       
+        $('#alertmodal').click(function() {
+            $('#alert-modal').modal('hide');
+        });
+
+        $("#AffiliateAgencytpeModal").click(function(e) {
+            e.preventDefault();
+            $('#Agencyaffiliation').val(null).trigger("change");
+            var table = $('#agency_table').DataTable();
+            var id = table.cell('.selected', 0).data();
+            
+            $.ajax({
+                type: 'Get',
+                data: { id: id },
+                url: '@Url.Action("GetAllAgencyTpe", "Tms")',
+                success: function(result) {
+                    var device = ' ';                     
+                    if (result.length > 0) {
+                        for (var i = 0; i < result.length; i++) {
+                            device += '<option value="' + result[i].posid + '">' + result[i].serialnumber + '</ option> ';
+                        }
+                    }
+
+                    $('#Agencyaffiliation').html(device);
+                    $('#modalAffiliatAgencypos').modal('show');
+                },
+                error: function(xhr, status, error) {
+                     
+                    console.error(xhr);
+                    if (xhr.status == 0) {
+                        swal("Erreur !", "Network error", "error");
+                    }
+                    if (xhr.status == 400) {
+                        swal(error, xhr.responseText, "error");
+                    }
+                    else if (xhr.status == 403) {
+                        swal("Erreur !", "Vous n'êtes pas autorisé", "error");
+                    }
+                    else {
+                        var errorMessage = xhr.status + ': ' + xhr.statusText
+                        swal("Erreur !", errorMessage, "error");
+
+                    }
+                }
+            });
+        });
+
+        //****** Alliation Business
+        $("#submitAgencyAffiliate").click(function(e) {
+            e.preventDefault();           
+            var tabletpe = [];
+            var values = $("#Agencyaffiliation").select2("data");
+            // console.log(values);
+            if (values.length > 0) {
+                for (var i = 0; i <= values.length - 1; i++) {
+                    tabletpe.push(values[i].id);
+                }
+            }
+            $("#chargaffiliate_agency").show();
+            $.ajax({
+                type: "POST",
+                url: '@Url.Action("AffiliationCposAgency", "Tms")',
+                content: "application/json; charset=utf-8",
+                dataType: "json",
+                data: { agencyName: '@ViewBag.Name', agencyid: '@ViewBag.agencyid', locationid: '@ViewBag.locationid', tabletpe: tabletpe },
+                success: function(result) {
+                    $('#Agencyaffiliation').val('');
+                   
+                    $("#chargaffiliate_agency").hide();
+                    if (result.isSuccess) {
+                        var table = $('#tpeAgency_datatable').DataTable();
+                        table.ajax.reload();
+                         $('#modalAffiliatAgencypos').modal('hide');
+                        swal(result.errorMessage, 'Cliquer pour fermer', "success");
+                    } else {
+                        swal(result.errorMessage, ' Cliquer pour fermer', "error");
+                    }
+                },
+                error: function(xhr, status, error) {
+                    $("#chargaffiliate_agency").hide();
+                    console.error(xhr);
+                    if (xhr.status == 0) {
+                        swal("Erreur !", "Network error", "error");
+                    }
+                    if (xhr.status == 400) {
+                        swal(error, xhr.responseText, "error");
+                    }
+                    else {
+                        swal(status, xhr.responseText, "error");
+                    }
+                }
+            });
+        });
+    });
+
+
+    $("#onDeleteDevice").click(function(e) {
+        e.preventDefault();
+        var ListTPEDetails = [];
+        var table = $('#tpeAgency_datatable').DataTable();
+         var test = table.rows('.selected').data();
+        var id = $("#locatcode").val();
+
+         if (test.length < 1) {
+            swal("", "Sélectionner un TPE", "warning");
+            return;
+        }
+
+        else {
+
+             if (test.length > 0) {
+
+                for (var i = 0; i < test.length; i++) {
+                    ListTPEDetails.push({
+                        code: test[i].posid,
+                        serialnumber: test[i].serialnumber
+                    });
+                }
+                var tpetodelete = JSON.stringify(ListTPEDetails);
+
+            }
+
+            Swal.fire({
+                title: 'Confirmation',
+                text: "Cette action est irréversible.",
+                icon: 'warning',
+                showCancelButton: true,
+                confirmButtonColor: '#3085d6',
+                cancelButtonColor: '#d33',
+                confirmButtonText: 'Confirmer',
+                cancelButtonText: 'Annuler'
+            }).then((result) => {
+                if (result.isConfirmed) {
+                   
+                    $.ajax({
+                        type: "POST",
+                        url: '@Url.Action("DeleteAgencypos", "Tms")',
+                        content: "application/json; charset=utf-8",
+                        dataType: "json",
+                        data: {tpetodelete: tpetodelete, agencyName: '@ViewBag.Name', 'id': id, 'locatid': '@ViewBag.locationid' },
+                        success: function(result) {                            
+                            if (!result.isSuccess) {
+                                swal("Attention !", result.message, "error");
+                                return;
+                            }
+                            else {
+                                var table = $("#tpeAgency_datatable").DataTable();
+                                table.ajax.reload();
+                                swal("Terminal dissocié", "", "success");
+                            }
+
+                        },
+                        error: function(xhr, status, error) {
+                          
+                            if (xhr.status == 0) {
+                                swal("Erreur !", "Network error", "error");
+                            }
+                            if (xhr.status == 400) {
+                                swal(error, xhr.responseText, "error");
+                            }
+                            else {
+                                swal(status, xhr.responseText, "error");
+                            }
+                        }
+                    });
+
+                }
+            })
+
+
+        }
+
+
+    });
+
+    $('#Agencyaffiliation').select2({
+        placeholder: 'Sélectionner le TPE',
+    });
+</script>

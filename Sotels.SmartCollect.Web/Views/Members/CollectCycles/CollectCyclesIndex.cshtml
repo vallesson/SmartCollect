@@ -1,0 +1,140 @@
+﻿@* @model Sotels.SmartCollect.Web.Models.Member *@
+<style>
+    #m_modal_1 {
+        overflow: scroll;
+    }
+
+</style>
+
+<!-- Modal -->
+
+<div class="d-flex flex-column-fluid">
+    <div class="container">
+
+        <!--begin::Card-->
+        <div class="card card-custom gutter-b">
+            <div class="card-header flex-wrap py-3">
+                <div class="card-title">
+                    <h3 class="card-label">
+                        Cycles
+                        <span class="d-block text-muted pt-2 font-size-sm"> </span>
+                    </h3>
+                </div>
+                <div class="card-toolbar">
+                    <!--begin::Dropdown-->
+
+                    @* <div class="dropdown dropdown-inline mr-2">
+                        <button id="AffiliaModal" class="btn-sm btn btn-outline-success">
+                            Affilier
+                        </button>
+                    </div>
+
+                    <div class="dropdown dropdown-inline mr-2">
+                        <button id="onDeleteActivity" class="btn-sm btn btn-outline-danger ">
+                            Dissocier
+                        </button>
+                    </div> *@
+
+                </div>
+            </div>
+
+            <div class="card-body">
+
+                <div class="alert alert-primary" role="alert" id="chardelete" style="display: none">
+                    <div class="modal-body text-center">
+                        <div class="loader"></div>
+                        <div class="spinner-border text-primary" role="status">
+                            <span class="sr-only"></span>
+                        </div> Chargement en cours...
+                    </div>
+                </div>
+                <!--begin: Datatable-->
+                <table class="table table-row-bordered gy-5" id="cycles_datatable">
+                    <thead>
+                        <tr class="fw-bold fs-6 text-muted">
+                            <th hidden></th>
+                            <th>  Date souscription </th>
+                            <th>  Adhérent  </th>
+                            <th>Nom</th>
+                            <th>Statut</th>
+                        </tr>
+                    </thead>
+
+                </table>
+                <!--end: Datatable-->
+            </div>
+        </div>
+        <!--end::Card-->
+
+    </div>
+
+</div>
+
+
+<script src="~/lib/jquery-validation/dist/jquery.validate.min.js"></script>
+<script src="~/lib/jquery-validation-unobtrusive/jquery.validate.unobtrusive.min.js"></script>
+<script src="https://unpkg.com/sweetalert/dist/sweetalert.min.js"></script>
+
+<script type="text/javascript">
+    $(document).ready(function () {
+     $("#cycles_datatable").DataTable({
+        responsive: !0,
+        responsive: true,
+        select: {
+            style: 'multiple'
+        },
+            dom: "<'row'<'col-sm-3'f><'col-sm-8'><'col-sm-1 text-right'B>>\n" + // Recherche à gauche, Bouton à droite
+                "<'row'<'col-sm-12'tr>>\n" +
+                "<'row'<'col-sm-5'i><'col-sm-7'p>>",
+        buttons: [],
+            language: {
+                decimal: ",",
+                thousands: ".",
+                info: "Affichage de _START_ à _END_ sur _TOTAL_ entrées",
+                infoEmpty: "Affichage de 0 à 0 sur 0 entrées",
+                infoFiltered: "(filtré de _MAX_ entrées au total)",
+                lengthMenu: "Afficher _MENU_ entrées",
+                loadingRecords: "Chargement...",
+                processing: "Traitement...",
+                search: "Rechercher:",
+                zeroRecords: "Aucun enregistrement trouvé",
+                paginate: {
+                    first: "Premier",
+                    last: "Dernier",
+                    next: "Suivant",
+                    previous: "Précédent"
+                },
+                aria: {
+                    sortAscending: ": activer pour trier la colonne par ordre croissant",
+                    sortDescending: ": activer pour trier la colonne par ordre décroissant"
+                }
+            },
+        //************* Url.Action("Fonction","Controller") *****//
+        ajax: "@Url.Action("GetMembersCollectcycles", "Members", new { id = ViewBag.id })",
+        "columns": [
+            { "data": "collectcycleid", "visible": false },
+            { "data": "cyclesubscriptiondateString" },
+            { "data": "memberName" },
+            { "data": "name" },
+            {
+                "data": "statut",
+                    "render": function (data, type, full, meta) {
+                        var statusTransact = {
+                            'En cours': { "title": "En cours", "state": "primary" },
+                            'Fermé': { "title": "Fermé", "state": "danger" }
+                        };
+                        if (typeof statusTransact[data] === 'undefined') {
+                            return data;
+                        }
+                        return '<span class="ms-2 badge badge-light-' + statusTransact[data]['state'] + ' fw-bold">' + statusTransact[data]['title'] + '</span>';
+                    }
+
+            }
+        ]
+
+    });
+
+    });
+
+    
+</script>

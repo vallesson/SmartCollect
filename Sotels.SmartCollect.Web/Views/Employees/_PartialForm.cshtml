@@ -1,0 +1,195 @@
+﻿@model Sotels.SmartCollect.Web.Models.EmployeeModel
+
+@{
+    await Html.RenderPartialAsync("_ValidationScriptsPartial");
+}
+
+
+
+
+<div class="alert alert-primary" role="alert" id="addchargeid" style="display: none">
+    <div class="modal-body text-center">
+        <div class="loader"></div>
+        <div class="spinner-border text-primary" role="status">
+            <span class="sr-only"></span>
+        </div> Chargement en cours...
+    </div>
+</div>
+<div class="alert alert-danger" role="alert" id="danger" style="display: none">
+    <div class="alert-text">Sélectionner une agence.</div>
+</div>
+<div class="alert alert-danger" role="alert" id="loginExist" style="display: none">
+    <div class="alert-text">L'identifiant existe déjà </div>
+</div>
+<div class="alert alert-danger" role="alert" id="emailExist" style="display: none">
+    <div class="alert-text">L'email existe déjà</div>
+</div>
+<div class="alert alert-danger" role="alert" id="Mobile1Exist" style="display: none">
+    <div class="alert-text">Le mobile existe </div>
+</div>
+
+<div>
+    <div class="kt-portlet__body">
+        <div class="form-group ">
+
+            <div class="row">
+                <div class="col-lg-6">
+
+                    <input asp-for="Idemployee" class="form-control" hidden />
+                    <input hidden asp-for="Login" class="form-control" />
+                    <label class="control-label" style="font-weight:bold">Identifiant<b class="text-danger">*</b>:</label>
+                    <input asp-for="Login" class="form-control btn-sm " disabled id="loginid" />
+                    <br />
+
+                    <label class="control-label" style="font-weight:bold">Région:</label><br />
+
+                    @if (Model.LocationidUserCurrent is Guid && Model.LocationidUserCurrent != Guid.Empty)
+                    {
+                        <select disabled="@ViewBag.DisabledLocation" asp-for="Locationid" id="comboboxLocationId" class="form-select form-select-sm" data-control="select2" asp-items="ViewBag.Location">
+                            <option value="**">Toutes les régions  </option>
+                        </select>
+                        <input hidden asp-for="Locationid" class="form-control" />
+                    }
+                    else
+                    {
+                        <select asp-for="Locationid" id="comboboxLocationId" class="form-select form-select-sm" data-control="select2" asp-items="ViewBag.Location">
+                            <option selected value=null>Toutes les régions  </option>
+                        </select>
+                    }
+
+                    <br />
+                    <p></p>
+                    <label class="control-label" style="font-weight:bold">Agence:</label><br />
+
+                    @if (Model.AgencyidUserCurrent is Guid && Model.AgencyidUserCurrent != Guid.Empty)
+                    {
+                        <select disabled="@ViewBag.DisabledAgency" asp-for="Agencyid" id="comboboxAgencyId" class="form-select form-select-sm" data-control="select2" asp-items="ViewBag.Agencies">
+                            <option value="">Toutes les  agences </option>
+                        </select>
+                        <input hidden asp-for="Agencyid" class="form-control" />
+                    }
+                    else
+                    {
+                        <select asp-for="Agencyid" id="comboboxAgencyId" class="form-select form-select-sm" data-control="select2" asp-items="ViewBag.Agencies">
+                            <option selected value=null>Toutes les  agences </option>
+                        </select>
+                    }
+
+                    <br />
+                    <p></p>
+                    <label class="control-label" style="font-weight:bold">Zone:</label><br />
+
+                    @if (!string.IsNullOrWhiteSpace(Model.ZonecodeUserCurrent))
+                    {
+                        <select disabled="@ViewBag.DisabledZone" asp-for="Zonecode" id="comboboxZoneId" class="form-select form-select-sm" data-control="select2" asp-items="ViewBag.Zones">
+                            <option selected value="">Toutes les zones </option>
+                        </select>
+                        <input hidden asp-for="Zonecode" class="form-control" />
+                    }
+                    else
+                    {
+                        <select asp-for="Zonecode" id="comboboxZoneId" class="form-select form-select-sm" data-control="select2" asp-items="ViewBag.Zones">
+                            <option value="">Toutes les zones </option>
+                        </select>
+                    }
+                    <br />
+                    <p></p>
+                    <label class="control-label" style="font-weight:bold">Nom<b class="text-danger">*</b>:</label>
+                    <input asp-for="Lastname" class="form-control btn-sm " />
+                    <span asp-validation-for="Lastname" class="text-danger"></span>
+                    <br />
+                    <label class="control-label" style="font-weight:bold">Prénom(s)<b class="text-danger">*</b>:</label>
+                    <input asp-for="Firstname" class="form-control btn-sm " />
+                    <span asp-validation-for="Firstname" class="text-danger"></span>
+
+                </div>
+                <div class="col-lg-6">
+                    <label class="control-label" style="font-weight:bold">Fonction:</label>
+                    <input asp-for="Job" class="form-control" />
+                    <br />
+                    <label class="control-label" style="font-weight:bold">Sexe<b class="text-danger">*</b>:</label><br />
+                    <select id="genderId" asp-for="Gender" class="form-control select2 ">
+                        @* <option selected value="@Model.Gender">@Model.Gender</option> *@
+                        <option value="M">M</option>
+                        <option value="F">F</option>
+                    </select>
+                    <br />
+                    <p></p>
+                    <label class="control-label" style="font-weight:bold">Mobile <b class="text-danger">*</b>:</label>
+                    <input oninput="this.value = this.value.replace(/[^0-9]/g, '').replace(/(\..*)\./g, '$1');" asp-for="Mob1" class="form-control btn-sm " id="mob1" />
+                    <span asp-validation-for="Mob1" class="text-danger"></span>
+                    <br />
+                    <label class="control-label" style="font-weight:bold">Email <b class="text-danger">*</b>:</label>
+                    <input asp-for="Email" class="form-control btn-sm " id="email" />
+                    <span asp-validation-for="Email" class="text-danger"></span>
+                    <br />
+                    <label class="control-label" style="font-weight:bold">Adresse:</label>
+                    <input asp-for="Address" class="form-control btn-sm " />
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+
+
+
+<style>
+    .select2 {
+        width: 320px;
+    }
+</style>
+
+
+<script type="text/javascript">
+    // Select2
+    $('#genderId').select2({
+
+        placeholder: "Sélectionner agence",
+    });
+    $('#comboboxLocationId').select2({});
+    $('#comboboxAgencyId').select2({});
+    $('#comboboxZoneId').select2({});
+
+    //***** get agency by Location ***********************/
+    $("#comboboxLocationId").on('change', function () {
+        var Locationid = $('#comboboxLocationId option:selected').val();
+
+        $.ajax({
+            type: 'Get',
+            data: { Locationid: Locationid },
+            url: '@Url.Action("GetAgencyByLocation", "Location")',
+            success: function (result) {
+                var zones = '<option value="">' + 'Toutes les zones' + '</option> ';
+                var agency = '<option value="">' + 'Toutes les agences' + '</option> ';
+                for (var i = 0; i < result.length; i++) {
+                    agency += '<option value="' + result[i].agencyid + '">' + result[i].name + '</ option> '
+                }
+                $('#comboboxAgencyId').html(agency);
+                $('#comboboxZoneId').html(zones);
+            }
+        })
+    });
+
+    //***** get zone by Agency ***********************/
+    $("#comboboxAgencyId").on('change', function () {
+        var agencyid = $('#comboboxAgencyId option:selected').val();
+
+        $.ajax({
+            type: 'Get',
+            data: { agencyid: agencyid },
+            url: '@Url.Action("GetZoneByAgency", "Location")',
+            success: function (result) {
+                var zones = '<option value="">' + 'Toutes les zones' + '</option> ';
+                for (var i = 0; i < result.length; i++) {
+                    zones += '<option value="' + result[i].zonecode + '">' + result[i].name + '</ option> '
+                }
+                $('#comboboxZoneId').html(zones);
+
+            }
+        })
+    });
+
+</script>

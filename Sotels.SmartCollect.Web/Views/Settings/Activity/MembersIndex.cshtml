@@ -1,0 +1,405 @@
+﻿
+<style>
+    #m_modal_1 {
+        overflow: scroll;
+    }
+
+</style>
+
+<!-- Modal -->
+
+<div class="modal fade" id="comfirmDelete" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true" *ngIf="modal" data-backdrop="static">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header" style="background-color: #F64E60; color:white">
+                <h5 class="modal-title" id="exampleModalLabel" style="text-align:center; color:white;padding-left: 190px;font-size: 16px; font-weight: bold;"> </h5>
+               
+            </div>
+            <div class="modal-body">
+                <div class="alert alert-primary" role="alert" id="confdelete" style="display: none">
+                    <div class="modal-body text-center">
+                        <div class="loader"></div>
+                        <div class="spinner-border text-primary" role="status">
+                            <span class="sr-only"></span>
+                        </div> Chargement en cours...
+                    </div>
+                </div>
+                <h3 style="text-align: center; padding: 17px;"> Voulez-vous confirmer cette action ? </h3>
+
+            </div>
+            <div class="modal-footer" id="modal-footer-id">
+                <button type="button" id="confirmDeletememb" class="btn-sm btn btn-outline-success "> Confirmer</button>
+                <button type="button" id="cancelconfirmid" class="btn-sm btn btn-outline-danger "> Fermer </button>
+
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="alert-modal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel"
+     aria-hidden="true" *ngIf="modal">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header" style="background-color: #ffa800; color:white">
+                <h5 class="modal-title" id="exampleModalLabel" style="text-align:center; color:white;padding-left: 190px;font-size: 16px; font-weight: bold;">Infos! </h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <h5 style=" text-align:center">Sélectionner un adhérent</h5>
+
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn-sm btn btn-outline-danger" id="alertmodal">Fermer</button>
+            </div>
+        </div>
+    </div>
+</div>
+@* //********** Modal Affiliation Activité *************************// *@
+<div class="modal fade" id="modalAffiliatBusiness" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true" *ngIf="modal" data-backdrop="static">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header" style="  background-color: @ViewBag.ModalHeaderColor   color: white">
+                <h5 class="modal-title" id="exampleModalLabel" style="text-align:center; color:white;padding-left: 190px;font-size: 16px; font-weight: bold;">Affiliation </h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="alert alert-primary" role="alert" id="loginExist" style="display: none">
+                    <div class="modal-body text-center">
+                        <div class="loader"></div>
+                        <div class="spinner-border text-primary" role="status">
+                            <span class="sr-only"></span>
+                        </div> Chargement en cours...
+                    </div>
+                </div>
+                <label style="font-weight:bold">Adhérents:</label>
+                <select style="width: 300px;" class="form-select form-select-sm" data-control="select2"
+                id="comboaffiliation" multiple onclick="selectAll('selectbox1',true)">   </select>
+            </div>
+            <div class="modal-footer">
+                <button id="submitBusinessAffiliate" type="button" class="btn-sm btn btn-outline-success">Enregistrer</button>
+                <button id="cancelmodalAffilBusiness" type="button" class="btn-sm btn btn-outline-danger">Fermer</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="d-flex flex-column-fluid">
+    <div class="container">
+        <!--begin::Card-->
+        <div class="card card-custom gutter-b">
+            <div class="card-header flex-wrap py-3">
+                <div class="card-title">
+                    <h3 class="card-label">
+                        Liste des adhérents
+                        <span class="d-block text-muted pt-2 font-size-sm"> </span>
+                    </h3>
+                </div>
+                <div class="card-toolbar">
+                    <!--begin::Dropdown-->
+
+                    <div class="dropdown dropdown-inline mr-2">                        
+                        <a id="AffiliaModal" class="btn btn-success btn-sm btn btn-hover-scale me-5">
+                            <i class="fas fa-plus fs-2 me-2"></i>Affilier
+                        </a>
+
+                    </div>
+
+                    <div class="dropdown dropdown-inline mr-2">
+                       
+                        <a id="onDeleteMemb" class="btn btn-danger btn-sm btn btn-hover-scale me-5">
+                            <i class="fas fa-plus fs-2 me-2"></i>Dissocier
+                        </a>
+                    </div>
+
+                </div>
+            </div>
+
+            <div class="card-body">
+
+                <div class="alert alert-primary" role="alert" id="chardelete" style="display: none">
+                    <div class="modal-body text-center">
+                        <div class="loader"></div>
+                        <div class="spinner-border text-primary" role="status">
+                            <span class="sr-only"></span>
+                        </div> Chargement en cours...
+                    </div>
+                </div>
+                <!--begin: Datatable-->
+                <table class="table table-row-bordered gy-5" id="memb_datatable">
+                    <thead>
+                        <tr class="fw-bold fs-6 text-muted">
+                            <th hidden></th>
+                            <th style="font-weight:bold"> Nom  </th>
+                            <th style="font-weight:bold"> Prénom  </th>
+                            <th style="font-weight:bold"> Mobile </th>
+                        </tr>
+                    </thead>
+
+                </table>
+                <!--end: Datatable-->
+            </div>
+        </div>
+        <!--end::Card-->
+    </div>
+</div>
+
+<script src="~/js/jquery-3.7.1.js"></script>
+<script src="~/lib/jquery-validation/dist/jquery.validate.min.js"></script>
+<script src="~/lib/jquery-validation-unobtrusive/jquery.validate.unobtrusive.min.js"></script>
+<script src="https://unpkg.com/sweetalert/dist/sweetalert.min.js"></script>
+
+<script type="text/javascript">
+
+ $(document).ready(function () {
+
+       // $("#memb_datatable").DataTable({
+       //      responsive: !0,
+       //      responsive: true,
+       //      select: {
+       //          style: 'multiple'
+       //      },
+       //          dom: "<'row'<'col-sm-3'f><'col-sm-8'><'col-sm-1 text-right'B>>\n" + 
+       //              "<'row'<'col-sm-12'tr>>\n" +
+       //              "<'row'<'col-sm-5'i><'col-sm-7'p>>",
+       //      buttons: [],
+       //          language: {
+       //              decimal: ",",
+       //              thousands: ".",
+       //              info: "Affichage de _START_ à _END_ sur _TOTAL_ entrées",
+       //              infoEmpty: "Affichage de 0 à 0 sur 0 entrées",
+       //              infoFiltered: "(filtré de _MAX_ entrées au total)",
+       //              lengthMenu: "Afficher _MENU_ entrées",
+       //              loadingRecords: "Chargement...",
+       //              processing: "Traitement...",
+       //              search: "Rechercher:",
+       //              zeroRecords: "Aucun enregistrement trouvé",
+       //              paginate: {
+       //                  first: "Premier",
+       //                  last: "Dernier",
+       //                  next: "Suivant",
+       //                  previous: "Précédent"
+       //              },
+       //              aria: {
+       //                  sortAscending: ": activer pour trier la colonne par ordre croissant",
+       //                  sortDescending: ": activer pour trier la colonne par ordre décroissant"
+       //              }
+       //          },
+           
+       //      ajax: "@Url.Action("GetActivityMembers", "Settings", new { id = ViewBag.id })",
+       //      "columns": [
+       //          { "data": "memberid", visible: false },
+       //          { "data": "contactpersonlastname" },
+       //          { "data": "contactpersonfirstname" },
+       //          { "data": "tel1" }
+       //      ]
+
+       //  });
+
+        console.log("activity edit members");
+
+    // $("#onDeleteMemb").click(function (e) {
+    //     e.preventDefault();
+
+    //     var table = $('#memb_datatable').DataTable();
+    //     var test = table.rows('.selected').data();
+
+    //     if (test.length < 1) {
+    //         Swal.fire('', 'Sélectionner un adhérent ', 'warning');
+    //         // $('#alert-modal').modal('show');
+    //         return;
+    //     }
+    //     else {
+
+    //         $("#comfirmDelete").modal('show');
+
+    //     }
+    // });
+    //********** Dissocier activités*/
+
+    // $("#confirmDeletememb").click(function (e) {
+    //     e.preventDefault();
+    //     var ListActivityDetails = [];
+    //     var table = $('#memb_datatable').DataTable();
+
+    //     var test = table.rows('.selected').data();
+
+    //     if (test.length < 1) {
+
+    //         Swal.fire('', 'Sélectionner un adhérent ', 'warning');
+    //         return;
+    //     }
+
+    //     else {
+
+    //         if (test.length > 0) {
+
+    //             for (var i = 0; i < test.length; i++) {
+    //                 ListActivityDetails.push({
+    //                     memberid: test[i].memberid,
+    //                     name: test[i].name
+    //                 });
+    //             }
+    //             var membertodelete = JSON.stringify(ListActivityDetails);
+
+    //         }
+
+    //         $('#confdelete').modal('show');
+    //         $.ajax({
+    //             type: "POST",
+    //             url: '@Url.Action("DeleteMemActivityMulti", "Settings")',
+    //             content: "application/json; charset=utf-8",
+    //             dataType: "json",
+    //             data: { membertodelete: membertodelete, activityid: '@ViewBag.id' },
+    //             success: function (result) {
+    //                 $('#confdelete').modal('hide');
+    //                 if (!result.isSuccess) {
+    //                     Swal.fire("", result.message, "error");
+    //                     return;
+    //                 }
+    //                 else {
+    //                     $("#comfirmDelete").modal('hide');
+    //                     var table = $("#memb_datatable").DataTable();
+    //                     table.ajax.reload();
+    //                     Swal.fire('', 'Adhérent dissocié. ', 'success');
+    //                 }
+
+    //             },
+    //             error: function (xhr, status, error) {
+    //                 $('#confdelete').modal('hide');
+    //                 console.error(xhr);
+    //                 if (xhr.status == 0) {
+    //                     swal("", "Network error", "error");
+    //                 }
+    //                 if (xhr.status == 400) {
+    //                     swal(error, xhr.responseText, "error");
+    //                 }
+    //                 else {
+    //                     swal(status, xhr.responseText, "error");
+    //                 }
+    //             }
+    //         });
+
+    //     }
+
+
+    // });
+
+    // $("#cancelconfirmid").click(function (e) {
+    //     e.preventDefault();
+    //     $('#comfirmDelete').modal('hide');
+    // });
+
+    // $("#cancelmodalAffilBusiness").click(function (e) {
+    //     e.preventDefault();
+    //     $('#modalAffiliatBusiness').modal('hide');
+    // });
+
+    // $('#comboaffiliation').select2({
+    //     placeholder: "Sélectionner",
+    // });
+
+    // $("#AffiliaModal").click(function (e) {
+    //     e.preventDefault();
+       
+    //     $.ajax({
+    //         type: 'Get',
+    //         data: { activityid: '@ViewBag.id' },
+    //         url: '@Url.Action("GetAllMembers", "Settings")',
+    //         success: function (result) {
+    //             var device = '';
+    //             $('#chardelete').modal('hide');
+
+    //             if (result.length > 0) {
+    //                 for (var i = 0; i < result.length; i++) {
+    //                     device += '<option value="' + result[i].memberid + '">' + result[i].contactpersonlastname + " " + result[i].contactpersonfirstname + '</ option> ';
+    //                 }
+    //             }
+    //             // var activities = JSON.stringify(result);
+    //             // document.getElementById("texteraid").values = activities;
+
+    //             $('#comboaffiliation').html(device);
+    //             $('#modalAffiliatBusiness').modal('show');
+    //         },
+    //         error: function (xhr, status, error) {
+    //             console.error(xhr);
+    //             if (xhr.status == 0) {
+    //                 swal("Erreur !", "Network error", "error");
+    //             }
+    //             if (xhr.status == 400) {
+    //                 swal(error, xhr.responseText, "error");
+    //             }
+    //             else if (xhr.status == 403) {
+    //                 swal("Erreur !", "Vous n'êtes pas autorisé", "error");
+    //             }
+    //             else {
+    //                 var errorMessage = xhr.status + ': ' + xhr.statusText
+    //                 swal("Erreur !", errorMessage, "error");
+
+    //             }
+    //         }
+    //     });
+    // });
+
+    // $("#submitBusinessAffiliate").click(function (e) {
+    //     e.preventDefault();
+
+    //     var tablememb = [];
+    //     var values = $("#comboaffiliation").select2("data");
+    //      console.log(values);
+    //     if (values.length > 0) {
+    //         for (var i = 0; i <= values.length - 1; i++) {
+    //             tablememb.push(values[i].id);
+    //         }
+    //     }
+      
+    //     var myData = @Html.Raw(Json.Serialize(ViewBag.Activity));
+    //     var activity = JSON.stringify(myData);
+
+
+    //     $("#loginExist").show();
+    //     $.ajax({
+    //         type: "POST",
+    //         url: '@Url.Action("AffiliationMembers", "Settings")',
+    //         content: "application/json; charset=utf-8",
+    //         dataType: "json",
+    //         data: { activity: activity, tablememb: tablememb },
+    //         success: function (result) {
+    //             $('#comboaffiliation').val('');
+    //             $("#loginExist").hide();
+    //             if (result.isSuccess) {
+    //                 var table = $('#memb_datatable').DataTable();
+    //                 table.ajax.reload();
+    //                 $('#modalAffiliatBusiness').modal('hide');
+    //                 Swal.fire('', result.message, "success");
+
+    //             } else {
+    //                 Swal.fire('', result.message, "error");
+    //             }
+
+    //         },
+    //         error: function (xhr, status, error) {
+    //             $("#loginExist").hide();
+    //             console.error(xhr);
+    //             if (xhr.status == 0) {
+    //                 swal("Erreur !", "Network error", "error");
+    //             }
+    //             if (xhr.status == 400) {
+    //                 swal(error, xhr.responseText, "error");
+    //             }
+    //             else {
+    //                 swal(status, xhr.responseText, "error");
+    //             }
+    //         }
+    //     });
+    // });
+
+
+    });
+
+
+</script>

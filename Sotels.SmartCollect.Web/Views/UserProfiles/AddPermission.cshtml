@@ -1,0 +1,74 @@
+﻿
+
+<div asp-validation-summary="All" class="text-danger"></div>
+<form asp-action="AddPermission" method="post">
+    <input type="hidden" name="id" value="@ViewBag.ProfileId" />
+    <input type="hidden" name="namepof" value="@ViewBag.ProfileName" />
+    <div class="form-group">
+        <label for="ClaimType"> Module:</label>
+        <select style="width: 300px;" id="comboboxService" name="service" class="form-select form-select-sm" data-control="select2" asp-items="ViewBag.Modules">
+            <option value="" selected disabled>Sélectionner</option>
+        </select>
+    </div>
+    <div class="form-group">
+        <label for="ClaimValue"> Permission:</label>
+        <select id="comboboxClaim" name="ClaimValue" class="form-select form-select-sm" data-control="select2"
+                multiple="multiple" style="width: 100%">
+            <option value="" selected disabled>Sélectionner</option>
+        </select>
+    </div>
+</form>
+
+<script type="text/javascript">
+    $(document).ready(function () {
+
+    $('#comboboxService').select2({
+        allowClear: true,
+        placeholder: "Sélectionner",
+    });
+
+    $('#comboboxClaim').select2({
+        allowClear: true,
+        placeholder: "Sélectionner",
+    });
+   
+
+        //***** get claim by service ***********************/
+        $("#comboboxService").on('change', function () {
+            var serviceName = $('#comboboxService option:selected').val();
+            $('#comboboxClaim').val(null).trigger('change');
+            $.ajax({
+                type: 'Get',
+                data: { id: '@ViewBag.ProfileId', service: serviceName, nameprof: '@ViewBag.ProfileName' },
+                url: '@Url.Action("GetClaimByService")',
+                success: function (result) {
+                    //alert(result);
+                    var agency = '<option value="">' + 'Sélectionner' + '</option> ';
+                    for (var i = 0; i < result.length; i++) {
+                        agency += '<option value="' + result[i].name + '">' + result[i].label + '</ option> '
+                    }
+                    $('#comboboxClaim').html(agency);
+
+                },
+                error: function (xhr, status, error) {
+                    console.error(xhr);
+                    if (xhr.status == 0) {
+                        swal("Erreur !", "Network error", "error");
+                    }
+                    if (xhr.status == 400) {
+                        swal(error, xhr.responseText, "error");
+                    }
+                    else {
+                        var errorMessage = xhr.status + ': ' + xhr.statusText
+                        //swal(status, xhr.responseText, "error");
+                        swal("Erreur !", errorMessage, "error");
+
+                    }
+                }
+            })
+        }
+        );
+
+ 
+     });
+</script>

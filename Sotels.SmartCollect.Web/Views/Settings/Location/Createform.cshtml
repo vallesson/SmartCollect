@@ -1,0 +1,120 @@
+﻿@model LocationMd
+
+@{
+    ViewData["Title"] = "Createform";
+}
+
+<form class="kt-form kt-form--label-right" id="gamevtModel_form">
+    @Html.AntiForgeryToken()
+    <div class="modal fade show" id="m_modal_1" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" style="display: block;">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <div class="modal-header bg-darkblue" style="background-color: @ViewBag.ModalHeaderColor">
+                    <h5 class="modal-title" id="exampleModalLabel" style=" color:white">Nouvelle région</h5>
+                    <div class="btn btn-sm btn-icon btn-active-color-white" onclick="CloseAddlocationModal()">
+                        <!--begin::Svg Icon | path: icons/duotune/arrows/arr061.svg-->
+                        <span class="svg-icon svg-icon-1">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
+                                <rect opacity="0.5" x="6" y="17.3137" width="16" height="2" rx="1" transform="rotate(-45 6 17.3137)" fill="black" />
+                                <rect x="7.41422" y="6" width="16" height="2" rx="1" transform="rotate(45 7.41422 6)" fill="black" />
+                            </svg>
+                        </span>
+                        <!--end::Svg Icon-->
+                    </div>
+                </div>
+                <div class="modal-body">                  
+                    <div class="alert alert-primary" role="alert" id="chargadd" style="display: none">
+                        <div class="modal-body text-center">
+                            <div class="loader"></div>
+                            <div class="spinner-border text-primary" role="status">
+                                <span class="sr-only"></span>
+                            </div> Chargement en cours...
+                        </div>
+                    </div>
+                    <div class="kt-portlet__body">
+
+                        <div class="form-group">
+                            <div class="row">
+                                <div class="col-lg-12">
+                                    <input asp-for="Parentid" hidden/>
+                                    <label class="control-label" style="font-weight:bold">Nom<span class="text-danger">*</span>:</label>
+                                    <input asp-for="Name" class="form-control" />
+                                    <span asp-validation-for="Name" class="text-danger"></span>
+                                </div>
+
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+                <div class="modal-footer">
+
+                    <div class="dropdown dropdown-inline mr-2">
+                        <a id="submitGmtModel" class="btn btn-success btn-sm btn btn-hover-scale me-5">
+                            <i class="fas fa-save fs-2 me-2"></i>Enregistrer
+                        </a>
+                    </div>
+                    <div class="dropdown dropdown-inline mr-2">
+                        <a onclick="CloseAddlocationModal()" class="btn btn-danger btn-sm btn btn-hover-scale me-5">
+                            <i class="fas fa-times fs-2 me-2"></i>Fermer
+                        </a>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+</form>
+
+
+<script src="https://unpkg.com/sweetalert/dist/sweetalert.min.js"></script>
+<script src="~/lib/jquery-validation/dist/jquery.validate.min.js"></script>
+<script src="~/lib/jquery-validation-unobtrusive/jquery.validate.unobtrusive.min.js"></script>
+
+<script type="text/javascript">
+    function CloseAddlocationModal() {
+        $("#mymodal").modal("hide");
+    }
+   
+    $(document).ready(function () {
+        
+        $("#submitGmtModel").click(function (e) {
+            e.preventDefault();
+            var form = $("#gamevtModel_form");
+
+            form.validate();
+
+            if (form.valid()) {
+
+                $("#chargadd").show();
+                $.ajax({
+                    url: "@Url.Action("CreateLocation", "Location")",
+                    data: form.serialize(),
+                    type: "POST",
+                    success: function (result) {
+                        $("#chargadd").hide();
+                        if (result.isSuccess) {                         
+                            var table2 = $("#_location").DataTable();                           
+                            table2.ajax.reload();                           
+                            $("#mymodal").modal("hide");
+                            Swal.fire("", "Région enregistrée !!", "success");
+                        } else {
+
+                            Swal.fire(result.message, '', "error");
+                        }
+
+                    },
+                    error: function () {
+                        $("#chargadd").hide();
+                        $("#danger").show();
+                        $('#success').css('display', 'none');
+                        window.setTimeout($("#danger").hide(), 5000);
+                    }
+                }).always(function () {
+                    // hideLoader("form .modal-dialog");
+                });
+            }
+        });
+    });
+
+</script>

@@ -1,0 +1,328 @@
+﻿@model Sotels.SmartCollect.Web.Models.Member
+
+<div>
+    <div class="kt-portlet__body">
+        <div class="form-group ">
+            <div class="form-group">
+                <div class="row">
+                    <div class="col-lg-6">
+                        <input type="hidden" asp-for="Memberid" value="@ViewBag.id" id="membid" />
+                        <input type="hidden" asp-for="Membercode" value="@ViewBag.membcode" id="membcodid" />
+                        <input type="hidden" asp-for="Ididentity" id="ididentity" />
+                        <input type="hidden" asp-for="Isaproved" />
+
+                        <label class="control-label" style="font-weight:bold">Nom entreprise:</label>
+                        <input asp-for="Name" class="form-control btn-sm " id="name" />
+                     
+                        <br />
+                        <label class="control-label" style="font-weight:bold">Nom<b class="text-danger">*</b>:</label>
+                        <input asp-for="Contactpersonlastname" class="form-control btn-sm " id="contactpersonlastname" />
+                        <span asp-validation-for="Contactpersonlastname" class="text-danger"></span>
+                        <br />
+                        <label class="control-label" style="font-weight:bold">Prénom(s)<b class="text-danger">*</b>:</label>
+                        <input asp-for="Contactpersonfirstname" class="form-control btn-sm " id="contactpersonfirstname" />
+                        <span asp-validation-for="Contactpersonfirstname" class="text-danger"></span>
+                        <br />
+                        <label class="control-label" style="font-weight:bold">Sexe<b class="text-danger">*</b>:</label>
+                        <select asp-for="Gendercode" class="form-select form-select-sm" data-control="select2" id="gendid" asp-items="ViewBag.Genders"></select>
+                        <span asp-validation-for="Gendercode" class="text-danger"></span>
+                        <br />
+                        <p></p>
+                        <label class="control-label" style="font-weight:bold">Localisation<b class="text-danger">*</b>:</label>
+                        <select asp-for="Nationnality" class="form-select form-select-sm" data-control="select2" id="countryid" asp-items="ViewBag.Nationalities"></select>
+                        <span asp-validation-for="Nationnality" class="text-danger"></span>                        
+                        <br />
+                        <p></p>
+                      
+                        
+                        <div class="form-check form-switch form-check-custom form-check-solid me-10">
+                            <input asp-for="Isactive" class="form-check-input h-20px w-30px" id="isactive" />
+                            <label class="form-check-label" style="font-weight:bold" for="isactive">
+                                Activé
+                            </label>
+                        </div>
+                        <br />
+                        
+                        <p></p>
+                        <label asp-for="Login" class="control-label" style="font-weight:bold">Identifiant<b class="text-danger">*</b>:</label>
+                        <input asp-for="Login" disabled class="form-control btn-sm " />
+                        <input asp-for="Login" id="login" hidden />
+                        <br />
+                        <p></p>
+                        <label class="control-label" style="font-weight:bold">Zone<b class="text-danger">*</b>:</label>
+                      
+
+                        @if (!string.IsNullOrWhiteSpace(Model.ZonecodeUserCurrent))
+                        {
+                            <select disabled="@ViewBag.DisabledZone" asp-for="Zonecode" id="zoneid" class="form-select form-select-sm" data-control="select2" asp-items="ViewBag.Zones">
+                                <option value=null disabled >Toutes les zones </option>
+                            </select>
+                            <input hidden asp-for="Zonecode" />
+                        }
+                        else
+                        {
+                            <select asp-for="Zonecode" id="zoneid" class="form-select form-select-sm" data-control="select2" asp-items="ViewBag.Zones">
+                                <option value=null selected disabled>Toutes les zones </option>
+                            </select>
+                            <span asp-validation-for="Zonecode" class="text-danger"></span>
+                        }
+
+                        
+                        <br />
+                        <p></p>
+                        <label class="control-label" style="font-weight:bold">Référence pièce<b class="text-danger">*</b>:</label>
+                        <input asp-for="IdentityDocumentReference" class="form-control btn-sm " id="identityDocumentReference" />
+                        <span asp-validation-for="IdentityDocumentReference" class="text-danger"></span>
+                    </div>
+
+                    <div class="col-lg-6">
+                        @if (Model.Mustchangepass)
+                        {
+                            <label class="control-label" style="font-weight:bold">Mot de passe temporaire:</label>
+                            <input asp-for="Password" disabled class="form-control" />
+                            <input asp-for="Password" hidden class="form-control" id="password" />
+                            <br />
+                        }
+                        <p></p>
+                        <label class="control-label" style="font-weight:bold">Pièce d'identité'<b class="text-danger">*</b>:</label>
+                        <br />
+                        <a asp-controller="Members" asp-action="DownloadIdentityDocFIle" asp-route-id="@Model.Membercode"> @Model.IdentityDocumentName</a>
+                        <br />
+                        <div class="uppy" id="kt_uppy_5">
+                            <div class="uppy-wrapper">
+                                <div class="uppy-Root uppy-FileInput-container">
+                                    <input class="uppy-FileInput-input uppy-input-control" type="file" name="docIdentityfile" id="docIdentityfile" accept=".png,.jpeg,.pdf">
+                                    <label class="uppy-input-label btn btn-light-primary btn-sm btn-bold" for="docIdentityfile">Choisir une pièce d'identité</label>
+                                    <span style="font-weight: bold" class="form-text filedoc-name"></span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <br />
+                        <label class="control-label" style="font-weight:bold">Pièce supplémentaire<b class="text-danger">*</b>:</label>
+                        <br />
+                        <a asp-controller="Members" asp-action="DownloadAdditionalIdentityFIle" asp-route-id="@Model.Membercode"> @Model.AdditionalIdentityDocumentName</a>
+                        <br />
+                        <div class="uppy" id="kt_uppy_5">
+                            <div class="uppy-wrapper">
+                                <div class="uppy-Root uppy-FileInput-container">
+                                    <input class="uppy-FileInput-input uppy-input-control" type="file" name="additionaldocfiles" id="additionaldocfiles" accept=".png,.jpeg,.pdf">
+                                    <label class="uppy-input-label btn btn-light-primary btn-sm btn-bold" for="additionaldocfiles">Choisir pièce supplémentaire</label>
+                                    <span style="font-weight: bold" class="form-text addfile-name"></span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <br />
+
+
+                        <label class="control-label" style="font-weight:bold">Mobile<b class="text-danger">*</b>:</label>
+                        <input asp-for="Tel1" oninput="this.value = this.value.replace(/[^0-9]/g, '').replace(/(\..*)\./g, '$1');" class="form-control  btn-sm " id="tel1" />
+                        <span asp-validation-for="Tel1" class="text-danger"></span>
+                        <br />
+                        <label asp-for="Tel2" class="control-label" style="font-weight:bold">Téléphone:</label>
+                        <input asp-for="Tel2" oninput="this.value = this.value.replace(/[^0-9]/g, '').replace(/(\..*)\./g, '$1');" class="form-control btn-sm " id="tel2" />
+                        <br />
+
+                        <label class="control-label" style="font-weight:bold">Email:</label>
+                        <input asp-for="Email" class="form-control btn-sm " id="email" />
+                        <span asp-validation-for="Email" class="text-danger"></span>
+                        <br />
+                        <div class="uppy" id="kt_uppy_5">
+                            <div class="uppy-wrapper">
+                                <div class="uppy-Root uppy-FileInput-container">
+                                    <input class="uppy-FileInput-input uppy-input-control" type="file" id="txtFile" accept="image/*">
+                                    <label class="uppy-input-label btn btn-light-primary btn-sm btn-bold" for="txtFile">Choisir un fichier</label>
+                                    <span class="form-text text-muted file-name"></span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <p></p>
+
+                        <img id="imgViewer" width="180" height="150" style=" border: 1px solid #e6e6e6; border-radius: 10px;" src="@ViewBag.ImgUrl" />
+
+
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+
+@* <label class="control-label" style="font-weight:bold">Document:</label>
+<br />
+<a asp-controller="PendingTickets"
+   asp-action="GetDownloadableFIle"
+   asp-route-id="@Model.Betticketid"> @Model.DocumentName</a> *@
+
+<style>
+    .select2 {
+        width: 360px;
+    }
+</style>
+<script type="text/javascript">
+    $(document).ready(function () {
+    //***************************************************** */
+
+    $("#docIdentityfile").change(function (event) {
+        var files = event.target.files;
+        var test = files[0].name.split('.');
+        // Get the selected file
+        const [file] = event.target.files;
+        // Get the file name and size
+        const { name: fileName, size } = file;
+        // Convert size in bytes to kilo bytes
+        const fileSize = (size / 1000).toFixed(2);
+        // Set the text content
+        const fileNameAndSize = `${fileName} - ${fileSize}KB`;
+        document.querySelector('.filedoc-name').textContent = fileNameAndSize;
+    });
+
+
+    //***************************************************** */
+
+    $("#additionaldocfiles").change(function (event) {
+        var files = event.target.files;
+        var test = files[0].name.split('.');
+        // Get the selected file
+        const [file] = event.target.files;
+        // Get the file name and size
+        const { name: fileName, size } = file;
+        // Convert size in bytes to kilo bytes
+        const fileSize = (size / 1000).toFixed(2);
+        // Set the text content
+        const fileNameAndSize = `${fileName} - ${fileSize}KB`;
+        document.querySelector('.addfile-name').textContent = fileNameAndSize;
+    });  
+         
+        
+    $("#txtFile").change(function (event) {
+        var files = event.target.files;
+        console.log(files);
+        var test = files[0].name.split('.');
+
+        if (test[1] == "png" || test[1] == "jpeg" || test[1] == "jpg" || test[1] == "PNG" || test[1] == "JPEG" || test[1] == "JPG") {
+            // Get the selected file
+            const [file] = event.target.files;
+            // Get the file name and size
+            const { name: fileName, size } = file;
+            // Convert size in bytes to kilo bytes
+            const fileSize = (size / 1000).toFixed(2);
+            // Set the text content
+            $("#imgViewer").attr("src", window.URL.createObjectURL(files[0]));
+            const fileNameAndSize = `${fileName} - ${fileSize}KB`;
+            document.querySelector('.file-name').textContent = fileNameAndSize;
+        }
+        else {
+            document.querySelector('.file-name').textContent = '';
+            $("#txtFile").val('');
+            $("#imgViewer").attr("src", "");
+            Swal.fire('', 'Choisir un fichier', "error");
+        }
+    });
+
+    $('#gendid').select2({
+        placeholder: "Sélectionner",
+    });
+    $('#countryid').select2({
+        placeholder: "Sélectionner",
+    });
+    $('#zoneid').select2({
+        placeholder: "Sélectionner",
+    });
+
+
+
+    $("#submitmemb").click(function () {
+        var form = $("#memb_form");
+        // Effacer les messages d'erreur précédents
+        $('span.text-danger').text('');
+            $("#chargedit").show();
+            var files = $("#txtFile").prop("files"); //*** Photo file*/
+            var docIdentityfile = $("#docIdentityfile").prop("files"); //*** Identity document file*/
+            var additionaldocfiles = $("#additionaldocfiles").prop("files"); //*** Additional identity document file*/
+
+            var oStudent = {
+                Name: $("#name").val(),
+                Contactpersonlastname: $("#contactpersonlastname").val(),
+                Contactpersonfirstname: $("#contactpersonfirstname").val(),
+                Gendercode: $("#gendid").val(),
+                Nationnality: $("#countryid").val(),
+                Zonecode: $("#zoneid").val(),
+                Tel1: $("#tel1").val(),
+                Login: $("#login").val(),
+                Ididentity: $("#ididentity").val(),
+                Isactive: document.getElementById("isactive").checked,
+                Tel2: $("#tel2").val(),
+                Password: $("#password").val(),
+                Email: $("#email").val(),
+                Mustchangepass: '@Model.Mustchangepass',
+                IdentityDocumentReference: $("#identityDocumentReference").val(),
+                MemberidString: '@ViewBag.id',
+                Membercode: $("#membcodid").val()
+            };               
+            var formData = new FormData();
+
+            if (docIdentityfile.length > 0) {
+                for (var i = 0; i < docIdentityfile.length; i++) {
+                    formData.append("fileIdentityDocument", docIdentityfile[i]);
+                }
+            }
+
+            if (additionaldocfiles.length > 0) {
+                for (var i = 0; i < additionaldocfiles.length; i++) {
+                    formData.append("fileAdditionalIdentityDocument", additionaldocfiles[i]);
+                }
+            }
+            
+            if (files.length > 0) {
+                for (var i = 0; i < files.length; i++) {
+                    formData.append("file", files[i]);
+                }
+            }
+                formData.append("members", JSON.stringify(oStudent));
+                $.ajax({
+                    type: "PUT",
+                    url: "/Members/UpdateMember",
+                    data: formData,
+                    processData: false,
+                    contentType: false,
+                    success: function (result) {
+                        $("#chargedit").hide();
+
+                    if (!result.isSuccess && result.errorCode == "420") {
+                        // Afficher les erreurs
+                        result.errors.forEach(function (error) {
+                            $('span[data-valmsg-for="' + error.propertyName + '"]').text(error.errorMessage);
+                        });
+                    }
+                    else if (result.isSuccess) {
+                        $("#mymodalMembers").modal("hide");
+                        var table = $("#members_datatable").DataTable();
+                        table.ajax.reload();
+                        Swal.fire('', 'Modification effectuée !!', "success");                        
+                    }
+                    else {
+                        Swal.fire("", result.message, "error");
+
+                    }
+
+                    },
+                    error: function (jqXhr, textStatus, errorMessage) {
+                        console.debug(jqXhr);
+                        $("#chargedit").hide();
+                        swal(textStatus, jqXhr.responseText, "error");
+                    }
+                }).always(function () {
+                    // hideLoader("form .modal-dialog");
+                });
+            
+    });
+
+
+    });
+
+</script>

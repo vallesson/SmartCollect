@@ -1,0 +1,424 @@
+﻿@using Microsoft.AspNetCore.Authorization
+@using Sotels.SmartCollect.Web.Const
+@inject IAuthorizationService AuthorizationService
+
+<div id="mymodal_activ" class="modal fade" tabindex="-1" role="dialog" aria-labelledby="appModalLabel" aria-hidden="true"></div>
+@* //********** Modal infos  *************************// *@
+
+<style>
+
+
+    .select2 {
+        width: 350px;
+    }
+</style>
+
+
+
+
+<div class="modal fade" id="alertact" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel"
+     aria-hidden="true" *ngIf="modal">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header" style="background-color: #ffa800; color:white">
+                <h5 class="modal-title" id="exampleModalLabel" style="text-align:center; color:white;padding-left: 190px;font-size: 16px; font-weight: bold;">Infos! </h5>
+                <div class="btn btn-sm btn-icon btn-active-color-white" data-bs-dismiss="modal">
+                    <!--begin::Svg Icon | path: icons/duotune/arrows/arr061.svg-->
+                    <span class="svg-icon svg-icon-1">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
+                            <rect opacity="0.5" x="6" y="17.3137" width="16" height="2" rx="1" transform="rotate(-45 6 17.3137)" fill="black" />
+                            <rect x="7.41422" y="6" width="16" height="2" rx="1" transform="rotate(45 7.41422 6)" fill="black" />
+                        </svg>
+                    </span>
+                    <!--end::Svg Icon-->
+                </div>
+            </div>
+            <div class="modal-body">
+                <h5 style=" text-align:center"> Sélectionner une demande </h5>
+
+            </div>
+            <div class="modal-footer">
+
+                <div class="dropdown dropdown-inline mr-2">
+                    <a data-bs-dismiss="modal" class="btn btn-danger btn-sm btn btn-hover-scale me-5">
+                        <i class="fs-2 me-2"></i>Fermer
+                    </a>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>
+<div class="d-flex flex-column-fluid">
+    <div class="container">
+
+        <!--begin::Card-->
+        <div class="card card-custom gutter-b">
+            <div class="card-header flex-wrap py-3">
+                <div class="card-title">
+                    <h3 class="card-label">
+                        Demande de reversement
+                        <span class="d-block text-muted pt-2 font-size-sm"> </span>
+                    </h3>
+                </div>
+                <div class="card-toolbar">
+                    <!--begin::Dropdown-->
+                    @if (AuthorizationService.AuthorizeAsync(User, ComptabPolicies.ApproveReversal).Result.Succeeded)
+                    {
+                        <div class="dropdown dropdown-inline mr-2">
+                            <a onclick="onConfirmClick()" class="btn btn-sm btn btn-success btn-hover-scale me-5">
+                                Aprouver
+                            </a>
+                        </div>
+                    }
+                     @if (AuthorizationService.AuthorizeAsync(User, ComptabPolicies.RejetReversal).Result.Succeeded)
+                    {
+                        <div class="dropdown dropdown-inline mr-2">                            
+                            <a onclick="onRejetClick()" class="btn btn-sm btn btn-danger btn-hover-scale me-5">
+                                Rejeter
+                            </a>
+                        </div>
+                    }
+                     @if (AuthorizationService.AuthorizeAsync(User, ComptabPolicies.InitialReversal).Result.Succeeded)
+                    {
+                        <div class="dropdown dropdown-inline mr-2">                           
+                            <a onclick="onEditClick()" class="btn btn-sm btn btn-primary btn-hover-scale me-5">
+                                <i class="fas fa-edit fs-2 me-2"></i>Editer
+                            </a>
+                        </div>
+                    }
+                    <!--end::Dropdown-->
+                    <!--begin::Button-->
+                    <!--end::Button-->
+                </div>
+            </div>
+
+            <div class="card-body">
+                
+
+                <div class="alert alert-primary" role="alert" id="chargacti" style="display: none">
+                    <div class="modal-body text-center">
+                        <div class="loader"></div>
+                        <div class="spinner-border text-primary" role="status">
+                            <span class="sr-only"></span>
+                        </div> Chargement en cours...
+                    </div>
+                </div>
+
+                <form>
+                    <div class="form-group row">
+                        <div class="col-lg-3">
+                            <div class="input-daterange input-group" style="align-items: center;">
+                                <div class="input-daterange input-group" id="kt_datepicker">
+                                    <input style="width: 90px;" class="form-control" id="datedebut" type="text" name="datedebut" placeholder="Date début" required />
+                                    &#160;&#160;
+                                    <input style="width: 90px;" class="form-control" id="datefin" type="text" name="datefin" placeholder="Date fin" required />
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-lg-3">
+                            <div class="input-daterange input-group" style="align-items: center;">
+                                <div class="input-daterange input-group" id="kt_datepicker">
+                                  
+                                    <select class="form-select form-select-sm" data-control="select2" id="comboactivityid" asp-items="ViewBag.Activities">
+                                        <option selected value=null>Toutes les activités</option>
+                                    </select>
+
+                                </div>
+                            </div>
+                        </div>                       
+
+                        <div class="col-lg-2 ">
+                            <a id="searchAlltransactionbtn" class="btn btn-primary btn-sm btn btn-hover-scale me-5">
+                                <i class="bi bi-search fs-2"></i>Chercher
+                            </a>
+                        </div>
+
+                    </div>
+
+                </form>
+
+                <div class="separator border-primary border-3 my-10"></div>
+                <!--begin: Datatable-->
+                <table class="table table-row-bordered gy-5" id="reversal_datatable">
+                    <thead>
+                        <tr class="fw-bold fs-6 text-muted">
+                            <th hidden> </th>
+                            <th hidden> </th>
+                            <th style="font-weight:bold"> Date  </th>
+                            <th style="font-weight:bold"> Activité  </th>
+                            <th style="font-weight:bold"> Adhérent  </th>
+                            <th style="font-weight:bold"> Montant  </th>
+                            <th style="font-weight:bold"> Description </th>
+                            <th style="font-weight:bold">  Statut  </th>
+                        </tr>
+                    </thead>
+
+                </table>
+                <!--end: Datatable-->
+            </div>
+        </div>
+        <!--end::Card-->
+
+    </div>
+
+</div>
+
+<script src="~/js/jquery-3.7.1.js"></script>
+<script src="~/lib/jquery-validation/dist/jquery.validate.min.js"></script>
+<script src="~/lib/jquery-validation-unobtrusive/jquery.validate.unobtrusive.min.js"></script>
+<script src="https://unpkg.com/sweetalert/dist/sweetalert.min.js"></script>
+
+<script type="text/javascript">
+
+    function onEditClick() {
+
+        var table = $('#reversal_datatable').DataTable();
+        var reversalId = table.cell('.selected', 0).data();
+        var reversalstatus = table.cell('.selected', 1).data();
+        var url = '@Url.Action("EditReversalModal", "AskReversal")';
+
+        if (reversalId == null) {
+            $('#alertact').modal('show'); return;
+            return;
+        }
+        else if (reversalstatus == "01") { Swal.fire("", "Demande déjà traitée. ", "warning"); return; }
+        else {
+            $("#chargacti").show();
+            $.get(url, { 'reversalId': reversalId },
+                function (result) {
+                    $("#chargacti").hide();
+                    $("#mymodal_activ").html(result);
+                    $('#mymodal_activ').modal('show');
+
+                });
+        }
+    }
+
+    function onConfirmClick() {
+       
+        var table = $('#reversal_datatable').DataTable();
+        var reversalId = table.cell('.selected', 0).data();
+        var reversalstatus = table.cell('.selected', 1).data();
+        var url = '@Url.Action("ConfirmReversalModal", "AskReversal")';
+
+        if (reversalId == null) {
+            $('#alertact').modal('show'); return;
+            return;
+        }
+        else if (reversalstatus == "01") { Swal.fire("", "Demande déjà traitée. ", "warning"); return; }
+        else {
+            $("#chargacti").show();
+            $.get(url, { 'reversalId': reversalId },
+                function (result) {
+                    $("#chargacti").hide();
+                    $("#mymodal_activ").html(result);
+                    $('#mymodal_activ').modal('show');
+
+                });
+        }
+    }
+
+    function onRejetClick() {
+        var table = $('#reversal_datatable').DataTable();
+        var reversalId = table.cell('.selected', 0).data();
+        var reversalstatus = table.cell('.selected', 1).data();
+        var url = '@Url.Action("RejetReversalModal", "AskReversal")';
+        if (reversalId == null) {
+            $('#alertact').modal('show'); return;
+            return;
+        }
+        else if (reversalstatus == "01") { Swal.fire("", "Demande déjà traitée. ", "warning"); return; }
+        else {
+            $("#chargacti").show();
+            $.get(url, { 'reversalId': reversalId },
+                function (result) {
+
+                    $("#chargacti").hide();
+                    $("#mymodal_activ").html(result);
+                    $('#mymodal_activ').modal('show');
+                });
+        }
+            
+    }
+
+        $(document).ready(function () {
+
+        $('#comboactivityid').select2({
+            placeholder: "Toutes les activités",
+            allowClear: true
+        });
+
+
+
+        $("#reversal_datatable").DataTable({
+            responsive: !0,
+            responsive: true,
+            select: {
+                style: 'single'
+            },
+            dom: "<'row'<'col-sm-3'f><'col-sm-8'><'col-sm-1 text-right'B>>\n" + // Recherche à gauche, Bouton à droite
+                "<'row'<'col-sm-12'tr>>\n" +
+                "<'row'<'col-sm-5'i><'col-sm-7'p>>",
+            
+            buttons: [],
+            language: {
+                decimal: ",",
+                thousands: ".",
+                info: "Affichage de _START_ à _END_ sur _TOTAL_ entrées",
+                infoEmpty: "Affichage de 0 à 0 sur 0 entrées",
+                infoFiltered: "(filtré de _MAX_ entrées au total)",
+                lengthMenu: "Afficher _MENU_ entrées",
+                loadingRecords: "Chargement...",
+                processing: "Traitement...",
+                search: "Rechercher:",
+                zeroRecords: "Aucun enregistrement trouvé",
+                paginate: {
+                    first: "Premier",
+                    last: "Dernier",
+                    next: "Suivant",
+                    previous: "Précédent"
+                },
+                aria: {
+                    sortAscending: ": activer pour trier la colonne par ordre croissant",
+                    sortDescending: ": activer pour trier la colonne par ordre décroissant"
+                }
+            },
+            aoColumnDefs: [{
+                "aTargets": [2],
+                "mRender": function (data, type, full) {
+                    var formmatedvalue = data.toLocaleString()
+                    return formmatedvalue;
+                }
+            }],
+            //************* Url.Action("Fonction","Controller") *****//
+            // ajax: "@Url.Action("GetListReversal", "AskReversal")",
+            "columns": [
+                { "data": "reversalId", visible: false },
+                { "data": "reversalStatus", "visible": false },
+                { "data": "createDateString" },
+                { "data": "activityName" },
+                { "data": "memberFullName" },
+                { "data": "amount" },
+                { "data": "description" },
+                {
+                    "data": "statusLabel",
+
+                    "render": function (data, type, full, meta) {
+                        var statusTransact = {
+                            'Effectué': { "title": "Effectué", "state": "success" },
+                            'En attente': { "title": "En attente", "state": "warning" },
+                            'Approuvé': { "title": "Approuvé", "state": "warning" },
+                            'Echoué': { "title": "Echoué", "state": "danger" },
+                            'Rejeté': { "title": "Rejeté", "state": "danger" },
+                            'Paiement initié': { "title": "Paiement initié", "state": "primary" }
+                        };
+                        if (typeof statusTransact[data] === 'undefined') {
+                            return data;
+                        }
+                        return '<span class="ms-2 badge badge-light-' + statusTransact[data]['state'] + ' fw-bold">' + statusTransact[data]['title'] + '</span>';
+                    }
+
+                }
+
+            ]
+
+        });
+
+
+        $("#searchAlltransactionbtn").click(function (e) {
+            e.preventDefault();
+
+            // var collectorid = $('#collectorid').val();
+            // var memberid = $('#combomembersid').val();
+            var activityid = $('#comboactivityid').val();
+            var datedebut = $('#datedebut').val();
+            var datefin = $('#datefin').val();
+            $("#chargacti").show();
+
+            $.ajax({
+                url: "@Url.Action("SearchReversal", "AskReversal")",
+                content: "application/json; charset=utf-8",
+                dataType: "json",
+                data: { datedebut: datedebut, datefin: datefin, activityid: activityid },
+                type: "POST",
+                success: function (result) {
+                    $("#chargacti").hide();
+                    //  console.log(result);
+                    var table = $('#reversal_datatable').DataTable();
+                    table.clear();
+                    table.rows.add(result).draw();
+                },
+                error: function (xhr, status, error) {
+                    if (xhr.status == 0) {
+                        swal("Erreur !", "Network error", "error");
+                    }
+                    if (xhr.status == 400) {
+                        swal(error, xhr.responseText, "error");
+                    }
+                    else {
+                        var errorMessage = xhr.status + ': ' + xhr.statusText
+                        //swal(status, xhr.responseText, "error");
+                        swal("Erreur !", errorMessage, "error");
+
+                    }
+                }
+            }).always(function () {
+            });
+
+        });
+
+
+
+
+    });
+
+
+
+
+   
+
+</script>
+
+<script>
+    $(document).ready(function () {
+
+        $("#datedebut").daterangepicker({
+            singleDatePicker: true,
+            showDropdowns: true,
+            minYear: 2022,
+            maxYear: parseInt(moment().format("YYYY"), 10) + 10,
+            autoApply: true, // Fermeture automatique après sélection
+            locale: {
+                format: 'DD/MM/YYYY',
+                daysOfWeek: ["Di", "Lu", "Ma", "Me", "Je", "Ve", "Sa"],
+                monthNames: [
+                    "Janvier", "Février", "Mars", "Avril", "Mai", "Juin",
+                    "Juillet", "Août", "Septembre", "Octobre", "Novembre", "Décembre"
+                ],
+                firstDay: 1 // Lundi comme premier jour de la semaine
+            }
+        }
+        );
+
+        $("#datefin").daterangepicker({
+            singleDatePicker: true,
+            showDropdowns: true,
+            minYear: 2022,
+            maxYear: parseInt(moment().format("YYYY"), 10) + 10,
+            autoApply: true, // Fermeture automatique après sélection
+            locale: {
+                format: 'DD/MM/YYYY',
+                daysOfWeek: ["Di", "Lu", "Ma", "Me", "Je", "Ve", "Sa"],
+                monthNames: [
+                    "Janvier", "Février", "Mars", "Avril", "Mai", "Juin",
+                    "Juillet", "Août", "Septembre", "Octobre", "Novembre", "Décembre"
+                ],
+                firstDay: 1 // Lundi comme premier jour de la semaine
+            }
+        }
+        );
+
+    });
+</script>

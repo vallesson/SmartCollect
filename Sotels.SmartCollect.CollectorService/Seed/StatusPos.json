@@ -1,0 +1,30 @@
+[
+  {
+    "StatusPosCode": "01",
+    "Value": " Hors Service"
+  },
+  {
+    "StatusPosCode": "02",
+    "Value": "En service"
+  },
+  {
+    "StatusPosCode": "03",
+    "Value": "En panne"
+  },
+  {
+    "StatusPosCode": "04",
+    "Value": "En stock"
+  },
+  {
+    "StatusPosCode": "05",
+    "Value": "Désactivé"
+  },
+  {
+    "StatusPosCode": "06",
+    "Value": "Bloqué"
+  },
+  {
+    "StatusPosCode": "07",
+    "Value": "Volé"
+  }
+]

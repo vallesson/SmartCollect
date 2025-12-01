@@ -1,0 +1,160 @@
+﻿@model Sotels.SmartCollect.Web.Models.Reversal.ReversalRequestMd;
+@using System.Globalization
+@using Sotels.SmartCollect.Web.Const;
+@{
+    await Html.RenderPartialAsync("_ValidationScriptsPartial");
+}
+
+<div class="alert alert-primary" role="alert" id="chargEdit" style="display: none">
+    <div class="modal-body text-center">
+        <div class="loader"></div>
+        <div class="spinner-border text-primary" role="status">
+            <span class="sr-only"></span>
+        </div> Chargement en cours...
+    </div>
+</div>
+
+@{
+    NumberFormatInfo nfi1 = new CultureInfo("fr-FR", false).NumberFormat;
+    nfi1.NumberGroupSeparator = " ";
+    var amountTotal = Convert.ToInt64(Model.Amount).ToString("N0", nfi1);
+}
+
+<!-- Adhérent -->
+<div class="form-group">
+    <label for="adherent">Adhérent<span class="text-danger">*</span>:</label>
+    <select class="form-select form-select-sm" data-control="select2" id="adherent" asp-for="Memberid" asp-items="ViewBag.Members">
+        <option value="">Sélectionnez...</option>
+    </select>
+    <span class="text-danger error-message" id="adherentError"></span>
+</div>
+
+<!-- Opérateur -->
+<div class="form-group">
+    <label for="operator">Opérateur<span class="text-danger">*</span>:</label>
+    <select class="form-select form-select-sm" data-control="select2" id="operator" asp-for="Provider">
+        <option value="">Sélectionnez...</option>
+        <option value="orange">Orange</option>
+        <option value="mtn">Mtn</option>
+        <option value="moov">Moov</option>
+    </select>
+    <span class="text-danger error-message" id="operatorError"></span>
+</div>
+<!-- Numéro -->
+@* <div class="form-group">
+    <label for="phoneNumber">Numéro<span class="text-danger">*</span>:</label>
+    <input type="text" class="form-control" id="phoneNumber" asp-for="Msisdn" oninput="this.value = this.value.replace(/[^0-9]/g, '').replace(/(\..*)\./g, '$1');" placeholder="Entrer le numéro">
+    <span class="text-danger error-message" id="phoneError"></span>
+</div> *@
+
+
+<div class="form-group">
+    <label for="phoneNumber">Numéro<span class="text-danger">*</span>:</label>
+    <div class="input-group">
+        <div class="input-group-prepend">
+            <span class="input-group-text">
+                @ViewBag.CountryCode
+            </span>
+        </div>
+        <input type="text" class="form-control" id="phoneNumber" asp-for="Msisdn" oninput="this.value = this.value.replace(/[^0-9]/g, '').replace(/(\..*)\./g, '$1');" placeholder="Entrer le numéro">
+    </div>
+    <span class="form-text text-warning">Veuillez entrer le numéro sans le code pays.</span>
+    <span class="text-danger error-message" id="phoneError"></span>
+</div>
+
+
+<!-- Montant -->
+<div class="form-group">
+    <label for="phoneNumber">Montant<span class="text-danger">*</span>:</label>
+    <input type="text" class="form-control" asp-for="Amount" disabled id="amountid" value="@amountTotal" data-value="@Model.Amount">
+</div>
+
+
+<input hidden asp-for="ReversalId" id="reversalid" />
+<input hidden asp-for="Amount" id="totalid" />
+<input hidden asp-for="Msisdn" id="msisdnid" />
+<input hidden asp-for="Provider" id="operator" />
+
+
+<script src="~/lib/jquery-validation/dist/jquery.validate.min.js"></script>
+<script src="~/lib/jquery-validation-unobtrusive/jquery.validate.unobtrusive.min.js"></script>
+<script src="https://unpkg.com/sweetalert/dist/sweetalert.min.js"></script>
+
+<script type="text/javascript">
+
+    $(document).ready(function () {
+            $('#submitedit').click(function () {
+                var isValid = true;
+                var adherent = $("#adherent").val();
+                var operator = $("#operator").val();
+                var phoneNumber = $("#phoneNumber").val();
+                // Réinitialiser les erreurs
+                $(".error-message").text("");
+
+                // Validation des champs
+                if (!adherent) {
+                    $("#adherentError").text("Veuillez sélectionner un adhérent.");
+                    isValid = false;
+                }
+
+                if (!operator) {
+                    $("#operatorError").text("Veuillez sélectionner un opérateur.");
+                    isValid = false;
+                }
+                if (!phoneNumber) {
+                    $("#phoneError").text("Veuillez entrer un numéro.");
+                    isValid = false;
+                }
+                if (!isValid) {
+                    return;
+                }
+
+                var formData = {
+                    ReversalId: $("#reversalid").val(),
+                    Provider: $("#operator").val(),
+                    Memberid: $("#adherent").val(),
+                    Amount: parseFloat($("#totalid").val()),
+                    Msisdn: $("#phoneNumber").val()
+                };
+
+                $('#submitedit').addClass('disabled');
+                $("#chargEdit").show();
+
+                $.ajax({
+                    url: "/AskReversal/UpdateReversal",
+                    type: "POST",
+                    contentType: "application/json",
+                    data: JSON.stringify(formData),
+                    success: function (result) {
+                        $("#chargEdit").hide();
+                        if (!result.isSuccess) {
+                            $('#submitedit').removeClass('disabled');
+                            Swal.fire("", result.errorMessage, "error");
+                        }
+                        else {
+                            $("#mymodal_activ").modal("hide");
+                            Swal.fire("", result.errorMessage, "success");
+                        }
+                    },
+                    error: function (jqXhr, textStatus, errorMessage) {
+                        if (xhr.status == 0) {
+                            Swal.fire('Erreur !', 'Network error', 'error');
+                        }
+                        if (xhr.status == 400) {
+                            Swal.fire(error, xhr.responseText, 'error');
+                        }
+                        else {
+                            var errorMessage = xhr.status + ': ' + xhr.statusText
+                            Swal.fire('Erreur !', errorMessage, 'error');
+
+                        }
+                    }
+                });
+
+
+            });
+        
+    });
+
+
+</script>

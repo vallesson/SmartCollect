@@ -1,0 +1,10 @@
+[
+  {
+    "TransactionSensCode": "01",
+    "Name": "Credit"
+  },
+  {
+    "TransactionSensCode": "02",
+    "Name": "Debit"
+  }
+]

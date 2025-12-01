@@ -1,0 +1,321 @@
+﻿@model Sotels.SmartCollect.Web.Models.EmployeeModel
+
+@{
+    await Html.RenderPartialAsync("_ValidationScriptsPartial");
+}
+
+<div class="modal fade" id="loadMe" tabindex="-1" role="dialog" aria-labelledby="loadMeLabel">
+    <div class="modal-dialog modal-sm" role="document">
+        <div class="modal-content">
+            <div class="modal-body text-center">
+                <div class="loader"></div>
+                <div class="spinner-border text-primary" role="status">
+                    <span class="sr-only"></span>
+                </div> Chargement en cours...
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+<div class="row">
+    <div class="col-md-4">
+        <form class="kt-form kt-form--label-right" id="employ_form">
+            @Html.AntiForgeryToken()
+            <div class="modal fade show" id="m_modal_1" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true" style="display: block;">
+                <div class="modal-dialog modal-dialog-centered modal-lg " role="document">
+                    <div class="modal-content">
+                        <div class="modal-header" style="background-color: @ViewBag.ModalHeaderColor ">
+                            <h5 class="modal-title" id="exampleModalLabel" style=" color:white"> Nouvel utilisateur </h5>
+                            <div class="btn btn-sm btn-icon btn-active-color-white" onclick="CloseAddModal()">
+                                <!--begin::Svg Icon | path: icons/duotune/arrows/arr061.svg-->
+                                <span class="svg-icon svg-icon-1">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
+                                        <rect opacity="0.5" x="6" y="17.3137" width="16" height="2" rx="1" transform="rotate(-45 6 17.3137)" fill="black" />
+                                        <rect x="7.41422" y="6" width="16" height="2" rx="1" transform="rotate(45 7.41422 6)" fill="black" />
+                                    </svg>
+                                </span>
+                                <!--end::Svg Icon-->
+                            </div>
+                        </div>
+                        <div class="modal-body">
+
+                            <div class="alert alert-primary" role="alert" id="addchargeid" style="display: none">
+                                <div class="modal-body text-center">
+                                    <div class="loader"></div>
+                                    <div class="spinner-border text-primary" role="status">
+                                        <span class="sr-only"></span>
+                                    </div> Chargement en cours...
+                                </div>
+                            </div>                           
+
+                                <div class="kt-portlet__body">
+                                    <div class="form-group ">
+
+                                            <div class="row">
+                                                <div class="col-lg-6">
+                                                    <input type="hidden" asp-for="Idemployee" />
+                                                    <label class="control-label" style="font-weight:bold">Identifiant<b class="text-danger">*</b>:</label>
+                                                    <input asp-for="Login" class="form-control btn-sm " id="loginid" />
+                                                    <span asp-validation-for="Login" class="text-danger"></span> <br />                                                  
+
+
+                                                    <label class="control-label" style="font-weight:bold">Région:</label><br />
+
+                                              @if (Model.LocationidUserCurrent is Guid && Model.LocationidUserCurrent != Guid.Empty)
+                                                {
+                                                <select asp-for="Locationid" disabled="@ViewBag.DisabledLocation" id="comboboxLocationId"
+                                                        class="form-select form-select-sm" data-control="select2" asp-items="ViewBag.Location">
+                                                        <option value="">Toutes les régions  </option>
+                                                    </select>
+                                                <input type="hidden" asp-for="Locationid" />
+                                                }
+                                                else
+                                                {
+                                                    <select asp-for="Locationid" id="comboboxLocationId" 
+                                                        class="form-select form-select-sm" data-control="select2" asp-items="ViewBag.Location">
+                                                        <option selected value="">Toutes les régions  </option>
+                                                    </select>
+                                                }
+                                                    
+                                                    <br />
+                                                      <p></p>
+                                                    <label class="control-label" style="font-weight:bold">Agence:</label><br />
+
+                                            @if (Model.AgencyidUserCurrent is Guid && Model.AgencyidUserCurrent != Guid.Empty)
+                                                {
+                                                <select asp-for="Agencyid" disabled="@ViewBag.DisabledAgency" id="comboboxAgencyId"
+                                                        class="form-select form-select-sm" data-control="select2" asp-items="ViewBag.Agencies">
+                                                        <option value="">Toutes les  agences </option>
+                                                    </select>
+                                                <input type="hidden" asp-for="Agencyid" />
+                                                }
+                                                else
+                                                {
+                                                <select asp-for="Agencyid" id="comboboxAgencyId" class="form-select form-select-sm" data-control="select2" asp-items="ViewBag.Agencies">
+                                                        <option selected value="">Toutes les  agences </option>
+                                                 </select>
+                                                }
+                                                    <br />
+                                                      <p></p>
+                                                    <label class="control-label" style="font-weight:bold">Zone:</label><br />
+
+                                            @if (!string.IsNullOrWhiteSpace(Model.ZonecodeUserCurrent))
+                                                {
+                                                <select disabled="@ViewBag.DisabledZone" asp-for="Zonecode" id="comboboxZoneId" class="form-select form-select-sm" data-control="select2" asp-items="ViewBag.Zones">
+                                                        <option selected value="">Toutes les zones </option>
+                                                    </select>
+                                                <input type="hidden" asp-for="Zonecode" />
+                                                }
+                                                else
+                                                {
+                                                <select asp-for="Zonecode" id="comboboxZoneId" class="form-select form-select-sm" data-control="select2" asp-items="ViewBag.Zones">
+                                                        <option value="">Toutes les zones </option>
+                                                    </select>
+                                                }
+                                                    <br />
+                                                      <p></p>
+                                                    <label class="control-label" style="font-weight:bold">Nom<b class="text-danger">*</b>:</label>
+                                                    <input asp-for="Lastname" class="form-control btn-sm " />
+                                                    <span asp-validation-for="Lastname" class="text-danger"></span>
+                                                    <br />
+                                                    <label class="control-label" style="font-weight:bold">Prénom(s)<b class="text-danger">*</b>:</label>
+                                                    <input asp-for="Firstname" class="form-control btn-sm " />
+                                                    <span asp-validation-for="Firstname" class="text-danger"></span>
+                                                    <br />
+                                                </div>
+                                                <div class="col-lg-6">
+                                                     <label class="control-label" style="font-weight:bold">Fonction:</label>
+                                                    <input asp-for="Job" class="form-control btn-sm " />
+                                                    <br />
+                                            <label class="control-label" style="font-weight:bold">Sexe<b class="text-danger">*</b>:</label><br />
+                                            <select id="genderId" asp-for="Gender" class="form-select form-select-sm" data-control="select2">
+                                                   <option selected value="">Sélectionner</option>
+                                                        <option value="M">M</option>
+                                                        <option value="F">F</option>
+                                            </select>  <br />
+                                                 <span asp-validation-for="Gender" class="text-danger"></span>
+                                                    <br />
+                                                      <p></p>
+                                                   
+                                                    <label class="control-label" style="font-weight:bold">Adresse:</label>
+                                                    <input asp-for="Address" class="form-control btn-sm " />
+                                                    <br />
+                                                    <label class="control-label" style="font-weight:bold">Mobile <b class="text-danger">*</b>:</label>
+                                                    <input oninput="this.value = this.value.replace(/[^0-9]/g, '').replace(/(\..*)\./g, '$1');" asp-for="Mob1" class="form-control btn-sm " id="mob1" />
+                                                    <span asp-validation-for="Mob1" class="text-danger"></span>
+                                                    <br />
+                                             <label class="control-label" style="font-weight:bold">Email <b class="text-danger">*</b>:</label>
+                                                    <input asp-for="Email" class="form-control btn-sm " id="email" />
+                                                    <span asp-validation-for="Email" class="text-danger"></span>
+
+                                                </div>
+                                            </div>
+                                        </div>
+                                   
+                                </div>                          
+
+
+                        </div>
+                        <div class="modal-footer">
+                            <div class="form-group">
+                              
+                                <a id="submit" class="btn btn-success btn-sm btn btn-hover-scale me-5">
+                                    <i class="fas fa-save fs-2 me-2"></i>Enregistrer
+                                </a>
+                                <a onclick="CloseAddModal()" class="btn btn-danger btn-sm btn btn-hover-scale me-5">
+                                    <i class="fas fa-times fs-2 me-2"></i>Fermer
+                                </a>
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+
+<style>
+   /*  .select2 {
+        width: 320px;
+    } */
+</style>
+<script type="text/javascript">
+
+    function CloseAddModal() {
+        $("#mymodal").modal("hide");
+    }
+
+    $(document).ready(function () {
+    // Select2
+    $('#genderId').select2({ placeholder: "Sélectionner agence", });
+    $('#comboboxLocationId').select2({allowClear: true });
+    $('#comboboxAgencyId').select2({allowClear: true });
+    $('#comboboxZoneId').select2({allowClear: true });
+
+    //***** get agency by Location ***********************/
+    $("#comboboxLocationId").on('change', function () {
+        var Locationid = $('#comboboxLocationId option:selected').val();
+
+        $.ajax({
+            type: 'Get',
+            data: { Locationid: Locationid },
+            url: '@Url.Action("GetAgencyByLocation", "Location")',
+            success: function (result) {
+                var zones = '<option value="">' + 'Toutes les zones' + '</option> ';
+                var agency = '<option value="">' + 'Toutes les agences' + '</option> ';
+                for (var i = 0; i < result.length; i++) {
+                    agency += '<option value="' + result[i].agencyid + '">' + result[i].name + '</ option> '
+                }
+                $('#comboboxAgencyId').html(agency);
+                $('#comboboxZoneId').html(zones);
+            }
+        })
+    });
+
+    //***** get zone by Agency ***********************/
+    $("#comboboxAgencyId").on('change', function () {
+        var agencyid = $('#comboboxAgencyId option:selected').val();
+
+        $.ajax({
+            type: 'Get',
+            data: { agencyid: agencyid },
+            url: '@Url.Action("GetZoneByAgency", "Location")',
+            success: function (result) {
+                var zones = '<option value="">' + 'Toutes les zones' + '</option> ';
+                for (var i = 0; i < result.length; i++) {
+                    zones += '<option value="' + result[i].zonecode + '">' + result[i].name + '</ option> '
+                }
+                $('#comboboxZoneId').html(zones);
+
+            }
+        })
+    });
+    });
+
+</script>
+
+<script src="~/lib/jquery-validation/dist/jquery.validate.min.js"></script>
+<script src="~/lib/jquery-validation-unobtrusive/jquery.validate.unobtrusive.min.js"></script>
+<script src="https://unpkg.com/sweetalert/dist/sweetalert.min.js"></script>
+
+<script type="text/javascript">
+    $(document).ready(function () {
+
+        $("#submit").click(function (e) {
+            e.preventDefault();
+            var form = $("#employ_form");
+            // Effacer les messages d'erreur précédents
+            $('span.text-danger').text('');
+
+            var newinput = $("#loginid").val();
+            newinput = newinput.replace(/[éèêë]/gi, "e");
+            newinput = newinput.replace(/[ÉÈÊË]/gi, "E");
+            newinput = newinput.replace(/[ÁÀÃÂÄ]/gi, "A");
+            newinput = newinput.replace(/[áàãâä]/gi, "a");
+            newinput = newinput.replace(/[ÍÌÎÏ]/gi, "I");
+            newinput = newinput.replace(/[íìîï]/gi, "i");
+            newinput = newinput.replace(/[ÓÒÔÕÖ]/gi, "O");
+            newinput = newinput.replace(/[óòôõö]/gi, "o");
+            newinput = newinput.replace(/[ÚÙÛÜ]/gi, "U");
+            newinput = newinput.replace(/[úùûü]/gi, "u");
+            newinput = newinput.replace(/[Ñ]/gi, "N");
+            newinput = newinput.replace(/[ñ]/gi, "n");
+            newinput = newinput.replace(/[ç]/gi, "c");
+
+            document.getElementById("loginid").value = newinput;
+           
+                $("#addchargeid").show();
+                
+                $.ajax({
+                    url: "@Url.Action("Create", "Employees")",
+                    data: form.serialize(),
+                    type: "POST",
+                    success: function (result) {
+
+                        $("#addchargeid").hide();
+
+                    if (!result.isSuccess && result.errorCode == "420") {
+                        // Afficher les erreurs
+                        result.errors.forEach(function (error) {
+                            $('span[data-valmsg-for="' + error.propertyName + '"]').text(error.errorMessage);
+                        });
+                    }
+                    else if (result.isSuccess) {
+                        var table = $('#employt_datatable').DataTable();
+                        table.clear();
+                        table.ajax.reload();
+                        $("#mymodal").modal("hide");
+                        Swal.fire("", "Utilisateur créé !", "success");
+                    }
+                    else {
+                        Swal.fire("", result.message, "error");
+                    }
+
+                    },
+                    error: function (xhr, status, error) {
+                        console.error(xhr);
+                        $("#loadMe").modal("hide");
+                        if (xhr.status == 0) {
+                            swal("Erreur !", "Network error", "error");
+                        }
+                        if (xhr.status == 400) {
+                            swal(error, xhr.responseText, "error");
+                        }
+                        else {
+                            var errorMessage = xhr.status + ': ' + xhr.statusText
+                            //swal(status, xhr.responseText, "error");
+                            swal("Erreur !", errorMessage, "error");
+
+                        }
+                    }
+                });
+            
+          
+
+        });
+
+    });
+</script>

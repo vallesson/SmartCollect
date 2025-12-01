@@ -1,0 +1,147 @@
+﻿@model Sotels.SmartCollect.Web.Models.Reversal.ReversalRequestMd;
+@{
+    await Html.RenderPartialAsync("_ValidationScriptsPartial");
+};
+@using Microsoft.AspNetCore.Authorization
+@using Sotels.SmartCollect.Web.Const
+@inject IAuthorizationService AuthorizationService
+
+
+@{
+    bool isDisabled = Model.ReversalStatus == StatusReversal.Approved || Model.ReversalStatus == StatusReversal.PayInitial;
+}
+
+<div class="row">
+    <div class="col-md-4">
+        <form class="kt-form kt-form--label-right" id="docform">
+            @Html.AntiForgeryToken()
+            <div class="modal fade show" id="m_modal_1" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true" style="display: block;">
+                <div class="modal-dialog" role="document">
+                    <div class="modal-content">
+                        <div class="modal-header" style="background-color: #3699ff; color: white">
+                            <h5 class="modal-title" style=" color:white;font-size: 16px; font-weight: bold;" id="titleLabel">Editer </h5>
+                            <div class="btn btn-sm btn-icon btn-active-color-white" onclick="CloseModal()">
+                                <!--begin::Svg Icon | path: icons/duotune/arrows/arr061.svg-->
+                                <span class="svg-icon svg-icon-1">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
+                                        <rect opacity="0.5" x="6" y="17.3137" width="16" height="2" rx="1" transform="rotate(-45 6 17.3137)" fill="black" />
+                                        <rect x="7.41422" y="6" width="16" height="2" rx="1" transform="rotate(45 7.41422 6)" fill="black" />
+                                    </svg>
+                                </span>
+                                <!--end::Svg Icon-->
+                            </div>
+                        </div>
+                        <div class="modal-body @(isDisabled ? "disabled-form" : "")">
+                            @if (ViewBag.ErrorMsg != null)
+                            {
+                                <div style="background-color: white; color: red">@ViewBag.ErrorMsg</div>
+                            }
+                            else
+                            {
+                                <partial name="_editForm" model="Model" />
+                            }
+
+                        </div>
+
+
+                        <div class="modal-footer">
+                            @if (Model.ReversalStatus == StatusReversal.Approved && (await AuthorizationService.AuthorizeAsync(User, ComptabPolicies.PayerAdherent)).Succeeded)
+                            {
+                                <a id="payeradherent" class="btn btn-success btn-sm btn btn-hover-scale me-5">
+                                    Payer
+                                </a>
+                            }
+                            else if (Model.ReversalStatus != StatusReversal.PayInitial)
+                            {                               
+                                <a id="submitedit" class="btn btn-primary btn-sm btn btn-hover-scale me-5">
+                                    Modifier
+                                </a>
+                            }
+
+                            <a onclick="CloseModal()" class="btn btn-danger btn-sm btn btn-hover-scale me-5">
+                                <i class="fas fa-times fs-2 me-2"></i>Fermer
+                            </a>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+
+
+<script src="~/lib/jquery-validation/dist/jquery.validate.min.js"></script>
+<script src="~/lib/jquery-validation-unobtrusive/jquery.validate.unobtrusive.min.js"></script>
+<script src="https://unpkg.com/sweetalert/dist/sweetalert.min.js"></script>
+
+<script type="text/javascript">
+
+
+    function CloseModal() {
+        $("#mymodal_activ").modal("hide");
+    }
+
+    $(document).ready(function () {
+
+        if ($(".disabled-form").length) {
+            $(".disabled-form :input").prop("disabled", true);
+        }
+
+
+        $('#payeradherent').click(function () {
+            var isValid = true;
+            var adherent = $("#adherent").val();
+            var operator = $("#operator").val();
+            var phoneNumber = $("#phoneNumber").val();
+          
+
+            var formData = {
+                ReversalId: $("#reversalid").val(),
+                Provider: $("#operator").val(),
+                Memberid: $("#adherent").val(),
+                Amount: parseFloat($("#totalid").val()),
+                Msisdn: $("#phoneNumber").val()
+            };
+
+            $('#submitedit').addClass('disabled');
+            $("#chargEdit").show();
+
+            $.ajax({
+                url: "/AskReversal/PayerAdherent",
+                type: "POST",
+                contentType: "application/json",
+                data: JSON.stringify(formData),
+                success: function (result) {
+                    $("#chargEdit").hide();
+                    if (!result.isSuccess) {
+                        $('#submitedit').removeClass('disabled');
+                        Swal.fire("", result.errorMessage, "error");
+                    }
+                    else {
+                        $("#mymodal_activ").modal("hide");
+                        Swal.fire("", result.errorMessage, "success");
+                    }
+                },
+                error: function (jqXhr, textStatus, errorMessage) {
+                    if (xhr.status == 0) {
+                        Swal.fire('Erreur !', 'Network error', 'error');
+                    }
+                    if (xhr.status == 400) {
+                        Swal.fire(error, xhr.responseText, 'error');
+                    }
+                    else {
+                        var errorMessage = xhr.status + ': ' + xhr.statusText
+                        Swal.fire('Erreur !', errorMessage, 'error');
+
+                    }
+                }
+            });
+
+
+        });
+
+    });
+
+
+</script>

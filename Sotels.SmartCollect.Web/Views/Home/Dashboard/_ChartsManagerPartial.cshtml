@@ -1,0 +1,345 @@
+﻿
+<div class="row">
+
+    <div class="col-lg-4">
+        <!--begin::Mixed Widget 14-->
+        <div class="card card-custom card-stretch gutter-b">
+            <!--begin::Header-->
+            <div class="card-header border-0 pt-5">
+                <h3 class="card-title font-weight-bolder"> </h3>
+
+            </div>
+            <!--end::Header-->
+            <!--begin::Body-->
+            <div class="card-body d-flex flex-column">
+
+                <h1>  <span class="text-success font-weight-bold"> @ViewBag.TotalAmount FCFA</span>   </h1>
+                <div class="pt-5">
+                    <span class="label label-lg label-light-success label-inline font-weight-bold py-4"> Montant total</span>
+
+
+                </div>
+            </div>
+            <!--end::Body-->
+        </div>
+
+        <!--end::Mixed Widget 14-->
+    </div>
+
+    <div class="col-lg-4">
+        <div class="card card-custom card-stretch gutter-b">
+            <!--begin::Header-->
+            <div class="card-header border-0 pt-5">
+                <h3 class="card-title font-weight-bolder"> </h3>
+
+            </div>
+            <!--end::Header-->
+            <!--begin::Body-->
+            <div class="card-body d-flex flex-column">
+
+                <h1>  <span class="text-primary font-weight-bold"> @ViewBag.TotalReversalAmount FCFA</span>   </h1>
+                <div class="pt-5">
+                    <span class="label label-lg label-light-primary label-inline font-weight-bold py-4"> Montant à reverser</span>
+
+                </div>
+            </div>
+            <!--end::Body-->
+        </div>
+    </div>
+
+
+
+    <div class="col-lg-4">
+        <!--begin::Mixed Widget 14-->
+        <div class="card card-custom card-stretch gutter-b">
+            <!--begin::Header-->
+            <div class="card-header border-0 pt-5">
+                <h3 class="card-title font-weight-bolder"> </h3>
+
+            </div>
+            <!--end::Header-->
+            <!--begin::Body-->
+            <div class="card-body d-flex flex-column">
+                <h1>
+                    <span class="text-warning font-weight-bold"> @ViewBag.GlobalAmountcommission FCFA</span>
+                </h1>
+                <div class="pt-5">
+                    <span class="label label-lg label-light-warning label-inline font-weight-bold py-4">Commissions</span>
+
+                </div>
+            </div>
+            <!--end::Body-->
+        </div>
+
+        <!--end::Mixed Widget 14-->
+    </div>
+</div>
+
+@* <div class="row">
+    <div class="col-lg-12">
+        <div class="card card-custom gutter-b">
+            <div class="card-header">
+                <div class="card-title">
+                    <h5 class="card-label">Transaction par zone.</h5>
+                </div>
+            </div>
+            <div class="card-body">
+                <div class="alert alert-primary" role="alert" id="charg5" style="display: none">
+                    <div class="modal-body text-center">
+                        <div class="loader"></div>
+                        <div class="spinner-border text-primary" role="status">
+                            <span class="sr-only"></span>
+                        </div> Chargement en cours...
+                    </div>
+                </div>
+                <div id="chart_5" class="d-flex justify-content-center"></div>
+
+            </div>
+        </div>
+    </div>
+</div> *@
+<p></p>
+<div class="row">
+
+    <div class="col-lg-12">
+        <div class="card card-custom gutter-b">
+            <div class="card-header">
+                <div class="card-title">
+                    <h5 class="card-label">Transaction par collecteur.</h5>
+                </div>
+            </div>
+            <div class="card-body">
+                <div class="alert alert-primary" role="alert" id="charg1" style="display: none">
+                    <div class="modal-body text-center">
+                        <div class="loader"></div>
+                        <div class="spinner-border text-primary" role="status">
+                            <span class="sr-only"></span>
+                        </div> Chargement en cours...
+                    </div>
+                </div>
+                <div id="chart_1" class="d-flex justify-content-center"></div>
+
+                @* <h3 class="card-label">
+                Total: @ViewBag.TotalAmount FCFA
+                </h3> *@
+            </div>
+        </div>
+    </div>
+@* 
+    <div class="col-lg-6">
+        <div class="card card-custom gutter-b">
+            <div class="card-header">
+                <div class="card-title">
+                    <h5 class="card-label">Transaction par méthode.</h5>
+                </div>
+            </div>
+            <div class="card-body">
+                <div class="alert alert-primary" role="alert" id="charg2" style="display: none">
+                    <div class="modal-body text-center">
+                        <div class="loader"></div>
+                        <div class="spinner-border text-primary" role="status">
+                            <span class="sr-only"></span>
+                        </div> Chargement en cours...
+                    </div>
+                </div>
+                <div id="chart_2" class="d-flex justify-content-center"></div>
+
+                 <h3 class="card-label">
+                Total: @ViewBag.TotalAmount FCFA
+                </h3>
+            </div>
+        </div>
+    </div> *@
+
+</div>
+
+
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js@3.0.0/dist/chart.min.js"></script>
+<script src="https://canvasjs.com/assets/script/jquery-1.11.1.min.js"></script>
+<script src="https://cdn.canvasjs.com/canvasjs.min.js"></script>
+
+<script>
+    //window.onload = function() {
+    $("#charg1").show();
+    $("#charg2").show();
+    $("#charg5").show();
+
+    $.get("/Dashboard/TransactByCollector", function (data) {
+        //console.log(data);
+        //console.log(data[0].Type);
+        $("#charg1").hide();
+        const apexChart = "#chart_1";
+
+        // Cas où il n'y a pas de données
+        if (!data || data.length === 0) {
+            console.log("Aucune donnée disponible.");
+            $(apexChart).html("<p>Aucune donnée disponible pour le moment.</p>"); // Affichez un message
+            return;
+        }
+        
+        var options = {
+            series: data,
+            chart: {
+                type: 'bar',
+                width: 380
+                //height: 350
+            },
+            plotOptions: {
+                bar: {
+                    horizontal: false,
+                    columnWidth: '50%',
+                    endingShape: 'rounded'
+                },
+            },
+            dataLabels: {
+                enabled: false
+            },
+            stroke: {
+                show: true,
+                width: 2,
+                colors: ['transparent']
+            },
+            xaxis: {
+                // categories: data[0].Type
+                categories: [""]
+                //data.Type,
+            },
+            yaxis: {
+                //title: {
+                //    text: 'Montant (FCFA)'
+                //}
+            },
+            fill: {
+                opacity: 1
+            },
+            tooltip: {
+                y: {
+                    formatter: function (val) {
+                        return val + " FCFA"
+                    }
+                }
+            }
+        };
+
+        var chart = new ApexCharts(document.querySelector(apexChart), options);
+        chart.render();
+
+    });
+
+    $.get("/Dashboard/TransactByProvider", function (data) {
+        $("#charg2").hide();
+        //console.log(data);
+        //console.log(data.Colors);
+        const apexChart = "#chart_2";
+
+        // Cas où il n'y a pas de données
+        if (!data || data.length === 0) {
+            console.log("Aucune donnée disponible.");
+            $(apexChart).html("<p>Aucune donnée disponible pour le moment.</p>"); // Affichez un message
+            return;
+        }
+
+        // Cas où la structure des données est incorrecte
+        if (!data[0] || !data[0].ProviderName) {            
+            $(apexChart).html("<p>Aucune donnée disponible pour le moment.</p>");
+            return;
+        }
+
+        var options = {
+
+            series: data.AmountTotal,
+            chart: {
+                width: 400,
+                type: 'pie',
+            },
+
+            labels: data.ProviderName,
+            responsive: [{
+                breakpoint: 480,
+                options: {
+                    chart: {
+                        width: 250
+                    },
+                    legend: {
+                        position: 'bottom'
+                    }
+                }
+            }],
+            // colors: data.Colors
+            colors: ['#FFC107', '#673AB7']
+        };
+
+        var chart = new ApexCharts(document.querySelector(apexChart), options);
+        chart.render();
+
+    });
+
+    $.get("/Dashboard/GlobalTransactByZones", function (data) {
+
+        $("#charg5").hide();
+        const apexChart = "#chart_5";
+
+        // Cas où il n'y a pas de données
+        if (!data || data.length === 0) {
+            console.log("Aucune donnée disponible.");
+            $(apexChart).html("<p>Aucune donnée disponible pour le moment.</p>"); // Affichez un message
+            return;
+        }
+
+        // Cas où la structure des données est incorrecte
+        if (!data[0] || !data[0].MemberName) {            
+            $(apexChart).html("<p>Aucune donnée disponible pour le moment.</p>");
+            return;
+        }
+
+       
+        var options = {
+            series: data,
+            chart: {
+                type: 'bar',
+                width: 380
+                //height: 350
+            },
+            plotOptions: {
+                bar: {
+                    horizontal: false,
+                    columnWidth: '50%',
+                    endingShape: 'rounded'
+                },
+            },
+            dataLabels: {
+                enabled: false
+            },
+            stroke: {
+                show: true,
+                width: 2,
+                colors: ['transparent']
+            },
+            xaxis: {
+                categories: data[0].MemberName
+            },
+            yaxis: {
+                //title: {
+                //    text: 'Montant (FCFA)'
+                //}
+            },
+            fill: {
+                opacity: 1
+            },
+            tooltip: {
+                y: {
+                    formatter: function (val) {
+                        return val + " FCFA"
+                    }
+                }
+            }
+        };
+
+        var chart = new ApexCharts(document.querySelector(apexChart), options);
+        chart.render();
+
+    });
+
+
+</script>

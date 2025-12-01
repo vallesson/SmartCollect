@@ -1,0 +1,214 @@
+﻿@model Sotels.SmartCollect.Web.Models.Collects.Activity
+@using System.Globalization;
+  
+    <!--begin::Form-->
+@{
+    NumberFormatInfo nfi12 = new CultureInfo("fr-FR", false).NumberFormat;
+    nfi12.NumberGroupSeparator = " ";
+    decimal totalToPay2 = Model.Amount * Model.PaymentCount;
+    var amountTotal2 = Convert.ToInt64(totalToPay2).ToString("N0", nfi12);
+}
+
+<form id="reversalForm">
+
+    <!-- Adhérent -->
+    <div class="form-group">
+        <label for="adherent">Adhérent<span class="text-danger">*</span>:</label>
+        <select id="adherent" class="form-select form-select-sm" data-control="select2">
+            <option value="">Sélectionnez...</option>
+        </select>
+        <span class="text-danger error-message" id="adherentError"></span>
+    </div>
+    <p></p>
+    <!-- Opérateur -->
+    <div class="form-group">
+        <label for="operator">Opérateur<span class="text-danger">*</span>:</label>
+        <select class="form-select form-select-sm" data-control="select2" id="operator">
+            <option value="">Sélectionnez...</option>
+            <option value="orange">Orange</option>
+            <option value="mtn">Mtn</option>
+            <option value="moov">Moov</option>
+        </select>
+        <span class="text-danger error-message" id="operatorError"></span>
+    </div>
+    <p></p>  
+
+    <div class="form-group">
+        <label for="phoneNumber">Numéro<span class="text-danger">*</span>:</label>
+        <div class="input-group">
+            <div class="input-group-prepend">
+                <span class="input-group-text">
+                    @ViewBag.CountryCode
+                </span>
+            </div>
+            <input type="text" class="form-control" id="phoneNumber" oninput="this.value = this.value.replace(/[^0-9]/g, '').replace(/(\..*)\./g, '$1');" placeholder="Entrer le numéro">
+        </div>
+        <span class="form-text text-danger">Veuillez entrer le numéro sans le code pays.</span><br />
+        <span class="text-danger error-message" id="phoneError"></span>
+    </div>
+    <p></p>
+
+    <!-- Montant -->
+    <div class="form-group">
+        <label for="phoneNumber">Montant<span class="text-danger">*</span>:</label>
+        <input type="text" class="form-control" disabled id="amountid" value="@amountTotal2" data-value="@totalToPay2">
+    </div>
+</form>
+    <!--end::Form-->
+<!-- Modal de confirmation -->
+<div id="confirmModal" class="modal fade" tabindex="-1" data-bs-backdrop="static">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header" style="background-color: #11d7f3;">
+                <h5 class="modal-title" style=" color:white">Confirmation</h5>
+                @* <button type="button" class="close" data-dismiss="modal">&times;</button> *@
+            </div>
+            <div class="modal-body">
+                <div class="alert alert-primary" role="alert" id="chargadd" style="display: none">
+                    <div class="modal-body text-center">
+                        <div class="loader"></div>
+                        <div class="spinner-border text-primary" role="status">
+                            <span class="sr-only"></span>
+                        </div> Chargement en cours...
+                    </div>
+                </div>
+                <p><strong>Adhérent :</strong> <span id="confirmAdherent"></span></p>
+                <p><strong>Montant :</strong> <span id="confirmAmount"></span> FCFA</p>
+                <p><strong>Numéro :</strong> <span id="confirmPhone"></span></p>
+                <p><strong>Opérateur :</strong> <span id="confirmOperator"></span></p>
+            </div>
+            <div class="modal-footer">
+                <a id="confirmSubmit" class="btn btn-success btn-sm btn btn-hover-scale me-5">
+                    Confirmer
+                </a>
+                <a id="closeCnfir" class="btn btn-danger btn-sm btn btn-hover-scale me-5">
+                    Annuler
+                </a>
+
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+
+<script>
+    $(document).ready(function () {
+
+
+        var activityId = '@Model.ActivityId'; // Récupère l'ActivityId du bouton
+
+            if (!activityId) {
+                console.log("Aucune activité sélectionnée !");
+                return;
+            }
+
+            $.ajax({
+                url: "/BackReversalRequest/GetMembersByActivity?activityId=" + activityId,
+                type: "GET",
+                success: function (data) {
+                    var adherentSelect = $("#adherent");
+                    adherentSelect.empty(); // Supprimer les anciennes options
+                    adherentSelect.append('<option value="">Sélectionnez...</option>');
+
+                    $.each(data, function (index, member) {
+                        adherentSelect.append('<option value="' + member.memberid + '">' + member.name + '</option>');
+                    });
+                },
+                error: function () {
+                    console.log("Erreur lors du chargement des membres.");
+                }
+            });
+
+
+        $("#closeCnfir").click(function () {
+            $("#confirmModal").modal("hide");
+        });
+
+
+
+        // Quand on clique sur "Enregistrer"
+        $("#submitReversal").click(function () {
+            var adherent = $("#adherent").val();
+            var operator = $("#operator").val();
+            var phoneNumber = $("#phoneNumber").val();
+            var amount = $("#amountid").val();
+            var isValid = true;
+            // Réinitialiser les erreurs
+            $(".error-message").text("");
+
+            // Validation des champs
+            if (!adherent) {
+                $("#adherentError").text("Veuillez sélectionner un adhérent.");
+                isValid = false;
+            }
+
+            if (!operator) {
+                $("#operatorError").text("Veuillez sélectionner un opérateur.");
+                isValid = false;
+            }
+            if (!phoneNumber) {
+                $("#phoneError").text("Veuillez entrer un numéro.");
+                isValid = false;
+            }
+            if (!isValid) {
+                return; // Ne pas continuer si des erreurs sont présentes
+            }
+
+            // Remplir les valeurs dans le modal de confirmation
+
+            var adherentText = $("#adherent option:selected").text();
+
+            $("#confirmAdherent").text(adherentText);
+            $("#confirmAmount").text(amount);
+            $("#confirmPhone").text(phoneNumber);
+            $("#confirmOperator").text(operator);
+
+            // Afficher le modal de confirmation
+            $("#confirmModal").modal("show");
+        });
+
+        // Quand on clique sur "Confirmer" dans le modal
+        $("#confirmSubmit").click(function () {
+            var formData = {
+                operator: $("#operator").val(),
+                phoneNumber: $("#phoneNumber").val(),
+                amount: parseFloat($("#amountid").data("value")),    
+                memberid: $("#adherent").val(),
+                activityId: '@Model.ActivityId'
+                         };
+
+        $("#chargadd").show();
+
+        $.ajax({
+            url: "/BackReversalRequest/SubmitReversal",
+            type: "POST",
+            contentType: "application/json",
+            data: JSON.stringify(formData),
+            success: function (response) {
+
+                $("#chargadd").hide();
+                if (response.issucess) {
+                    $("#confirmModal").modal("hide");
+                  
+                    $("#kt_modal").modal("hide");
+                    Swal.fire('', 'Reversement initié !!', "success");
+
+                }
+                else {
+                    Swal.fire("", response.message, "error");
+
+                }
+
+            },
+            error: function (xhr, status, error) {
+                alert("Erreur lors de l'enregistrement : " + xhr.responseText);
+            }
+        });
+        });
+
+
+
+        });
+</script>

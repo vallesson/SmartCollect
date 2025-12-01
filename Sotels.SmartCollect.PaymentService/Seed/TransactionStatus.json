@@ -1,0 +1,18 @@
+[
+  {
+    "TransactionStatusCode": "01",
+    "Name": "Effectuée"
+  },
+  {
+    "TransactionStatusCode": "02",
+    "Name": "Annulée"
+  },
+  {
+    "TransactionStatusCode": "03",
+    "Name": "En attente"
+  },
+  {
+    "TransactionStatusCode": "04",
+    "Name": "Echouée"
+  }
+]

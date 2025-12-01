@@ -1,0 +1,151 @@
+﻿
+
+<script src="~/lib/jquery-validation/dist/jquery.validate.min.js"></script>
+<script src="~/lib/jquery-validation-unobtrusive/jquery.validate.unobtrusive.min.js"></script>
+<script src="https://unpkg.com/sweetalert/dist/sweetalert.min.js"></script>
+
+
+<div class="d-flex flex-column flex-row-fluid gap-7 gap-lg-10">
+    <!--begin:::Tabs-->
+    <ul class="nav nav-custom nav-tabs nav-line-tabs nav-line-tabs-2x border-0 fs-4 fw-bold mb-n2">
+        <!--begin:::Tab item-->
+        <li class="nav-item">
+            <a class="nav-link text-active-primary pb-4 active" data-bs-toggle="tab" href="#infos_gle">Siège </a>
+        </li>
+        <!--end:::Tab item-->
+        <!--begin:::Tab item-->
+        <li class="nav-item">
+            <a class="nav-link text-active-primary pb-4" data-bs-toggle="tab" href="#user_account">Régions </a>
+        </li>
+        <!--end:::Tab item-->
+        <!--begin:::Tab item-->
+        <li class="nav-item">
+            <a class="nav-link text-active-primary pb-4" data-bs-toggle="tab" href="#agence">Agences</a>
+        </li>
+
+        <li class="nav-item">
+            <a class="nav-link text-active-primary pb-4" data-bs-toggle="tab" href="#zone">Zones</a>
+        </li>
+
+        <li class="nav-item">
+            <a class="nav-link text-active-primary pb-4" data-bs-toggle="tab" href="#activity">Activités</a>
+        </li>
+        
+        <li class="nav-item">
+            <a class="nav-link text-active-primary pb-4" data-bs-toggle="tab" href="#gateway">Config GateWay</a>
+        </li>
+        <!--end:::Tab item-->
+
+
+    </ul>
+    <!--end:::Tabs-->
+    <!--begin::Tab content-->
+    <p></p>
+    <div class="tab-content">
+        <!--begin::Tab pane-->
+        <div class="tab-pane fade active show" id="infos_gle" role="tab-panel">
+            <div class="d-flex flex-column gap-7 gap-lg-10">
+                <!--begin::Card-->
+                <div class="card card-custom gutter-b">
+                  
+                    <partial name="Location/SiegeIndex" />
+                </div>
+                <!--end::Card-->
+
+            </div>
+        </div>
+        <!--end::Tab pane-->
+        <!--begin::Tab pane-->
+        <div class="tab-pane fade" id="user_account" role="tab-panel">
+            <div class="d-flex flex-column gap-7 gap-lg-10">
+                <!--begin::Card-->
+                <div class="card card-custom gutter-b">
+                    <div class="alert alert-primary" role="alert" id="charglocation" style="display: none">
+                        <div class="modal-body text-center">
+                            <div class="loader"></div>
+                            <div class="spinner-border text-primary" role="status">
+                                <span class="sr-only"></span>
+                            </div> Chargement en cours...
+                        </div>
+                    </div>
+                    <partial name="Location/locationIndex" />
+                </div>
+                <!--end::Card-->
+            </div>
+        </div>
+
+        <!--begin::Tab pane-->
+        <div class="tab-pane fade" id="agence" role="tab-panel">
+            <div class="d-flex flex-column gap-7 gap-lg-10">
+                <!--begin::Card-->
+                <div class="card card-custom gutter-b">
+                    <div class="alert alert-primary" role="alert" id="chargagency" style="display: none">
+                        <div class="modal-body text-center">
+                            <div class="loader"></div>
+                            <div class="spinner-border text-primary" role="status">
+                                <span class="sr-only"></span>
+                            </div> Chargement en cours...
+                        </div>
+                    </div>
+                    <partial name="Agency/agencyIndex" />
+                </div>
+                <!--end::Card-->
+            </div>
+        </div>
+
+        <div class="tab-pane fade" id="zone" role="tab-panel">
+            <div class="d-flex flex-column gap-7 gap-lg-10">
+                <!--begin::Card-->
+                <div class="card card-custom gutter-b">
+                    <div class="alert alert-primary" role="alert" id="addchargeid" style="display: none">
+                        <div class="modal-body text-center">
+                            <div class="loader"></div>
+                            <div class="spinner-border text-primary" role="status">
+                                <span class="sr-only"></span>
+                            </div> Chargement en cours...
+                        </div>
+                    </div>
+                    <partial name="Zones/zoneIndex" />
+                </div>
+                <!--end::Card-->
+            </div>
+        </div>
+
+        <div class="tab-pane fade" id="activity" role="tab-panel">
+            <div class="d-flex flex-column gap-7 gap-lg-10">
+                <!--begin::Card-->
+                <div class="card card-custom gutter-b">
+                    <div class="alert alert-primary" role="alert" id="actrech" style="display: none">
+                        <div class="modal-body text-center">
+                            <div class="loader"></div>
+                            <div class="spinner-border text-primary" role="status">
+                                <span class="sr-only"></span>
+                            </div> Chargement en cours...
+                        </div>
+                    </div>
+                    <partial name="Activity/ActivityIndex" />
+                </div>
+                <!--end::Card-->
+            </div>
+        </div>
+
+        <div class="tab-pane fade" id="gateway" role="tab-panel">
+            <div class="d-flex flex-column gap-7 gap-lg-10">
+                <!--begin::Card-->
+                <div class="card card-custom gutter-b">
+                    <partial name="GateWaySeting/IndexGateWay" />
+                </div>
+                <!--end::Card-->
+            </div>
+        </div>
+
+    </div>
+    <!--end::Tab content-->
+
+</div>
+
+<script src="~/js/jquery-3.7.1.js"></script>
+<script src="~/lib/jquery-validation/dist/jquery.validate.min.js"></script>
+<script src="~/lib/jquery-validation-unobtrusive/jquery.validate.unobtrusive.min.js"></script>
+<script src="https://unpkg.com/sweetalert/dist/sweetalert.min.js"></script>
+

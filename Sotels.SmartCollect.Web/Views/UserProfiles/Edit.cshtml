@@ -1,0 +1,638 @@
+﻿
+@{
+    ViewData["Title"] = "Gestion de profile";
+}
+
+<script src="~/lib/jquery-validation/dist/jquery.validate.min.js"></script>
+<script src="~/lib/jquery-validation-unobtrusive/jquery.validate.unobtrusive.min.js"></script>
+<script src="https://unpkg.com/sweetalert/dist/sweetalert.min.js"></script>
+@* //********** Modal infos membres  *************************// *@
+<div class="modal fade" id="alert-modal1" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel"
+     aria-hidden="true" *ngIf="modal">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header" style="background-color: #ffa800; color:white">
+                <h5 class="modal-title" id="exampleModalLabel" style="text-align:center; color:white;padding-left: 190px;font-size: 16px; font-weight: bold;">Infos! </h5>
+                <div class="btn btn-sm btn-icon btn-active-color-white" data-bs-dismiss="modal">
+                    <!--begin::Svg Icon | path: icons/duotune/arrows/arr061.svg-->
+                    <span class="svg-icon svg-icon-1">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
+                            <rect opacity="0.5" x="6" y="17.3137" width="16" height="2" rx="1" transform="rotate(-45 6 17.3137)" fill="black" />
+                            <rect x="7.41422" y="6" width="16" height="2" rx="1" transform="rotate(45 7.41422 6)" fill="black" />
+                        </svg>
+                    </span>
+                    <!--end::Svg Icon-->
+                </div>
+            </div>
+            <div class="modal-body">
+                <h5 style=" text-align:center">Sélectionner un utilisateur</h5>
+            </div>
+            <div class="modal-footer">
+                <div class="dropdown dropdown-inline mr-2">
+                    <a data-bs-dismiss="modal" class="btn btn-danger btn-sm btn btn-hover-scale me-5">
+                        <i class="fas fa-times fs-2 me-2"></i>Fermer
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+@* //********** Modal infos  permissions *************************// *@
+<div class="modal fade" id="alert-modal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel"
+     aria-hidden="true" *ngIf="modal">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header" style="background-color: #ffa800; color:white">
+                <h5 class="modal-title" id="exampleModalLabel" style="text-align:center; color:white;padding-left: 190px;font-size: 16px; font-weight: bold;">Infos! </h5>
+                <div class="btn btn-sm btn-icon btn-active-color-white" data-bs-dismiss="modal">
+                    <!--begin::Svg Icon | path: icons/duotune/arrows/arr061.svg-->
+                    <span class="svg-icon svg-icon-1">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
+                            <rect opacity="0.5" x="6" y="17.3137" width="16" height="2" rx="1" transform="rotate(-45 6 17.3137)" fill="black" />
+                            <rect x="7.41422" y="6" width="16" height="2" rx="1" transform="rotate(45 7.41422 6)" fill="black" />
+                        </svg>
+                    </span>
+                    <!--end::Svg Icon-->
+                </div>
+            </div>
+            <div class="modal-body">
+                <h5 style=" text-align:center">Sélectionner un droit</h5>
+
+            </div>
+            <div class="modal-footer">
+                <div class="dropdown dropdown-inline mr-2">
+                    <a data-bs-dismiss="modal" class="btn btn-danger btn-sm btn btn-hover-scale me-5">
+                        <i class="fas fa-times fs-2 me-2"></i>Fermer
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="container my-4">
+    <div class="row">
+        <div class="col-xl-12">
+
+            <!-- Title -->
+            <!-- Description -->
+            <div class="card-title">
+                <h3 class="card-label">
+                   Profile:  @ViewBag.ProfileName
+                    <span class="d-block text-muted pt-2 font-size-sm"> </span>
+                </h3>
+            </div>
+            <p></p>
+            <!-- Section: Live preview -->
+            <div class="d-flex flex-column flex-row-fluid gap-7 gap-lg-10">
+                <!--begin:::Tabs-->
+                <ul class="nav nav-custom nav-tabs nav-line-tabs nav-line-tabs-2x border-0 fs-4 fw-bold mb-n2">
+                    <!--begin:::Tab item-->
+                    <li class="nav-item">
+                        <a class="nav-link text-active-primary pb-4 active" data-bs-toggle="tab" href="#infos_gle">Membre</a>
+                    </li>
+                    <!--end:::Tab item-->
+                    <!--begin:::Tab item-->
+                    <li class="nav-item">
+                        <a class="nav-link text-active-primary pb-4" data-bs-toggle="tab" href="#user_account">Permission</a>
+                    </li>
+                    <!--end:::Tab item-->
+                   
+                </ul>
+                <!--end:::Tabs-->
+                <!--begin::Tab content-->
+                <p></p>
+                <div class="tab-content">
+                    <!--begin::Tab pane-->
+                    <div class="tab-pane fade active show" id="infos_gle" role="tab-panel">
+                        <div class="d-flex flex-column gap-7 gap-lg-10">
+                            <!--begin::Card-->
+                            <div class="card card-custom gutter-b">
+                                <div class="card-header flex-wrap py-3">
+                                    <div class="card-title">
+                                        <h3 class="card-label">
+                                            Liste des membres
+                                            <span class="d-block text-muted pt-2 font-size-sm"> </span>
+                                        </h3>
+                                    </div>
+                                    <div class="card-toolbar">
+                                        <!--begin::Dropdown-->
+                                        <div class="dropdown dropdown-inline mr-2">
+                                          
+                                            <a onclick="onAddMember()" class="btn btn-primary btn-sm btn btn-hover-scale me-5">
+                                                <i class="fas fa-plus fs-2 me-2"></i>Ajouter
+                                            </a>
+                                        </div>
+
+                                        <div class="dropdown dropdown-inline mr-2">
+                                            
+                                            <a onclick="onRemoveMember()" class="btn btn-danger btn-sm btn btn-hover-scale me-5">
+                                                <i class="fas fa-trash-alt fs-2 me-2"></i>Supprimer
+                                            </a>
+
+                                        </div>
+                                        <!--end::Dropdown-->
+                                        <!--begin::Button-->
+                                        <!--end::Button-->
+                                    </div>
+                                </div>
+                                <div class="card-body">
+                                    <!--begin: Filter by GameCode-->
+                                    <!--end: Filter by GameCode-->
+                                    <!--begin: Datatable-->
+                                    <table class="table table-row-bordered gy-5" id="member_datatable">
+                                        <thead>
+                                            <tr class="fw-bold fs-6 text-muted">
+                                                <th> Utilisateurs</th>
+                                                <th hidden="hidden">id  </th>
+                                            </tr>
+                                        </thead>
+                                    </table>
+
+                                    <!--end: Datatable-->
+                                </div>
+                            </div>
+                            <!--end::Card-->
+
+                        </div>
+                    </div>
+                    <!--end::Tab pane-->
+                    <!--begin::Tab pane-->
+                    <div class="tab-pane fade" id="user_account" role="tab-panel">
+                        <div class="d-flex flex-column gap-7 gap-lg-10">
+                            <!--begin::Card-->
+                            <div class="card card-custom gutter-b">
+                                <div class="card-header flex-wrap py-3">
+                                    <div class="card-title">
+                                        <h3 class="card-label">
+                                            Liste des permissions
+                                            <span class="d-block text-muted pt-2 font-size-sm"> </span>
+                                        </h3>
+                                    </div>
+                                    <div class="card-toolbar">
+                                        <!--begin::Dropdown-->
+                                        <div class="dropdown dropdown-inline mr-2">
+                                            <input id="profileId" type="text" hidden="hidden" value="@ViewBag.ProfileId" />                                         
+                                            <a onclick="onAddPermission()" class="btn btn-primary btn-sm btn btn-hover-scale me-5">
+                                                <i class="fas fa-plus fs-2 me-2"></i>Ajouter
+                                            </a>
+                                        </div>
+
+                                        <div class="dropdown dropdown-inline mr-2">
+                                          
+                                            <a onclick="onRemovePermission()" class="btn btn-danger btn-sm btn btn-hover-scale me-5">
+                                                <i class="fas fa-trash-alt fs-2 me-2"></i>Supprimer
+                                            </a>
+                                        </div>
+                                        <!--end::Dropdown-->
+                                        <!--begin::Button-->
+                                        <!--end::Button-->
+                                    </div>
+                                </div>
+                                <div class="card-body">
+                                    <!--begin: Filter by GameCode-->
+                                    <!--end: Filter by GameCode-->
+                                    <!--begin: Datatable-->
+                                    <table class="table table-row-bordered gy-5" id="permissions">
+                                        <thead>
+                                            <tr class="fw-bold fs-6 text-muted">
+                                                <th> Module </th>
+                                                <th>Droit </th>
+                                                <th hidden="hidden">  </th>
+                                                <th hidden="hidden">  </th>
+                                            </tr>
+                                        </thead>
+                                    </table>
+
+                                    <!--end: Datatable-->
+                                </div>
+                            </div>
+                            <!--end::Card-->
+                        </div>
+                    </div>
+                   
+                </div>
+                <!--end::Tab content-->
+
+            </div>
+
+
+            <!-- Section: Live preview -->
+
+        </div>
+        <!-- Grid column -->
+
+    </div>
+
+</div>
+
+<div class="modal fade" id="kt_modal" tabindex="-1" data-bs-backdrop="static">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header bg-darkblue" style="background-color: @ViewBag.ModalHeaderColor">
+                <h5 class="modal-title" id="exampleModalLabel" style=" color:white">  </h5>
+               @*  <button id="cancel" type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <i aria-hidden="true" class="ki ki-close"></i>
+                </button> *@
+            </div>
+            
+            <div class="modal-body">
+                <div id="error-summary" class="row"></div>
+                <div id="modalBody" class="row">
+                </div>
+            </div>
+            <div class="modal-footer">
+              
+                <a onclick="saveChange()" class="btn btn-success btn-sm btn btn-hover-scale me-5">
+                    <i class="fas fa-save fs-2 me-2"></i>Enregistrer
+                </a>
+                <a onclick="Closekt_modal()" class="btn btn-danger btn-sm btn btn-hover-scale me-5">
+                    <i class="fas fa-times fs-2 me-2"></i>Fermer
+                </a>
+
+
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="~/js/jquery-3.7.1.js"></script>
+<script src="~/lib/jquery-validation/dist/jquery.validate.min.js"></script>
+<script src="~/lib/jquery-validation-unobtrusive/jquery.validate.unobtrusive.min.js"></script>
+<script src="https://unpkg.com/sweetalert/dist/sweetalert.min.js"></script>
+
+<script>
+
+    function Closekt_modal() {
+        $("#kt_modal").modal("hide");
+    }
+
+
+    $(document).ready(function () {
+     $("#member_datatable").DataTable({
+        responsive: !0,
+        responsive: true,
+        select: {
+            style: 'single'
+        },
+            dom: "<'row'<'col-sm-3'f><'col-sm-8'><'col-sm-1 text-right'B>>\n" + // Recherche à gauche, Bouton à droite
+                "<'row'<'col-sm-12'tr>>\n" +
+                "<'row'<'col-sm-5'i><'col-sm-7'p>>",
+        buttons: [],
+            language: {
+                decimal: ",",
+                thousands: ".",
+                info: "Affichage de _START_ à _END_ sur _TOTAL_ entrées",
+                infoEmpty: "Affichage de 0 à 0 sur 0 entrées",
+                infoFiltered: "(filtré de _MAX_ entrées au total)",
+                lengthMenu: "Afficher _MENU_ entrées",
+                loadingRecords: "Chargement...",
+                processing: "Traitement...",
+                search: "Rechercher:",
+                zeroRecords: "Aucun enregistrement trouvé",
+                paginate: {
+                    first: "Premier",
+                    last: "Dernier",
+                    next: "Suivant",
+                    previous: "Précédent"
+                },
+                aria: {
+                    sortAscending: ": activer pour trier la colonne par ordre croissant",
+                    sortDescending: ": activer pour trier la colonne par ordre décroissant"
+                }
+            },
+        //************* Url.Action("Fonction","Controller") *****//
+        ajax: "@Url.Action("GetMembers")/@ViewBag.ProfileId",
+        "columns": [
+            //{ "data": "gametypecode" },
+            { "data": "username" },
+            { "data": "id", "visible": false },
+            //{ "data": "name" },
+            //{ "data": "firstname" },
+        ]
+
+    });
+
+    });
+
+
+    function onAddMember() {
+        $.ajax({
+            url: '@Url.Action("AddMember")/@ViewBag.ProfileId',
+            type: 'GET',  // http method
+            beforeSend: function () {
+                //toggleMouseLoading();
+            },
+            success: function (data, status, xhr) {
+                $('#modalBody').html("");
+                $('#modalBody').html(data);
+                $('#kt_modal').modal('show');
+            },
+            complete: function () {
+                //toggleMouseLoading();
+                $("#modalBody form").each(function () { $.data($(this)[0], 'validator', false); });
+                $.validator.unobtrusive.parse("#modalBody form");
+            },
+            error: function (xhr, status, error) {
+                console.error(xhr);
+                if (xhr.status == 0) {
+                    swal("Erreur !", "Network error", "error");
+                }
+                if (xhr.status == 400) {
+                    swal(error, xhr.responseText, "error");
+                }
+                else {
+                    swal(status, xhr.responseText, "error");
+                }
+            }
+        });
+    }
+    function saveChange() {
+
+        $("#modalBody form").on("submit", function (e) {
+            e.stopImmediatePropagation();
+            e.preventDefault();
+            var datas = $(this).serialize();
+            console.debug(datas);
+
+            // var members = $("#kt_select2_3_modal").val() || []; 
+            // var isValid = true;
+
+            // if (members.length === 0) {  
+            //     $("#memberError").text("Veuillez sélectionner un membre.");
+            //     isValid = false;
+            // } else {
+            //     $("#memberError").text(""); 
+            // }
+
+            // if (!isValid) {
+            //     return; 
+            // }
+
+
+                //get the action-url of the form
+                var actionurl = e.currentTarget.action;
+
+                $.ajax({
+                    url: actionurl,
+                    type: 'post',
+                    dataType: 'json',
+                    data: datas,
+                    success: function (result) {
+                        $('#modalBody').html("");
+                        $('#kt_modal').modal('hide');
+
+                        var table = $('#member_datatable').DataTable();
+                        table.ajax.reload();
+
+                        var table1 = $('#permissions').DataTable();
+                        table1.ajax.reload();
+                    },
+                    error: function (xhr, status, error) {
+                        console.error(xhr);
+                        if (xhr.status == 0) {
+                            swal("", "Network error !", "error");
+                        }
+                        if (xhr.status == 400) {
+                            swal(error, xhr.responseText, "error");
+                        }
+                        else {
+                            swal(status, xhr.responseText, "error");
+                        }
+                    }
+                });
+            
+        });
+        $("#modalBody form").submit();
+
+    }
+</script>
+<script>
+    $(document).ready(function () {
+    $("#permissions").DataTable({
+
+        responsive: !0,
+        responsive: true,
+        select: {
+            style: 'single'
+        },
+            dom: "<'row'<'col-sm-3'f><'col-sm-8'><'col-sm-1 text-right'B>>\n" + // Recherche à gauche, Bouton à droite
+                "<'row'<'col-sm-12'tr>>\n" +
+                "<'row'<'col-sm-5'i><'col-sm-7'p>>",
+        
+        buttons: [],
+            language: {
+                decimal: ",",
+                thousands: ".",
+                info: "Affichage de _START_ à _END_ sur _TOTAL_ entrées",
+                infoEmpty: "Affichage de 0 à 0 sur 0 entrées",
+                infoFiltered: "(filtré de _MAX_ entrées au total)",
+                lengthMenu: "Afficher _MENU_ entrées",
+                loadingRecords: "Chargement...",
+                processing: "Traitement...",
+                search: "Rechercher:",
+                zeroRecords: "Aucun enregistrement trouvé",
+                paginate: {
+                    first: "Premier",
+                    last: "Dernier",
+                    next: "Suivant",
+                    previous: "Précédent"
+                },
+                aria: {
+                    sortAscending: ": activer pour trier la colonne par ordre croissant",
+                    sortDescending: ": activer pour trier la colonne par ordre décroissant"
+                }
+            },
+        //************* Url.Action("Fonction","Controller") *****//
+        ajax: "@Url.Action("GetPermissions")/@ViewBag.ProfileId",
+        "columns": [
+            //{ "data": "betoptioncode" },
+            { "data": "label" },
+            { "data": "droit" },
+            { "data": "module", "visible": false },
+            { "data": "name", "visible": false },
+        ]
+
+    });
+
+   
+    });
+
+    function onRemoveMember() {
+        var table = $('#member_datatable').DataTable();
+        var profileId = $("#profileId").val();
+        var userId = table.cell('.selected', 1).data();
+        if (userId == null) {
+            $('#alert-modal1').modal('show');
+        }
+        else {
+
+            Swal.fire({
+                title: 'Confirmation',
+                text: "Cette action est irréversible.",
+                icon: 'warning',
+                showCancelButton: true,
+                confirmButtonColor: '#3085d6',
+                cancelButtonColor: '#d33',
+                confirmButtonText: 'Confirmer',
+                cancelButtonText: 'Annuler'
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    $.ajax({
+                        type: "POST",
+                        url: '@Url.Action("RemoveMembers", "UserProfiles")',
+                        content: "application/json; charset=utf-8",
+                        dataType: "json",
+                        data: { profileId: profileId, userId: userId },
+                        success: function (result) {
+                            // var table = $('#member_datatable').DataTable();
+                            // table.clear();
+                            // table.rows.add(result).draw();
+
+                            var table = $('#member_datatable').DataTable();
+                            table.ajax.reload();
+
+                            var table1 = $('#permissions').DataTable();
+                            table1.ajax.reload();
+
+
+                        },
+                        error: function (xhr, status, error) {
+                            console.error(xhr);
+                            if (xhr.status == 0) {
+                                swal("Erreur !", "Network error", "error");
+                            }
+                            if (xhr.status == 400) {
+                                swal(error, xhr.responseText, "error");
+                            }
+                            else {
+                                swal(status, xhr.responseText, "error");
+                            }
+                        }
+
+
+
+                    })
+
+
+
+                }
+            })
+        }
+    }
+
+
+    function onAddPermission() {
+
+
+        var url = '@Url.Action("AddPermission", "UserProfiles")';       
+        $.get(url, { 'id': '@ViewBag.ProfileId', 'name': '@ViewBag.ProfileName' },
+            function (result) {
+                $('#modalBody').html("");
+                $('#modalBody').html(result);
+                $('#kt_modal').modal('show');
+            }).always(function () {
+                // hideLoader();
+            });
+
+
+    }
+
+    function onAddPermission2222() {
+        $.ajax({
+            url: '@Url.Action("AddPermission")/@ViewBag.ProfileId/@ViewBag.ProfileName',
+            type: 'GET',  // http method
+            beforeSend: function () {
+                //toggleMouseLoading();
+            },
+            success: function (data, status, xhr) {
+                $('#modalBody').html("");
+                $('#modalBody').html(data);
+                $('#kt_modal').modal('show');
+            },
+            complete: function () {
+                //toggleMouseLoading();
+                $("#modalBody form").each(function () { $.data($(this)[0], 'validator', false); });
+                $.validator.unobtrusive.parse("#modalBody form");
+            },
+            error: function (xhr, status, error) {
+                console.error(xhr);
+                if (xhr.status == 0) {
+                    swal("Erreur !", "Network error", "error");
+                }
+                if (xhr.status == 400) {
+                    swal(error, xhr.responseText, "error");
+                }
+                else {
+                    swal(status, xhr.responseText, "error");
+                }
+            }
+        });
+    }
+
+
+
+    function onRemovePermission() {
+        var table = $('#permissions').DataTable();
+        var profileId = $("#profileId").val();
+        var moduleName = table.cell('.selected', 2).data();
+        var permission = table.cell('.selected', 3).data();
+        if (permission == null) {
+            $('#alert-modal').modal('show');
+        }
+        else {
+
+
+            Swal.fire({
+                title: 'Confirmation',
+                text: "Cette action est irréversible.",
+                icon: 'warning',
+                showCancelButton: true,
+                confirmButtonColor: '#3085d6',
+                cancelButtonColor: '#d33',
+                confirmButtonText: 'Confirmer',
+                cancelButtonText: 'Annuler'
+            }).then((result) => {
+                if (result.isConfirmed) {
+
+                    $.ajax({
+                        type: "POST",
+                        url: '@Url.Action("RemovePermission", "UserProfiles")',
+                        content: "application/json; charset=utf-8",
+                        dataType: "json",
+                        data: { profileId: profileId, modulename: moduleName, permission: permission },
+                        success: function (result) {
+                            var table = $('#member_datatable').DataTable();
+                            table.ajax.reload();
+
+                            var table1 = $('#permissions').DataTable();
+                            table1.ajax.reload();
+                        },
+                        error: function (xhr, status, error) {
+                            console.error(xhr);
+                            if (xhr.status == 0) {
+                                swal("Erreur !", "Network error", "error");
+                            }
+                            if (xhr.status == 400) {
+                                swal(error, xhr.responseText, "error");
+                            }
+                            else {
+                                swal(status, xhr.responseText, "error");
+                            }
+                        }
+                    });
+
+                }
+            })
+
+
+
+
+
+
+
+        }
+
+
+    }
+
+</script>

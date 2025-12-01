@@ -1,0 +1,146 @@
+﻿
+<div id="mymodal" class="modal fade" tabindex="-1" aria-hidden="true"></div>
+<!--begin::Post-->
+<div class="post d-flex flex-column-fluid" id="kt_post">
+    <!--begin::Container-->
+    <div id="kt_content_container" class="container-xxl">
+        <!--begin::Card-->
+        <div class="card">
+            <!--begin::Card body-->
+            <div class="card-body">
+                <!--begin::Heading-->
+                <div class="card-px text-center pt-15 pb-15">
+                    <!--begin::Title-->
+                    <h2 class="fs-2x fw-bolder mb-0">Authentification à deux facteurs</h2>
+                    <!--end::Title-->
+                    <!--begin::Description-->
+                    <p class="text-gray-400 fs-4 fw-bold py-7">
+                        Cliquez sur le bouton ci-dessous pour lancer
+                        la configuration de l'authentification à deux facteurs.
+                    </p>
+                    <!--end::Description-->
+                    <!--begin::Action-->
+                    <a onclick="onCreateForm()" class="btn btn-primary btn-sm btn btn-hover-scale me-5">
+                        Configurer
+                    </a>
+                    <!--end::Action-->
+                </div>
+                <!--end::Heading-->
+                <!--begin::Illustration-->
+                <div class="text-center pb-15 px-5">
+                    <img src="~/assets/media/illustrations/unitedpalms-1/4.png" alt="" class="mw-100 h-200px h-sm-325px" />
+                </div>
+                <!--end::Illustration-->
+            </div>
+            <!--end::Card body-->
+        </div>
+        <!--end::Card-->
+    </div>
+    <!--end::Container-->
+</div>
+
+<!--begin::Modal - Two-factor authentication-->
+<div class="modal fade" id="create_modal" tabindex="-1" aria-hidden="true" data-bs-backdrop="static">
+    <!--begin::Modal header-->
+    <div class="modal-dialog modal-lg ">
+        <!--begin::Modal content-->
+        <div class="modal-content">
+            <!--begin::Modal header-->
+            <div class="modal-header" style="background-color: #293a75;">
+                <!--begin::Title-->
+                <h5 class="modal-title" style=" color:white">Configurer l'pplications d'authentification</h5>
+                <!--end::Title-->
+                <!--begin::Close-->
+                <div class="btn btn-sm btn-icon btn-active-color-white" data-bs-dismiss="modal">
+                    <!--begin::Svg Icon | path: icons/duotune/arrows/arr061.svg-->
+                    <span class="svg-icon svg-icon-1">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
+                            <rect opacity="0.5" x="6" y="17.3137" width="16" height="2" rx="1" transform="rotate(-45 6 17.3137)" fill="black" />
+                            <rect x="7.41422" y="6" width="16" height="2" rx="1" transform="rotate(45 7.41422 6)" fill="black" />
+                        </svg>
+                    </span>
+                    <!--end::Svg Icon-->
+                </div>
+                <!--end::Close-->
+            </div>
+            <!--begin::Modal header-->
+            <!--begin::Modal body-->
+            <div class="modal-body">
+                <!--begin::Options-->
+                <div class="alert alert-primary" role="alert" id="chargRecharg" style="display: none">
+                    <div class="modal-body text-center">
+                        <div class="loader"></div>
+                        <div class="spinner-border text-primary" role="status">
+                            <span class="sr-only"></span>
+                        </div> Chargement en cours...
+                    </div>
+                </div>
+                <div id="error-summary" class="row"></div>
+                <div id="modalBody_createform" class="row">
+                </div>
+                <!--end::Options-->
+                <!--begin::Apps-->
+                <!--end::Options-->
+
+            </div>
+            <!--begin::Modal body-->
+            <div class="modal-footer">
+                <a onclick="saveCreationChange()" class="btn btn-success btn-sm btn btn-hover-scale me-5">
+                    <i class="fas fa-save fs-2 me-2"></i>Enregistrer
+                </a>
+                <a data-bs-dismiss="modal" class="btn btn-danger btn-sm btn btn-hover-scale me-5">
+                    <i class="fas fa-times fs-2 me-2"></i>Fermer
+                </a>
+            </div>
+        </div>
+        <!--end::Modal content-->
+    </div>
+    <!--end::Modal header-->
+</div>
+<!--end::Modal - Two-factor authentication-->
+
+
+<script src="~/js/jquery-3.7.1.js"></script>
+<script src="~/lib/jquery-validation/dist/jquery.validate.min.js"></script>
+<script src="~/lib/jquery-validation-unobtrusive/jquery.validate.unobtrusive.min.js"></script>
+<script src="https://unpkg.com/sweetalert/dist/sweetalert.min.js"></script>
+
+<script>
+
+    function onCreateForm() {
+        $("#loginExist").show();
+        $.ajax({
+            url: '@Url.Action("EnableAuthenticator")',
+            type: 'GET',  // http method
+            beforeSend: function () {
+                //toggleMouseLoading();
+            },
+            success: function (data, status, xhr) {
+                $("#loginExist").hide();
+                $('#modalBody_createform').html("");
+                $('#modalBody_createform').html(data);
+                $('#create_modal').modal('show');
+            },
+            complete: function () {
+                //toggleMouseLoading();
+                $("#modalBody_createform form").each(function () { $.data($(this)[0], 'validator', false); });
+                // $.validator.unobtrusive.parse("#modalBody_createform form");
+            },
+            error: function (xhr, status, error) {
+                $("#loginExist").hide();
+                console.error(xhr);
+                if (xhr.status == 0) {
+                    swal("Erreur !", "Network error", "error");
+                }
+                if (xhr.status == 400) {
+                    swal(error, xhr.responseText, "error");
+                }
+                else {
+                    swal(status, xhr.responseText, "error");
+                }
+            }
+        });
+    }
+
+
+</script>

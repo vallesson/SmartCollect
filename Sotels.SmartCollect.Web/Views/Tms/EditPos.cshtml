@@ -1,0 +1,150 @@
+﻿@model Sotels.SmartCollect.Web.Models.Tms.PosMd
+
+
+<form class="kt-form kt-form--label-right" id="tpe_form">
+    @Html.AntiForgeryToken()
+
+    <div class="modal fade show" id="m_modal_1" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" style="display: block;">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <div class="modal-header bg-darkblue" style="background-color: @ViewBag.ModalHeaderColor">
+                    <h5 class="modal-title" id="exampleModalLabel" style=" color:white">Gestion  </h5>
+                    <div class="btn btn-sm btn-icon btn-active-color-white" onclick="CloseEditModal()">
+                        <!--begin::Svg Icon | path: icons/duotune/arrows/arr061.svg-->
+                        <span class="svg-icon svg-icon-1">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
+                                <rect opacity="0.5" x="6" y="17.3137" width="16" height="2" rx="1" transform="rotate(-45 6 17.3137)" fill="black" />
+                                <rect x="7.41422" y="6" width="16" height="2" rx="1" transform="rotate(45 7.41422 6)" fill="black" />
+                            </svg>
+                        </span>
+                        <!--end::Svg Icon-->
+                    </div>
+                </div>
+
+                <div class="modal-body">
+
+                    <div class="alert alert-primary" role="alert" id="chargeditpos" style="display: none">
+                        <div class="modal-body text-center">
+                            <div class="loader"></div>
+                            <div class="spinner-border text-primary" role="status">
+                                <span class="sr-only"></span>
+                            </div> Chargement en cours...
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <div class="row">
+                            <div class="col-lg-12">
+                                <input asp-for="Posid" class="form-control" hidden />
+                                <input asp-for="Datecreation" class="form-control" hidden />
+                                <input asp-for="Serialnumber" class="form-control" hidden />
+                                <input asp-for="Imei" class="form-control" hidden />
+                                <input asp-for="CodeForStatus" id="statuid" hidden />
+                                <input asp-for="LocationLabel" id="locatLabid" hidden />
+
+                                <label class="control-label" style="font-weight:bold">Code:</label>
+                                <input disabled asp-for="Posid" class="form-control" />
+                                <br />
+                                <label class="control-label" style="font-weight:bold">Numéro de série<span class="text-danger">*</span>:</label>
+                                <input disabled asp-for="Serialnumber" class="form-control" />
+                                <br />
+
+                                <label class="control-label" style="font-weight:bold">Imei</label>
+                                <input disabled asp-for="Imei" class="form-control" />
+
+                                <br />
+                                <label class="control-label" style="font-weight:bold">Statut:</label>
+                                <select id="comboboxLocationstatusid" class="form-select form-select-sm" data-control="select2" asp-for="StatusPosCode" class="form-control" asp-items="ViewBag.Locationstatus"></select>
+                                <br />
+                                <label class="control-label" style="font-weight:bold">Description</label>
+                                <textarea asp-for="Description" class="form-control"></textarea>
+
+                                @*<input asp-for="Description" class="form-control" />*@
+                            </div>
+                        </div>
+                    </div>
+
+
+
+                </div>
+                <div class="modal-footer">
+
+                    <a id="submitagentTpe" class="btn btn-success btn-sm btn btn-hover-scale me-5">
+                        <i class="fas fa-save fs-2 me-2"></i>Enregistrer
+                    </a>
+                    <a onclick="CloseEditModal()" class="btn btn-danger btn-sm btn btn-hover-scale me-5">
+                        <i class="fas fa-times fs-2 me-2"></i>Fermer
+                    </a>
+
+                </div>
+            </div>
+        </div>
+    </div>
+</form>
+
+<script src="~/lib/jquery-validation/dist/jquery.validate.min.js"></script>
+<script src="~/lib/jquery-validation-unobtrusive/jquery.validate.unobtrusive.min.js"></script>
+<script src="https://unpkg.com/sweetalert/dist/sweetalert.min.js"></script>
+
+<script type="text/javascript">
+
+
+    function CloseEditModal() {
+        $("#mymodalagentTPE").modal("hide");
+    }
+
+
+    $(document).ready(function () {
+
+    $("#submitagentTpe").click(function (e) {
+        e.preventDefault();
+        var form = $("#tpe_form");
+
+        form.validate();
+
+        if (form.valid()) {
+            $("#chargeditpos").show();
+            //showLoader("form .modal-dialog");
+            $.ajax({
+                url: "@Url.Action("UpdateTPE", "Tms")",
+                data: form.serialize(),
+                type: "PUT",
+                success: function (result) {
+                    $("#chargeditpos").hide();
+                    if (!result.isSuccess) {
+                        Swal.fire(result.message, '', "error");
+                    }
+                    else {
+
+                        $("#mymodalagentTPE").modal("hide");
+                        Swal.fire('', 'TPE modifié !!', "success");
+
+                    }
+
+                },
+                error: function (xhr, status, error) {
+                    console.error(xhr);
+                    //   $("#loadMe").modal("hide");
+                    if (xhr.status == 0) {
+                        swal("Erreur !", "Network error", "error");
+                    }
+                    if (xhr.status == 400) {
+                        swal(error, xhr.responseText, "error");
+                    }
+                    else {
+                        var errorMessage = xhr.status + ': ' + xhr.statusText
+                        //swal(status, xhr.responseText, "error");
+                        swal("Erreur !", errorMessage, "error");
+
+                    }
+                }
+            }).always(function () {
+                //hideLoader("form .modal-dialog");
+            });
+        }
+    });
+
+    $('#comboboxLocationstatusid').select2({ });
+    });
+
+</script>

@@ -1,0 +1,197 @@
+﻿@model Sotels.SmartCollect.Web.Models.Zone
+
+@{
+    ViewData["Title"] = "Editform";
+}
+
+<form class="kt-form kt-form--label-right" id="z_form">
+    @Html.AntiForgeryToken()
+    <div class="modal fade show" id="m_modal_1" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" style="display: block;">
+        <div class="modal-dialog modal-lg" role="document">
+            <div class="modal-content">
+                <div class="modal-header bg-darkblue" style="background-color: @ViewBag.ModalHeaderColor">
+                    <h5 class="modal-title" id="exampleModalLabel" style=" color:white">Gestion  </h5>
+                    <div class="btn btn-sm btn-icon btn-active-color-white" onclick="closeEditZne()">
+                        <!--begin::Svg Icon | path: icons/duotune/arrows/arr061.svg-->
+                        <span class="svg-icon svg-icon-1">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
+                                <rect opacity="0.5" x="6" y="17.3137" width="16" height="2" rx="1" transform="rotate(-45 6 17.3137)" fill="black" />
+                                <rect x="7.41422" y="6" width="16" height="2" rx="1" transform="rotate(45 7.41422 6)" fill="black" />
+                            </svg>
+                        </span>
+                        <!--end::Svg Icon-->
+                    </div>
+                </div>
+                <div class="modal-body">
+
+                    <div class="d-flex flex-column flex-row-fluid gap-7 gap-lg-10">
+                        <!--begin:::Tabs-->
+                        <ul class="nav nav-custom nav-tabs nav-line-tabs nav-line-tabs-2x border-0 fs-4 fw-bold mb-n2">
+                            <!--begin:::Tab item-->
+                            <li class="nav-item">
+                                <a class="nav-link text-active-primary pb-4 active" data-bs-toggle="tab" href="#infos_zne">Infos générales</a>
+                            </li>
+                            <!--end:::Tab item-->
+                            <!--begin:::Tab item-->
+                            <li class="nav-item">
+                                <a class="nav-link text-active-primary pb-4" data-bs-toggle="tab" href="#collectors">Collecteur</a>
+                            </li>                        
+
+                        </ul>
+                        <!--end:::Tabs-->
+                        <!--begin::Tab content-->
+                        <p></p>
+                        <div class="tab-content">
+                            <!--begin::Tab pane-->
+                            <div class="tab-pane fade active show" id="infos_zne" role="tab-panel">
+                                <div class="d-flex flex-column gap-7 gap-lg-10">
+                                    <!--begin::Card-->
+                                    <div class="card card-custom gutter-b">
+                                        <div class="alert alert-primary" role="alert" id="chage" style="display: none">
+                                            <div class="modal-body text-center">
+                                                <div class="loader"></div>
+                                                <div class="spinner-border text-primary" role="status">
+                                                    <span class="sr-only"></span>
+                                                </div> Chargement en cours...
+                                            </div>
+                                        </div>
+                                        <input asp-for="Zonecode" hidden />
+                                        <label class="control-label" style="font-weight:bold">Siège<b class="text-danger">*</b>:</label>
+                                        <select asp-for="Agencyid" class="form-select form-select-sm" data-control="select2" style=" width: 725px;" asp-items="ViewBag.Agency" id="editagencycombo">   </select>
+                                        <br /><p></p>
+
+                                        <label class="control-label" style="font-weight:bold">Nom<b class="text-danger">*</b>:</label>
+                                        <input asp-for="Name" class="form-control" />
+                                        <span asp-validation-for="Name" class="text-danger"></span>
+                                    </div>
+                                    <!--end::Card-->
+
+                                </div>
+                            </div>
+                            <!--end::Tab pane-->
+                            <!--begin::Tab pane-->
+                            <div class="tab-pane fade" id="collectors" role="tab-panel">
+                                <div class="d-flex flex-column gap-7 gap-lg-10">
+                                    <!--begin::Card-->
+                                    <div class="card card-custom gutter-b">
+
+                                        <table class="table table-bordered" id="Collector_datatable">
+                                            <thead>
+                                                <tr>
+                                                    <th style="font-weight:bold"> Nom  </th>
+                                                    <th style="font-weight:bold"> Prénom  </th>
+                                                    <th style="font-weight:bold"> Mobile </th>
+                                                </tr>
+                                            </thead>
+
+                                        </table>
+
+                                    </div>
+                                    <!--end::Card-->
+                                </div>
+                            </div>                           
+
+                        </div>
+                        <!--end::Tab content-->
+                    </div>
+
+                </div>
+                <div class="modal-footer">
+                    <div class="dropdown dropdown-inline mr-2">
+                        <a id="subm_zon" class="btn btn-success btn-sm btn btn-hover-scale me-5">
+                            <i class="fas fa-save fs-2 me-2"></i>Enregistrer
+                        </a>
+                    </div>
+                    <div class="dropdown dropdown-inline mr-2">
+                        <a onclick="closeEditZne()" class="btn btn-danger btn-sm btn btn-hover-scale me-5">
+                            <i class="fas fa-times fs-2 me-2"></i>Fermer
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</form>
+
+<script src="~/lib/jquery-validation/dist/jquery.validate.min.js"></script>
+<script src="~/lib/jquery-validation-unobtrusive/jquery.validate.unobtrusive.min.js"></script>
+<script src="https://unpkg.com/sweetalert/dist/sweetalert.min.js"></script>
+
+<script type="text/javascript">
+
+    function closeEditZne() {
+        $("#mymodal_zne").modal("hide");
+    }
+
+    $(document).ready(function () {
+    
+    $('#editagencycombo').select2({
+        placeholder: "Sélectionner ",
+    });
+
+  $("#Collector_datatable").DataTable({
+        responsive: !0,
+        responsive: true,
+        select: {
+            style: 'single'
+        },
+        dom: "<'row'<'col-sm-6 text-left'f><'col-sm-6 text-right'B>>\n\t\t\t<'row'<'col-sm-12'tr>>\n\t\t\t<'row'<'col-sm-12 col-md-5'i><'col-sm-12 col-md-7 dataTables_pager'lp>>",
+        buttons: [],
+        language: {
+            "url": "//cdn.datatables.net/plug-ins/9dcbecd42ad/i18n/French.json",
+        },
+        //************* Url.Action("Fonction","Controller") *****//
+        ajax: "@Url.Action("GetZoneCollect", "Settings", new { code = ViewBag.code })",
+        "columns": [
+            
+            { "data": "contactpersonlastname" },
+            { "data": "contactpersonfirstname" },
+            { "data": "tel1" }
+          
+        ]
+    });
+  
+        //demo1();
+
+        $("#subm_zon").click(function (e) {
+            e.preventDefault();
+            var form = $("#z_form");
+            $('span.text-danger').text('');
+                $("#chage").show();
+                $.ajax({
+                    url: "@Url.Action("UpdateZone", "Settings")",
+                    data: form.serialize(),
+                    type: "PUT",
+                    success: function (result) {
+
+                    $("#chage").hide();
+                    if (!result.isSuccess && result.errorCode == "420") {
+                        // Afficher les erreurs
+                        result.errors.forEach(function (error) {
+                            $('span[data-valmsg-for="' + error.propertyName + '"]').text(error.errorMessage);
+                        });
+                    }
+                    else if (result.isSuccess ) {
+                        var table = $("#zne_datatable").DataTable();
+                        table.ajax.reload();
+                        $("#mymodal_zne").modal("hide");
+                        Swal.fire('Modification', '', "success");                       
+                    }
+                    else {
+                        Swal.fire("", result.message, "error");
+                    }
+
+                    },
+                    error: function () {
+                        $("#danger").show();
+                        $('#success').css('display', 'none');
+                        window.setTimeout($("#danger").hide(), 5000);
+                    }
+                });
+            
+        });
+    });
+
+
+
+</script>

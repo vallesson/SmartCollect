@@ -1,0 +1,55 @@
+﻿@model Sotels.SmartCollect.Web.Models.Reversal.ReversalRequestMd;
+@using System.Globalization
+
+<div class="alert alert-primary" role="alert" id="chargeid" style="display: none">
+    <div class="modal-body text-center">
+        <div class="loader"></div>
+        <div class="spinner-border text-primary" role="status">
+            <span class="sr-only"></span>
+        </div> Chargement en cours...
+    </div>
+</div>
+
+
+<label>Rejet de reversement avec les informations suivantes:</label>
+<br />
+<br />
+<p></p>
+
+@{
+    NumberFormatInfo nfi1 = new CultureInfo("fr-FR", false).NumberFormat;
+    nfi1.NumberGroupSeparator = " ";
+    var amountTotal = Convert.ToInt64(Model.Amount).ToString("N0", nfi1);
+}
+
+
+<table class="table">
+    <tbody>
+        <tr>
+            <td class="text-left">Date</td>
+            <td class="text-right" scope="col">@Model.CreateDate.ToString("dd/MM/yyyy")</td>
+        </tr>
+        <tr>
+            <td class="text-left">Adhérent</td>
+            <td class="text-right" scope="col">@Model.MemberFullName</td>
+        </tr>
+
+        <tr>
+            <td class="text-left">Montant</td>
+            <td class="text-right" scope="col"> @amountTotal FCFA</td>
+        </tr>
+
+    </tbody>
+</table>
+<input hidden asp-for="ReversalId" id="reversalid" />
+<input hidden asp-for="Amount" id="totalid" />
+<input hidden asp-for="Msisdn" id="msisdnid" />
+
+<p></p>
+<label class="control-label" style="font-weight:bold">Motif<span class="text-danger">*</span>:</label>
+<textarea style="height: 117px;" asp-for="Description" id="desid" class="form-control  btn-sm "></textarea>
+<span class="text-danger error-message" id="descriptError"></span>
+
+<script src="~/lib/jquery-validation/dist/jquery.validate.min.js"></script>
+<script src="~/lib/jquery-validation-unobtrusive/jquery.validate.unobtrusive.min.js"></script>
+<script src="https://unpkg.com/sweetalert/dist/sweetalert.min.js"></script>

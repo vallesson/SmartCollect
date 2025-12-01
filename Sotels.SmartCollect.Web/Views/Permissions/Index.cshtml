@@ -1,0 +1,184 @@
+﻿
+
+<div id="mymodal" class="modal fade" tabindex="-1" role="dialog" aria-labelledby="appModalLabel" aria-hidden="true"></div>
+<div class="modal fade" id="mydeletemodal" tabindex="-1" role="dialog" aria-labelledby="exampleModalCenterTitle" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="exampleModalLongTitle">Confirmation</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="alert alert-success" role="alert" id="success" style="display: none">
+                    <div class="alert-text">L'élément supprimez avec success !</div>
+                </div>
+                <div class="alert alert-danger" role="alert" id="danger" style="display: none">
+                    <div class="alert-text">Un problème est survenu !</div>
+                </div>
+                <p>Voulez-vous supprimer cet élément ?.</p>
+            </div>
+            <div class="modal-footer">
+                <button type="button" onclick="Delete()" class="btn btn-primary">Confirmer</button>
+                <button type="button" class="btn btn-secondary" data-dismiss="modal">Annuler</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+@* //********** Modal infos  *************************// *@
+<div class="modal fade" id="alert-modal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel"  aria-hidden="true" *ngIf="modal">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header" style="background-color: #ffa800; color:white">
+                <h5 class="modal-title" id="exampleModalLabel" style="text-align:center; color:white;padding-left: 190px;font-size: 16px; font-weight: bold;">Infos! </h5>
+                @*<button  type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <i aria-hidden="true" class="ki ki-close"></i>
+                    </button>*@
+            </div>
+            <div class="modal-body">
+                <h5 style=" text-align:center"> Sélectionner un partenaire</h5>
+
+            </div>
+            <div class="modal-footer">
+                <div class="dropdown dropdown-inline mr-2">
+                    <button id="cancel" type="button" class="btn btn-sm btn-danger" data-dismiss="modal">Fermer</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="d-flex flex-column-fluid">
+    <div class="container">
+
+        <!--begin::Card-->
+        <div class="card card-custom gutter-b">
+            <div class="card-header flex-wrap py-3">
+                <div class="card-title">
+                    <h3 class="card-label">
+                       Permissions
+                        <span class="d-block text-muted pt-2 font-size-sm"> </span>
+                    </h3>
+                </div>
+                <div class="card-toolbar">
+                    <!--begin::Dropdown-->
+                    <div class="dropdown dropdown-inline mr-2">
+                       @* <button onclick="onEditButtonClick()" class="btn btn-warning btn-shadow font-weight-bold mr-2 btn-sm">
+                            <span class="fas fa-edit">
+                            </span>  @localizer["Gérer"]
+                        </button>*@
+                    </div>
+
+                    <div class="dropdown dropdown-inline mr-2">
+                        @*<button onclick="onAddClick()" class="btn btn-success btn-shadow font-weight-bold mr-2 btn-sm">
+                            <span class="far fa-address-card">
+                            </span>  @localizer["Créer"]
+                        </button>*@
+
+                    </div>
+
+                    <!--end::Dropdown-->
+                    <!--begin::Button-->
+                    <!--end::Button-->
+                </div>
+            </div>
+            <div class="card-body">
+                <!--begin: Filter by GameCode-->
+                <!--end: Filter by GameCode-->
+                <!--begin: Datatable-->
+                <table class="table table-row-bordered gy-5" id="permissions_datatable">
+                    <thead>
+                        <tr class="fw-bold fs-6 text-muted">
+                          
+                            <th style="font-weight:bold">
+                                Module
+                            </th>
+                            <th style="font-weight:bold">
+                                 Permission 
+                            </th>
+                            <th style="font-weight:bold">
+                               Description
+                            </th>
+                          
+                     
+                        </tr>
+
+                    </thead>
+                   
+                </table>
+
+                <!--end: Datatable-->
+            </div>
+        </div>
+        <!--end::Card-->
+
+    </div>
+
+</div>
+
+<script src="~/js/jquery-3.7.1.js"></script>
+<script src="~/lib/jquery-validation/dist/jquery.validate.min.js"></script>
+<script src="~/lib/jquery-validation-unobtrusive/jquery.validate.unobtrusive.min.js"></script>
+<script src="https://unpkg.com/sweetalert/dist/sweetalert.min.js"></script>
+
+<script type="text/javascript">
+
+     
+
+ 
+
+    $(document).ready(function () {
+
+        $("#permissions_datatable").DataTable({
+
+            responsive: !0,
+            responsive: true,
+            select: {
+                style: 'single'
+            },
+            dom: "<'row'<'col-sm-3'f><'col-sm-8'><'col-sm-1 text-right'B>>\n" + // Recherche à gauche, Bouton à droite
+                "<'row'<'col-sm-12'tr>>\n" +
+                "<'row'<'col-sm-5'i><'col-sm-7'p>>",
+            buttons: [],
+            language: {
+                decimal: ",",
+                thousands: ".",
+                info: "Affichage de _START_ à _END_ sur _TOTAL_ entrées",
+                infoEmpty: "Affichage de 0 à 0 sur 0 entrées",
+                infoFiltered: "(filtré de _MAX_ entrées au total)",
+                lengthMenu: "Afficher _MENU_ entrées",
+                loadingRecords: "Chargement...",
+                processing: "Traitement...",
+                search: "Rechercher:",
+                zeroRecords: "Aucun enregistrement trouvé",
+                paginate: {
+                    first: "Premier",
+                    last: "Dernier",
+                    next: "Suivant",
+                    previous: "Précédent"
+                },
+                aria: {
+                    sortAscending: ": activer pour trier la colonne par ordre croissant",
+                    sortDescending: ": activer pour trier la colonne par ordre décroissant"
+                }
+            },
+            //************* Url.Action("Fonction","Controller") *****//
+            ajax: "@Url.Action("GetModulesPermissions", "Permissions")",
+            "columns": [
+
+                { "data": "label" },
+                { "data": "droit" },
+                { "data": "description" }
+
+
+
+            ]
+        });
+
+    });
+
+    
+
+
+
+</script>

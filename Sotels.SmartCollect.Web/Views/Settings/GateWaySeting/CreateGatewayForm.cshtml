@@ -1,0 +1,162 @@
+﻿@model Sotels.SmartCollect.Web.Models.SettingApiPaymentMd
+
+@{
+    await Html.RenderPartialAsync("_ValidationScriptsPartial");
+}
+
+
+
+<form class="kt-form kt-form--label-right" id="gatw_form">
+    @Html.AntiForgeryToken()
+    <div class="modal fade show" id="m_modal_1" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" style="display: block;">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <div class="modal-header bg-darkblue" style="background-color: @ViewBag.ModalHeaderColor">
+                    <h5 class="modal-title" id="exampleModalLabel" style=" color:white">Nouvelle configuration</h5>
+                    <div class="btn btn-sm btn-icon btn-active-color-white" onclick="closeAddGateway()">
+                        <!--begin::Svg Icon | path: icons/duotune/arrows/arr061.svg-->
+                        <span class="svg-icon svg-icon-1">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
+                                <rect opacity="0.5" x="6" y="17.3137" width="16" height="2" rx="1" transform="rotate(-45 6 17.3137)" fill="black" />
+                                <rect x="7.41422" y="6" width="16" height="2" rx="1" transform="rotate(45 7.41422 6)" fill="black" />
+                            </svg>
+                        </span>
+                        <!--end::Svg Icon-->
+                    </div>
+                </div>
+                <div class="modal-body">
+
+                    <div class="kt-portlet__body">
+                        <div class="form-group">
+                            <div class="row">
+                                <div class="col-lg-12">
+                                   
+                                    <div class="alert alert-primary" role="alert" id="addgatewcharg" style="display: none">
+                                        <div class="modal-body text-center">
+                                            <div class="loader"></div>
+                                            <div class="spinner-border text-primary" role="status">
+                                                <span class="sr-only"></span>
+                                            </div> Chargement en cours...
+                                        </div>
+                                    </div>
+
+                                    <label class="control-label" style="font-weight:bold">CountryIsoCode<span class="text-danger">*</span>:</label>
+                                    <input asp-for="CountryIsoCode" class="form-control" />
+                                    <span asp-validation-for="CountryIsoCode" class="text-danger"></span>
+                                    <br /><p></p>
+
+                                    <label class="control-label" style="font-weight:bold">MerchantId<span class="text-danger">*</span>:</label>
+                                    <input asp-for="MerchantIdString" class="form-control" />
+                                    <span asp-validation-for="MerchantIdString" class="text-danger"></span>
+                                    <br /><p></p>
+
+                                    <label class="control-label" style="font-weight:bold">ApiKey<span class="text-danger">*</span>:</label>
+                                    <input asp-for="ApiKey" class="form-control" />
+                                    <span asp-validation-for="ApiKey" class="text-danger"></span>
+                                    <br /><p></p>
+
+                                    <label class="control-label" style="font-weight:bold">Code pays<span class="text-danger">*</span>:</label>
+                                    <input asp-for="CountryCode" class="form-control" />
+                                    <span asp-validation-for="CountryCode" class="text-danger"></span>
+                                    <br /><p></p>
+
+                                    <label class="control-label" style="font-weight:bold">ReversalRate<span class="text-danger">*</span>:</label>
+                                    <input asp-for="ApiKey" class="form-control" />
+                                    <span asp-validation-for="ReversalRate" class="text-danger"></span>
+
+
+                                </div>
+
+                            </div>
+                        </div>
+
+                    </div>
+
+                </div>
+                <div class="modal-footer">
+                   
+                    <div class="dropdown dropdown-inline mr-2">
+                        <a id="submtGatway" class="btn btn-success btn-sm btn btn-hover-scale me-5">
+                            <i class="fas fa-save fs-2 me-2"></i>Enregistrer
+                        </a>
+                    </div>
+
+                    <div class="dropdown dropdown-inline mr-2">
+                        <a onclick="closeAddGateway()" class="btn btn-danger btn-sm btn btn-hover-scale me-5">
+                            <i class="fas fa-times fs-2 me-2"></i>Fermer
+                        </a>
+                    </div>
+
+
+                </div>
+            </div>
+        </div>
+    </div>
+</form>
+
+<script src="~/lib/jquery-validation/dist/jquery.validate.min.js"></script>
+<script src="~/lib/jquery-validation-unobtrusive/jquery.validate.unobtrusive.min.js"></script>
+<script src="https://unpkg.com/sweetalert/dist/sweetalert.min.js"></script>
+
+<script type="text/javascript">
+
+    function closeAddGateway() {
+        $("#mymodal_gateway").modal("hide");
+    }
+
+    $(document).ready(function () {
+
+        $("#submtGatway").click(function (e) {
+            e.preventDefault();
+            var form = $("#gatw_form");
+
+            form.validate();
+            if (form.valid()) {
+                $("#addgatewcharg").show();
+                $.ajax({
+                    url: "@Url.Action("CreateGateWay", "Settings")",
+                    data: form.serialize(),
+                    type: "POST",
+                    success: function (result) {
+
+                        $("#addgatewcharg").hide();
+                        if (!result.isSuccess) {
+                            Swal.fire("", result.message, "error");
+                        }
+                        else {
+
+                            var table = $('#gatway_datatable').DataTable();
+                            table.clear();
+                            table.ajax.reload();
+                            $("#mymodal_gateway").modal("hide");
+                            Swal.fire("", "Enregistrement effectué !!", "success");
+                        }
+
+                    },
+                    error: function (xhr, status, error) {
+                        console.error(xhr);
+                        $("#addgatewcharg").hide();
+                        if (xhr.status == 0) {
+                            swal("Erreur !", "Network error", "error");
+                        }
+                        if (xhr.status == 400) {
+                            swal(error, xhr.responseText, "error");
+                        }
+                        else {
+                            var errorMessage = xhr.status + ': ' + xhr.statusText
+                            //swal(status, xhr.responseText, "error");
+                            swal("Erreur !", errorMessage, "error");
+
+                        }
+                    }
+                }).always(function () {
+                    // hideLoader("form .modal-dialog");
+                });
+            }
+
+
+
+        });
+
+    });
+</script>

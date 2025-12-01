@@ -1,0 +1,34 @@
+﻿@model Sotels.SmartCollect.Web.Models.UserProfiles.Profiles
+
+<form asp-action="AddToProfile" asp-controller="EmployeeProfil" class="kt-form kt-form--label-right" autocomplete="off" method="post">
+    <div class="kt-portlet__body">
+        <div asp-validation-summary="ModelOnly"></div>
+        <div class="form-group">
+            <input type="hidden" value="@ViewBag.UserId" name="userId" />
+            @*<label class="control-label">Select profiles</label>*@
+            <select asp-for=Id name="profiles" class="form-select form-select-sm" data-control="select2"
+                    asp-items="ViewBag.Profiles" id="profiles_dropdown" multiple="multiple" style="width: 300px">
+              @*   <option></option> *@
+            </select>
+            <br />
+            <span asp-validation-for="Id" class="text-danger"></span>
+        </div>
+
+    </div>
+</form>
+<!--end::Form-->
+<style>
+    .select2 {
+        width: 340px;
+    }
+</style>
+
+<script type="text/javascript">
+    $(document).ready(function () {
+    $('#profiles_dropdown').select2({
+        allowClear: true,
+        placeholder: "Sélectionner un profil",
+    });
+    });
+
+</script>

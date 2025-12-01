@@ -1,0 +1,36 @@
+version: '3.4'
+
+services:
+  sotels.smartcollect.collectorservice:
+    image: ${DOCKER_REGISTRY-}sotelssmartcollectcollectorservice
+    build:
+      context: .
+      dockerfile: Sotels.SmartCollect.CollectorService/Dockerfile
+
+  sotels.smartcollect.collectservice:
+    image: ${DOCKER_REGISTRY-}sotelssmartcollectcollectservice
+    build:
+      context: .
+      dockerfile: Sotels.SmartCollect.CollectService/Dockerfile
+
+
+  sotels.smartcollect.memberservice:
+    image: ${DOCKER_REGISTRY-}sotelssmartcollectmemberservice
+    build:
+      context: .
+      dockerfile: Sotels.SmartCollect.MemberService/Dockerfile
+
+
+  sotels.smartcollect.paymentservice:
+    image: ${DOCKER_REGISTRY-}sotelssmartcollectpaymentservice
+    build:
+      context: .
+      dockerfile: Sotels.SmartCollect.PaymentService/Dockerfile
+
+
+  sotels.smartcollect.web:
+    image: ${DOCKER_REGISTRY-}sotelssmartcollectweb
+    build:
+      context: .
+      dockerfile: Sotels.SmartCollect.Web/Dockerfile
+

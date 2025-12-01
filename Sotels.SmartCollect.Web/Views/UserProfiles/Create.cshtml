@@ -1,0 +1,136 @@
+﻿@model Sotels.SmartCollect.Web.Models.UserProfiles.ProfileMemberVM
+
+<script src="~/lib/jquery-validation/dist/jquery.validate.min.js"></script>
+<script src="~/lib/jquery-validation-unobtrusive/jquery.validate.unobtrusive.min.js"></script>
+<script src="https://unpkg.com/sweetalert/dist/sweetalert.min.js"></script>
+
+<div class="modal fade" id="loadMe" tabindex="-1" role="dialog" aria-labelledby="loadMeLabel">
+    <div class="modal-dialog modal-sm" role="document">
+        <div class="modal-content">
+            <div class="modal-body text-center">
+                <div class="loader"></div>
+                <div class="spinner-border text-primary" role="status">
+                    <span class="sr-only"></span>
+                </div> Traitement en cours...
+            </div>
+        </div>
+    </div>
+</div>
+<div class="row">
+    <div class="col-md-4">
+        <form class="kt-form kt-form--label-right" id="userProfile_form">
+            @Html.AntiForgeryToken()
+            <div class="modal fade show" id="m_modal_1" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true" style="display: block;">
+                <div class="modal-dialog" role="document">
+                    <div class="modal-content">
+                      
+                        <div class="modal-header bg-darkblue" style="background-color: @ViewBag.ModalHeaderColor">
+                            <h5 class="modal-title" id="exampleModalLabel" style=" color:white">Nouveau profil </h5>
+                            <div class="btn btn-sm btn-icon btn-active-color-white" onclick="CloseAddModal()">
+                                <!--begin::Svg Icon | path: icons/duotune/arrows/arr061.svg-->
+                                <span class="svg-icon svg-icon-1">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
+                                        <rect opacity="0.5" x="6" y="17.3137" width="16" height="2" rx="1" transform="rotate(-45 6 17.3137)" fill="black" />
+                                        <rect x="7.41422" y="6" width="16" height="2" rx="1" transform="rotate(45 7.41422 6)" fill="black" />
+                                    </svg>
+                                </span>
+                                <!--end::Svg Icon-->
+                            </div>
+                        </div>
+                        <div class="modal-body">
+                            <div class="alert alert-primary" role="alert" id="chargedit" style="display: none">
+                                <div class="modal-body text-center">
+                                    <div class="loader"></div>
+                                    <div class="spinner-border text-primary" role="status">
+                                        <span class="sr-only"></span>
+                                    </div> Chargement en cours...
+                                </div>
+                            </div>
+                            <div class="modal-body">                                
+                                <label class="control-label" style="font-weight:bold">Nom<span class="text-danger">*</span>:</label>
+                                <input asp-for="Name" class="form-control btn-sm " id="Name" />
+                                <span asp-validation-for="Name" class="text-danger"></span>
+                            </div>
+                        </div>
+                        <div class="modal-footer">
+                            <div class="form-group">
+                                <a id="submitUserProfile" class="btn btn-success btn-sm btn btn-hover-scale me-5">
+                                    <i class="fas fa-save fs-2 me-2"></i>Enregistrer
+                                </a>
+                                <a onclick="CloseAddModal()" class="btn btn-danger btn-sm btn btn-hover-scale me-5">
+                                    <i class="fas fa-times fs-2 me-2"></i>Fermer
+                                </a>
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+
+
+
+
+<script type="text/javascript">
+
+    function CloseAddModal() {
+        $("#mymodal").modal("hide");
+    }
+
+    $(document).ready(function () {
+
+        $("#submitUserProfile").click(function (e) {
+            e.preventDefault();
+
+            var form = $("#userProfile_form");
+            form.validate();
+            if (form.valid()) {
+                $("#chargedit").show();
+                $.ajax({
+                    url: "@Url.Action("Create")",
+                    data: form.serialize(),
+                    type: "POST",
+                    success: function (result) {
+
+                        $("#chargedit").hide();
+                        if (result.isSuccess) {
+                            $("#mymodal").modal("hide");
+                            var table = $("#userProfile_datatable").DataTable();
+                            table.ajax.reload();
+                            swal("Profile créé", "", "success");
+
+                        } else {
+
+                            swal(result.errorMessage, '', "error")
+                        }
+
+                        // window.setTimeout(window.location.href = "/userprofiles", 5000);
+                    },
+                    error: function (xhr, status, error) {
+                        $("#chargedit").hide();
+                        console.error(xhr);
+                        if (xhr.status == 0) {
+                            swal("Erreur !", "Network error", "error");
+                        }
+                        if (xhr.status == 400) {
+                            swal(error, xhr.responseText, "error");
+                        }
+                        else {
+                            var errorMessage = xhr.status + ': ' + xhr.statusText
+                            //swal(status, xhr.responseText, "error");
+                            swal("Erreur !", errorMessage, "error");
+                        }
+                    }
+                }).always(function () {
+                    // hideLoader("form .modal-dialog");
+                });
+            }
+        });
+
+
+    });
+
+
+</script>

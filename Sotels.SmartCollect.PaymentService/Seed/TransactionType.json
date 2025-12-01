@@ -1,0 +1,10 @@
+[
+  {
+    "TransactiontypeCode": "01",
+    "Name": "Mobile Money"
+  },
+  {
+    "TransactiontypeCode": "02",
+    "Name": "Cash"
+  }
+]

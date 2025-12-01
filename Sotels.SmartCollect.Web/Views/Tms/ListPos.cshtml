@@ -1,0 +1,772 @@
+﻿
+@Html.AntiForgeryToken()
+
+<script src="~/lib/jquery-validation/dist/jquery.validate.min.js"></script>
+<script src="~/lib/jquery-validation-unobtrusive/jquery.validate.unobtrusive.min.js"></script>
+<script src="https://unpkg.com/sweetalert/dist/sweetalert.min.js"></script>
+
+<div id="mymodalagentTPE" class="modal  fade" role="dialog" aria-labelledby="appModalLabel" aria-hidden="true"></div>
+
+
+@* //********** Modal infos  *************************// *@
+<div class="modal fade" id="alert-modal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel"
+     aria-hidden="true" *ngIf="modal">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header" style="background-color: #ffa800; color:white">
+                <h5 class="modal-title" id="exampleModalLabel" style="text-align:center; color:white;padding-left: 190px;font-size: 16px; font-weight: bold;">Infos! </h5>
+                <div class="btn btn-sm btn-icon btn-active-color-white" data-bs-dismiss="modal">
+                    <!--begin::Svg Icon | path: icons/duotune/arrows/arr061.svg-->
+                    <span class="svg-icon svg-icon-1">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
+                            <rect opacity="0.5" x="6" y="17.3137" width="16" height="2" rx="1" transform="rotate(-45 6 17.3137)" fill="black" />
+                            <rect x="7.41422" y="6" width="16" height="2" rx="1" transform="rotate(45 7.41422 6)" fill="black" />
+                        </svg>
+                    </span>
+                    <!--end::Svg Icon-->
+                </div>
+            </div>
+            <div class="modal-body">
+                <h5 style=" text-align:center"> Sélectionner un TPE</h5>
+            </div>
+            <div class="modal-footer">              
+                <a data-bs-dismiss="modal" class="btn btn-danger btn-sm btn btn-hover-scale me-5">
+                    <i class="fs-2 me-2"></i>Fermer
+                </a>
+
+            </div>
+        </div>
+    </div>
+</div>
+
+@* //********** Importation files  *************************// *@
+<div class="modal fade" id="modalImportTpe" tabindex="-1" role="dialog" data-bs-backdrop="static">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header" style=" background-color: #1996c1; color: white">
+                <h5 class="modal-title" id="exampleModalLabel" style="text-align:center; color:white;padding-left: 190px;font-size: 16px; font-weight: bold;">Importation </h5>
+                <div class="btn btn-sm btn-icon btn-active-color-white" data-bs-dismiss="modal">
+                    <!--begin::Svg Icon | path: icons/duotune/arrows/arr061.svg-->
+                    <span class="svg-icon svg-icon-1">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
+                            <rect opacity="0.5" x="6" y="17.3137" width="16" height="2" rx="1" transform="rotate(-45 6 17.3137)" fill="black" />
+                            <rect x="7.41422" y="6" width="16" height="2" rx="1" transform="rotate(45 7.41422 6)" fill="black" />
+                        </svg>
+                    </span>
+                    <!--end::Svg Icon-->
+                </div>
+            </div>
+            <div class="modal-body">
+                 <div class="alert alert-primary" role="alert" id="charimpor" style="display: none">
+                    <div class="modal-body text-center">
+                        <div class="loader"></div>
+                        <div class="spinner-border text-primary" role="status">
+                            <span class="sr-only"></span>
+                        </div> Chargement en cours...
+                    </div>
+                </div>
+                <form enctype="multipart/form-data" method="post" class="row g-3">
+                    <div class="col-auto">
+                        <div class="uppy" id="kt_uppy_5">
+                            <div class="uppy-wrapper">
+                                <div class="uppy-Root uppy-FileInput-container">
+                                    <input class="uppy-FileInput-input uppy-input-control" type="file" name="csvfileselectedTpe" id="csvfileselectedTpe" accept=".csv">
+                                    @* <label class="uppy-input-label btn btn-light-primary btn-sm btn-bold" for="csvfileselectedTpe">Choisir un fichier csv</label> *@
+                                    <span class="form-text text-muted file-name"></span>
+                                    <span id="error-message" class="validation-error-label"></span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-auto">
+                        @* <button type="submit" asp-controller="Tms" asp-action="DownloadCSVFile" class="btn-sm btn btn-outline-primary">Modèle de fichier csv</button>
+                        *@
+                        <a asp-controller="Tms" asp-action="DownloadCSVFile" class="btn btn-primary btn-sm btn btn-hover-scale me-5">
+                            Modèle de fichier csv
+                        </a>                   
+                    
+                    </div>
+
+                </form>
+
+            </div>
+            <div class="modal-footer">           
+                <a onclick='processFile()' class="btn btn-success btn-sm btn btn-hover-scale me-5">
+                    <i class="fas fa-save fs-2 me-2"></i>Enregistrer
+                </a>
+                <a id="cancelimportTpe" class="btn btn-danger btn-sm btn btn-hover-scale me-5">
+                    <i class="fas fa-times fs-2 me-2"></i>Fermer
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="d-flex flex-column-fluid">
+    <div class="container">
+
+        <!--begin::Card-->
+        <div class="card card-custom gutter-b">
+            <div class="card-header flex-wrap py-3">
+                <div class="card-title">
+                    <h3 class="card-label">
+                       Liste TPE
+                        <span class="d-block text-muted pt-2 font-size-sm"> </span>
+                    </h3>
+                </div>
+                <div class="card-toolbar">
+                    <!--begin::Dropdown-->
+                    <div class="dropdown dropdown-inline mr-2">                      
+                        <a id="ImportModal" class="btn btn-sm btn btn-primary btn-hover-scale me-5">
+                            Importer une liste
+                        </a>
+
+                    </div>
+                   
+                        <div class="dropdown dropdown-inline mr-2">                        
+                        <a id="onEditButtonClickTPE" class="btn btn-sm btn btn-warning btn-hover-scale me-5">
+                            <i class="fas fa-edit fs-2 me-2"></i>Gérer
+                        </a>
+                        </div>
+                    
+                    
+                        <div class="dropdown dropdown-inline mr-2">
+                      
+                        <a id="onNewAgentTPE" class="btn btn-success btn-sm btn btn-hover-scale me-5">
+                            <i class="fas fa-plus fs-2 me-2"></i>Créer
+                        </a>
+
+                        </div>
+                   
+                </div>
+            </div>
+            <div class="card-body">
+                <div class="alert alert-primary" role="alert" id="loginExist" style="display: none">
+                    <div class="modal-body text-center">
+                        <div class="loader"></div>
+                        <div class="spinner-border text-primary" role="status">
+                            <span class="sr-only"></span>
+                        </div> Chargement en cours...
+                    </div>
+                </div>
+
+                <form>
+                    <div class="form-group row">
+                       
+
+                        <div class="col-lg-3">
+                            <div class="input-daterange input-group" style="align-items: center;">
+                                <div class="input-daterange input-group" id="kt_datepicker">                                  
+                                    <select class="form-select form-select-sm" data-control="select2" id="comboboxLocationId" style="width: 250px;" asp-items="ViewBag.Location">
+                                        <option selected value="**">Toutes les directions régionales </option>
+                                    </select>
+
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-lg-3">
+                            <div class="input-daterange input-group" style="align-items: center;">
+                                <div class="input-daterange input-group" id="kt_datepicker">
+                                  
+                                    <select  id="comboboxAgencyId" style="width: 250px;" class="form-select form-select-sm" data-control="select2">
+                                        <option selected value="**"> Toutes les agences </option>
+                                    </select>
+
+                                </div>
+
+                            </div>
+                        </div>
+
+                        <div class="col-lg-3 ">
+                            <input type="text" class="form-control" id="tpenumberid" placeholder="Numéro de série" />
+                        </div>
+
+
+                    </div>
+
+                    <p></p>
+
+                    <div class="form-group row">
+
+                       
+                        <div class="col-lg-5">
+                            <div class="input-daterange input-group" style="align-items: center;">
+                                <div class="input-daterange input-group" id="kt_datepicker">
+                                    <input style="width: 90px;" class="form-control" id="dateDebutid" type="text" name="datedebut" placeholder="Date début" required />
+                                    &#160;&#160;
+                                    <input style="width: 90px;" class="form-control" id="dateFinid" type="text" name="datefin" placeholder="Date fin" required />
+                                    &#160;&#160;
+                                    @* <div class="form-check form-switch form-check-custom form-check-solid me-10">
+                                        <input class="form-check-input h-20px w-30px" id="isactivedate" />
+                                         <label class="form-check-label" style="font-weight:bold" for="isactivedate">
+                                            Approuvé
+                                        </label> 
+                                    </div> *@
+                                <span class="switch switch-outline switch-icon switch-primary">
+                                    <label>
+                                        <input type="checkbox" name="select" id="isactivedate" />
+                                        <span></span>
+                                    </label>
+                                </span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-lg-2 ">
+                            <a onclick="SearchByDate()" class="btn btn-primary btn-sm btn btn-hover-scale me-5">
+                                <i class="bi bi-search fs-2"></i>Chercher
+                            </a>
+                        </div>
+                    </div>
+                </form>
+
+                <div class="separator border-primary border-3 my-10"></div>
+
+                <!--begin: Datatable-->
+                <table class="table table-row-bordered gy-5" id="TPE_datatable">
+                    <thead>
+                        <tr class="fw-bold fs-6 text-muted">
+
+                            <th style="font-weight:bold">
+                                Code
+                            </th>
+                            <th style="font-weight:bold">
+                               Numéro de série
+                            </th>
+                            @* <th style="font-weight:bold">
+                            @localizer["IMEI"]
+                            </th>*@
+                            <th style="font-weight:bold">
+                              Région
+                            </th>
+                            <th style="font-weight:bold">
+                                Agence
+                            </th>
+                            <th style="font-weight:bold">
+                               Status
+                            </th>
+                            <th style="font-weight:bold">
+                                Description
+                            </th>
+                            <th style="font-weight:bold">
+                                Créé par
+                            </th>
+                            <th style="font-weight:bold">
+                                Date  création
+                            </th>
+                        </tr>
+
+                    </thead>
+                    <tbody>
+
+                </table>
+                <!--end: Datatable-->
+            </div>
+        </div>
+        <!--end::Card-->
+
+
+
+    </div>
+
+</div>
+
+<script src="~/js/jquery-3.7.1.js"></script>
+<script src="~/lib/jquery-validation/dist/jquery.validate.min.js"></script>
+<script src="~/lib/jquery-validation-unobtrusive/jquery.validate.unobtrusive.min.js"></script>
+<script src="https://unpkg.com/sweetalert/dist/sweetalert.min.js"></script>
+
+<script>
+
+
+    //********** Save File CSV content*/
+
+  
+
+    $(document).ready(function () {
+
+    // **************** Date ************************
+
+ 
+    $("#dateDebutid").attr('disabled', true);
+    $("#dateFinid").attr('disabled', true);
+
+    $("#isactivedate").on('change', function () {
+        
+        if ($(this).is(':checked')) {
+            $("#dateDebutid").attr('disabled', false);
+            $("#dateFinid").attr('disabled', false);
+        } else {
+            $("#dateDebutid").attr('disabled', true);
+            $("#dateFinid").attr('disabled', true);
+        }
+
+    });
+
+
+
+
+// *************************************************************************************************
+    $("#btnexportcsv").attr('disabled', true);
+    //**** Export csv*/
+
+     $("#btnexportcsv").click(function() {
+
+         var agencyid = $('#comboboxAgencyId option:selected').val();
+        
+        var locationid = $("#comboboxLocationId option:selected").val();
+         
+        var dateDebut = $("#dateDebutid").val();
+        var dateFin = $("#dateFinid").val();
+       
+
+
+         $("#loginExist").show();
+        $.ajax({
+            type: "POST",
+            url: '@Url.Action("FilterPos", "Tms")',
+            content: "application/json; charset=utf-8",
+            dataType: "json",
+            data: {  dateDebut: dateDebut, dateFin: dateFin, login: login, locationid: locationid, agencyid: agencyid, vendorid: vendorid },
+            success: function(result) {
+                $("#loginExist").hide();
+                    $("#btnexportcsv").attr('disabled', true);                   
+                      var listtpe = JSON.stringify(result);                        
+                     window.location = '/Tms/ExportCSV?listtpe=' + listtpe;
+                   
+            },
+            error: function(xhr, status, error) {
+                console.error(xhr);
+                $("#loginExist").hide();
+                if (xhr.status == 0) {
+                    swal("Erreur !", "Network error", "error");
+                }
+                if (xhr.status == 400) {
+                    swal(error, xhr.responseText, "error");
+                }
+                else {
+                    swal(status, xhr.responseText, "error");
+                }
+            }
+
+
+        });
+    });
+
+    $('#comboboxAgencyId').select2({
+        sorter: data => data.sort((a, b) => a.text.localeCompare(b.text)),
+    });
+
+   
+   
+    //***** get agency by Location ***********************/
+    $("#comboboxLocationId").on('change', function() {
+        var Locationid = $('#comboboxLocationId option:selected').val();
+
+        $.ajax({
+            type: 'Get',
+            data: { Locationid: Locationid },
+            url: '@Url.Action("GetAgencyByLocation", "Tms")',
+            success: function(result) {
+                var agency = '<option value="**">' + 'Toutes les agences' + '</option> ';
+                for (var i = 0; i < result.length; i++) {
+                    agency += '<option value="' + result[i].agencyid + '">' + result[i].name + '</ option> '
+                }
+                $('#comboboxAgencyId').html(agency);
+
+            }
+        })
+    });
+    
+
+    $('#comboboxAgencyId').select2({
+        placeholder: "Toutes les agences",
+        allowClear: true
+    });
+
+        $('#comboboxLocationId').select2({
+            placeholder: "Toutes les directions régionales",
+            allowClear: true
+        });
+
+   $("#TPE_datatable").DataTable({
+        responsive: !0,
+        responsive: true,
+        order: [7, 'desc'],
+        select: {
+            style: 'single'
+        },
+            dom: "<'row'<'col-sm-3'f><'col-sm-8'><'col-sm-1 text-right'B>>\n" + // Recherche à gauche, Bouton à droite
+                "<'row'<'col-sm-12'tr>>\n" +
+                "<'row'<'col-sm-5'i><'col-sm-7'p>>",
+        buttons: [
+            //{ extend: 'csvHtml5' },
+            {
+                extend: 'csvHtml5',
+                header: false,
+                filename: 'Liste des TPE',
+                fieldBoundary: '',
+                customize: function(csvData, btn, tbl) {
+                    let firstHeader = '"code","serialnumber"\r\n'
+                    return firstHeader + csvData;
+                },
+                exportOptions: {
+                        columns: [0,1]
+                    }
+            }
+            
+        ],
+            language: {
+                decimal: ",",
+                thousands: ".",
+                info: "Affichage de _START_ à _END_ sur _TOTAL_ entrées",
+                infoEmpty: "Affichage de 0 à 0 sur 0 entrées",
+                infoFiltered: "(filtré de _MAX_ entrées au total)",
+                lengthMenu: "Afficher _MENU_ entrées",
+                loadingRecords: "Chargement...",
+                processing: "Traitement...",
+                search: "Rechercher:",
+                zeroRecords: "Aucun enregistrement trouvé",
+                paginate: {
+                    first: "Premier",
+                    last: "Dernier",
+                    next: "Suivant",
+                    previous: "Précédent"
+                },
+                aria: {
+                    sortAscending: ": activer pour trier la colonne par ordre croissant",
+                    sortDescending: ": activer pour trier la colonne par ordre décroissant"
+                }
+            },
+        //************* Url.Action("Action","Controller") *****//
+        //ajax: "@Url.Action("GetAllPos", "Tms")",
+        "columns": [
+            { "data": "posid" },
+            { "data": "serialnumber" },
+            { "data": "locationName" },
+            { "data": "agencyName" },
+            { "data": "statuLabel" },
+            { "data": "description" },
+            { "data": "createBy" },
+            { "data": "datecreationString" }
+        ]
+    });
+
+   
+
+
+    //**** Importer TE *********************************************
+
+    $("#ImportModal").click(function(e) {
+        e.preventDefault();
+        $('#modalImportTpe').modal('show');
+
+    });
+    $("#cancelimportTpe").click(function(e) {
+        e.preventDefault();
+        $('#modalImportTpe').modal('hide');
+    });
+    $("#csvfileselectedTpe").change(function(event) {
+        var files = event.target.files;
+
+        var test = files[0].name.split('.');
+
+
+        if (test[1] == "csv" || test[1] == "CSV") {
+            // Get the selected file
+            const [file] = event.target.files;
+            // Get the file name and size
+            const { name: fileName, size } = file;
+            // Convert size in bytes to kilo bytes
+            const fileSize = (size / 1000).toFixed(2);
+
+            var file_size = files[0].size;
+            if (file_size > 2000000) {
+                $('#error-message').html("La taille limite de téléchargement est 2MB");
+                $('#error-message').css("display", "block");
+                $('#error-message').css("color", "red");
+            } else {
+                $('#error-message').css("display", "none");
+
+                // Set the text content
+                const fileNameAndSize = `${fileName} - ${fileSize}KB`;
+                document.querySelector('.file-name').textContent = fileNameAndSize;
+            }
+
+
+        }
+        else {
+            document.querySelector('.file-name').textContent = '';
+            $("#csvfileselectedTpe").val('');
+            swal('Attention"]', 'Choisir un fichier csv', "error");
+        }
+    });
+
+    $("#importTPE").click(function(evt) {
+        var fileUpload = $("#csvfileselectedTpe").get(0);
+        var files = fileUpload.files;
+        
+        if (files.length < 1) {
+            swal('Attention', 'Choisir un fichier csv', "error");
+        } else {
+            var data = new FormData();
+            for (var i = 0; i < files.length; i++) {
+                data.append(files[i].name, files[i]);
+            }
+
+             $('#charimpor').modal('show');
+              $("#importTPE").attr('disabled', true);
+            $.ajax({
+                type: "POST",
+                url: '@Url.Action("UploadFileTPE", "Tms")',
+                contentType: false,
+                processData: false,
+                data: data,
+                success: function(result) {
+                    $('#charimpor').modal('hide');
+                    document.querySelector('.file-name').textContent = '';
+                    $("#csvfileselectedTpe").val("");
+                     $("#importTPE").attr('disabled', false);
+                    if (result.resultCode == "200") {
+                        //var table = $('#TPE_datatable').DataTable();
+                        //table.ajax.reload();
+                        //table.clear();
+                        //table.rows.add(result.pos).draw();
+                        //  bindDatatable();
+                        swal('Importation effectuée', 'Cliquer pour fermer', "success")
+                            .then((value) => {
+                                $('#modalImportTpe').modal('hide');
+                            });
+                    } else {
+                        swal('Attention', result.errorMessage, "error");
+                    }
+                        },
+                error: function(jqXhr, textStatus, errorMessage) {
+                    swal(textStatus, jqXhr.responseText, "error");
+                }
+            });
+        }
+
+    });
+
+    //*************************** Fin Import *************************************************************//
+
+
+
+    $("#onNewAgentTPE").click(function(e) {
+        e.preventDefault();
+
+        var url = '@Url.Action("CreatePosForm", "Tms")';
+
+        $.get(url,
+            function(result) {
+                $("#mymodalagentTPE").html(result);
+                $('#mymodalagentTPE').modal('show');
+            });
+    });
+
+    $("#onEditButtonClickTPE").click(function(e) {
+        e.preventDefault();
+        var table = $('#TPE_datatable').DataTable();
+        var id = table.cell('.selected', 0).data();
+        var url = '@Url.Action("EditTpeForm", "Tms",new {@Posid=ViewBag.id })';
+        if (id == null) {
+            $('#alert-modal').modal('show');
+        }
+        $.get(url, { 'id': id },
+            function(result) {
+                $("#mymodalagentTPE").html(result);
+                $('#mymodalagentTPE').modal('show');
+            });
+
+    });
+
+   
+
+    });
+
+    function SearchByDate() {
+
+        var agencyid = $('#comboboxAgencyId option:selected').val();
+        var vendorid = $('#comboboxVendorId option:selected').val();
+        var locationid = $("#comboboxLocationId option:selected").val();
+        var dateDebut = $("#dateDebutid").val();
+        var dateFin = $("#dateFinid").val();
+        var tpenumberid = $("#tpenumberid").val();
+        var isactivedate = document.getElementById("isactivedate").checked;
+
+        $("#loginExist").show();
+        $.ajax({
+            type: "POST",
+            url: '@Url.Action("FilterPos", "Tms")',
+            content: "application/json; charset=utf-8",
+            dataType: "json",
+            data: { tpenumberid: tpenumberid, isactivedate: isactivedate, dateDebut: dateDebut, dateFin: dateFin, locationid: locationid, agencyid: agencyid },
+            success: function (result) {
+                $("#loginExist").hide();
+                var table = $('#TPE_datatable').DataTable();
+                table.clear();
+                table.rows.add(result).draw();
+
+                if (result.length > 0) {
+                    $("#btnexportcsv").attr('disabled', false);
+                }
+            },
+            error: function (xhr, status, error) {
+                console.error(xhr);
+                $("#loginExist").hide();
+                if (xhr.status == 0) {
+                    swal("Erreur !", "Network error", "error");
+                }
+                if (xhr.status == 400) {
+                    swal(error, xhr.responseText, "error");
+                }
+                else {
+                    swal(status, xhr.responseText, "error");
+                }
+            }
+        });
+
+
+    }
+    function getComboA(selectObject) {
+        var table = $("#TPE_datatable").DataTable();
+        var status = selectObject.value;
+        if (status == "**") {
+
+            table.search('').draw();
+        } else {
+            table.search(status).draw();
+        }
+    }
+
+    function processFile() {
+        var fileInput = document.getElementById("csvfileselectedTpe");
+        var file = fileInput.files[0];
+
+        if (!file) {
+            swal("Attention", "Choisir un fichier CSV", "error");
+            return;
+        }
+
+        var reader = new FileReader();
+        reader.readAsText(file);
+
+        reader.onload = function (event) {
+            var csv = event.target.result.trim(); // Nettoie les espaces superflus
+            var rows = csv.split("\n");
+
+            if (rows.length < 2) {
+                Swal.fire("Erreur", "Le fichier CSV est vide ou mal formaté", "error");
+                return;
+            }
+
+            var listpos = [];
+
+            // Lire ligne par ligne
+            for (var i = 1; i < rows.length; i++) {
+                var cols = rows[i].split(",");
+
+                if (cols.length < 3) continue; // Ignore les lignes incomplètes
+
+                var serialNumber = cols[0].trim();
+                var imei = cols[1].trim();
+                var statusPosCode = cols[2].trim();
+
+                if (serialNumber && statusPosCode) {
+                    listpos.push({
+                        serialnumber: serialNumber,
+                        imei: imei || null,  // Gère le cas où IMEI est vide
+                        statusPosCode: statusPosCode
+                    });
+                }
+            }
+
+            if (listpos.length === 0) {
+                Swal.fire("Erreur", "Aucune donnée valide trouvée dans le fichier", "error");
+                return;
+            }
+
+            var datatosave = JSON.stringify(listpos);
+          
+
+            // 🔥 Envoi AJAX
+            $.ajax({
+                type: "POST",
+                url: "@Url.Action("UploadFileTPE", "Tms")",
+                contentType: "application/json; charset=utf-8",  // ✅ Correction ici
+                dataType: "json",
+                data: JSON.stringify({ datatosave: datatosave }), // ✅ Envoie bien en JSON
+                success: function (result) {
+                   
+                    fileInput.value = ""; // Réinitialise le champ fichier
+                    document.querySelector('.file-name').textContent = "";
+                    $("#importTPE").attr('disabled', false);
+
+                    if (result.resultCode === "200") {
+                        $('#modalImportTpe').modal('hide');
+                        Swal.fire("", "Importation effectuée", "success");
+                    } else {
+                        Swal.fire("Attention", result.errorMessage, "error");
+                    }
+                },
+                error: function (xhr, status, error) {
+
+                    Swal.fire("Erreur", xhr.responseText || "Une erreur est survenue", "error");
+                    return;
+                }
+            })
+        }
+
+        reader.onerror = function () {
+            Swal.fire("Erreur", "Impossible de lire le fichier", "error");
+            return;
+        }
+    }
+
+
+
+
+</script>
+<script>
+    $(document).ready(function () {
+
+        $("#dateDebutid").daterangepicker({
+            singleDatePicker: true,
+            showDropdowns: true,
+            minYear: 2022,
+            maxYear: parseInt(moment().format("YYYY"), 10) + 10,
+            autoApply: true, // Fermeture automatique après sélection
+            locale: {
+                format: 'DD/MM/YYYY',
+                daysOfWeek: ["Di", "Lu", "Ma", "Me", "Je", "Ve", "Sa"],
+                monthNames: [
+                    "Janvier", "Février", "Mars", "Avril", "Mai", "Juin",
+                    "Juillet", "Août", "Septembre", "Octobre", "Novembre", "Décembre"
+                ],
+                firstDay: 1 // Lundi comme premier jour de la semaine
+            }
+        }
+        );
+
+        $("#dateFinid").daterangepicker({
+            singleDatePicker: true,
+            showDropdowns: true,
+            minYear: 2022,
+            maxYear: parseInt(moment().format("YYYY"), 10) + 10,
+            autoApply: true, // Fermeture automatique après sélection
+            locale: {
+                format: 'DD/MM/YYYY',
+                daysOfWeek: ["Di", "Lu", "Ma", "Me", "Je", "Ve", "Sa"],
+                monthNames: [
+                    "Janvier", "Février", "Mars", "Avril", "Mai", "Juin",
+                    "Juillet", "Août", "Septembre", "Octobre", "Novembre", "Décembre"
+                ],
+                firstDay: 1 // Lundi comme premier jour de la semaine
+            }
+        }
+        );
+
+    });
+</script>

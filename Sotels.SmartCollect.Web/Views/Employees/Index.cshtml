@@ -1,0 +1,747 @@
+﻿@using Microsoft.AspNetCore.Authorization
+@using Sotels.SmartCollect.Web.Const
+@inject IAuthorizationService AuthorizationService
+@model Sotels.SmartCollect.Web.Models.EmployeeModel
+
+@{
+    ViewData["Title"] = "Utilisateurs";
+    ViewData["child"] = "Liste des employés";
+}
+
+
+
+<div id="mymodal" class="modal fade" tabindex="-1" role="dialog" aria-labelledby="appModalLabel" aria-hidden="true"></div>
+
+
+
+<div class="modal fade" id="loadMe" tabindex="-1" role="dialog" aria-labelledby="loadMeLabel">
+    <div class="modal-dialog modal-sm" role="document">
+        <div class="modal-content">
+            <div class="modal-body text-center">
+                <div class="loader"></div>
+                <div class="spinner-border text-primary" role="status">
+                    <span class="sr-only"></span>
+                </div>  Chargement en cours...
+            </div>
+        </div>
+    </div>
+</div>
+@* //********** Modal infos  *************************// *@
+<div class="modal fade" id="alert-modal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel"
+     aria-hidden="true" *ngIf="modal">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header" style="background-color: #ffa800; color:white">
+                <h5 class="modal-title" id="exampleModalLabel" style="text-align:center; color:white;padding-left: 190px;font-size: 16px; font-weight: bold;">Infos! </h5>
+                <div class="btn btn-sm btn-icon btn-active-color-white" data-bs-dismiss="modal">
+                    <!--begin::Svg Icon | path: icons/duotune/arrows/arr061.svg-->
+                    <span class="svg-icon svg-icon-1">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
+                            <rect opacity="0.5" x="6" y="17.3137" width="16" height="2" rx="1" transform="rotate(-45 6 17.3137)" fill="black" />
+                            <rect x="7.41422" y="6" width="16" height="2" rx="1" transform="rotate(45 7.41422 6)" fill="black" />
+                        </svg>
+                    </span>
+                    <!--end::Svg Icon-->
+                </div>
+            </div>
+            <div class="modal-body">
+                <h5 style=" text-align:center">Sélectionner un utilisateur </h5>
+
+            </div>
+            <div class="modal-footer">
+                <a data-bs-dismiss="modal" class="btn btn-danger btn-sm btn btn-hover-scale me-5">
+                    <i class="fs-2 me-2"></i>Fermer
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+@* //********** Importation files  *************************// *@
+<div class="modal fade" id="modalImport" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true" *ngIf="modal" data-bs-backdrop="static">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header" style="        background-color: #1b9ec5; color: white">
+                <h5 class="modal-title" id="exampleModalLabel" style="text-align:center; color:white;padding-left: 190px;font-size: 16px; font-weight: bold;">Importation </h5>
+                <div class="btn btn-sm btn-icon btn-active-color-white" data-bs-dismiss="modal">
+                    <!--begin::Svg Icon | path: icons/duotune/arrows/arr061.svg-->
+                    <span class="svg-icon svg-icon-1">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
+                            <rect opacity="0.5" x="6" y="17.3137" width="16" height="2" rx="1" transform="rotate(-45 6 17.3137)" fill="black" />
+                            <rect x="7.41422" y="6" width="16" height="2" rx="1" transform="rotate(45 7.41422 6)" fill="black" />
+                        </svg>
+                    </span>
+                    <!--end::Svg Icon-->
+                </div>
+            </div>
+            <div class="modal-body">
+                <div class="alert alert-primary" role="alert" id="charimpor" style="display: none">
+                    <div class="modal-body text-center">
+                        <div class="loader"></div>
+                        <div class="spinner-border text-primary" role="status">
+                            <span class="sr-only"></span>
+                        </div> Chargement en cours...
+                    </div>
+                </div>
+                <form enctype="multipart/form-data" method="post" class="row g-3">
+                    <div class="col-auto">
+                        <div class="uppy" id="kt_uppy_5">
+                            <div class="uppy-wrapper">
+                                <div class="uppy-Root uppy-FileInput-container">
+                                    <input class="uppy-FileInput-input uppy-input-control" type="file" name="csvfileselectedemployees" id="csvfileselectedemployees" accept=".csv">
+                                    <label class="uppy-input-label btn btn-light-primary btn-sm btn-bold" for="csvfileselectedemployees">Choisir un fichier csv</label>
+                                    <span class="form-text text-muted file-name"></span>
+                                    <span id="error-message" class="validation-error-label"></span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-auto">
+                        <button type="submit" asp-controller="Employees" asp-action="DownloadCSVFile" class="btn btn-primary btn-sm  btn-shadow font-weight-bold mr-2">Modèle de fichier csv</button>
+                    </div>
+
+                </form>
+
+            </div>
+            <div class="modal-footer">
+              
+                <a id="importemploye" class="btn btn-success btn-sm btn btn-hover-scale me-5">
+                    <i class="fas fa-save fs-2 me-2"></i>Enregistrer
+                </a>
+                <a id="cancelimport" class="btn btn-danger btn-sm btn btn-hover-scale me-5">
+                    <i class="fas fa-times fs-2 me-2"></i>Fermer
+                </a>
+
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<div class="d-flex flex-column-fluid">
+    <div class="container">
+
+        <!--begin::Card-->
+        <div class="card card-custom gutter-b">
+            <div class="card-header flex-wrap py-3">
+                <div class="card-title">
+                    <h3 class="card-label">
+                        Utilisateurs
+                        <span class="d-block text-muted pt-2 font-size-sm"> </span>
+                    </h3>
+                </div>
+                <div class="card-toolbar">
+                    <!--begin::Dropdown-->
+                    @if (AuthorizationService.AuthorizeAsync(User, SettingPolicies.EditUser).Result.Succeeded)
+                    {
+                        <div class="dropdown dropdown-inline mr-2">                          
+                            <a onclick="onEditButtonClick()" class="btn btn-warning btn-sm btn btn-hover-scale me-5">
+                                <i class="fas fa-edit fs-2 me-2"></i>Gérer
+                            </a>
+                        </div>
+                    }
+                    @if (AuthorizationService.AuthorizeAsync(User, SettingPolicies.CreateUser).Result.Succeeded)
+                    {
+                        <div class="dropdown dropdown-inline mr-2">                         
+                            <a onclick="onAddClick()" class="btn btn-success btn-sm btn btn-hover-scale me-5">
+                                <i class="fas fa-plus fs-2 me-2"></i>Créer
+                            </a>
+                        </div>
+                    }
+                    @if (AuthorizationService.AuthorizeAsync(User, SettingPolicies.UserPasswordReset).Result.Succeeded)
+                    {
+                        <div class="dropdown dropdown-inline mr-2">
+                            
+                            <a onclick="onResetClick()" class="btn btn-primary btn-sm btn btn-hover-scale me-5">
+                                <i class="fas fa-unlock-alt me-2"></i>Réinitialiser
+                            </a>
+                        </div>
+                    }
+                     @if (AuthorizationService.AuthorizeAsync(User, SettingPolicies.DisableUser).Result.Succeeded)
+                    {
+                        <div class="dropdown dropdown-inline mr-2">
+                           
+                            <a onclick="onDisableUserClick()" class="btn btn-danger btn-sm btn btn-hover-scale me-5">
+                                <i class="fas fa-toggle-off fs-2 me-2"></i>Désactiver
+                            </a>
+
+                        </div>
+
+                        <div class="dropdown dropdown-inline mr-2">                           
+                            <a onclick="onActiveUserClick()" class="btn btn-success btn-sm btn btn-hover-scale me-5">
+                                <i class="fas fa-toggle-on fs-2 me-2"></i>Activer
+                            </a>
+
+                        </div>
+                    }
+                    @*  <div class="card-toolbar">
+                        <div class="dropdown dropdown-inline" data-toggle="tooltip" title="" data-placement="left" data-original-title="Autres">
+                            <a href="#" class="btn btn-clean btn-hover-light-primary btn-sm btn-icon" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                                <i class="ki ki-bold-more-hor"></i>
+                            </a>
+                            <div class="dropdown-menu dropdown-menu-md dropdown-menu-right" style="">
+
+                                <ul class="navi navi-hover py-5">
+                                    <li class="navi-item">
+                                        <a href="#" class="navi-link" id="Show_ImportModal">
+                                            <span class="navi-icon"> <i class="flaticon2-drop"></i> </span>
+                                            <span class="navi-text"> Importer une liste </span>
+                                        </a>
+                                    </li>
+
+                                </ul>
+
+                            </div>
+                        </div>
+                    </div> *@
+                    <!--end::Dropdown-->
+                    <!--begin::Button-->
+                    <!--end::Button-->
+                </div>
+            </div>
+            <div class="card-body">
+                <!--begin: Filter by GameCode-->
+                <!--end: Filter by GameCode-->
+                <div class="alert alert-primary" role="alert" id="chargindexemploy" style="display: none">
+                    <div class="modal-body text-center">
+                        <div class="loader"></div>
+                        <div class="spinner-border text-primary" role="status">
+                            <span class="sr-only"></span>
+                        </div> Chargement en cours...
+                    </div>
+                </div>                             
+
+                <form>
+                    <div class="form-group row">
+                        <div class="col-lg-3">
+                            <div class="input-daterange input-group" style="align-items: center;">
+                                @if (Model.Locationid is Guid && Model.Locationid != Guid.Empty)
+                                {
+                                    <select asp-for="Locationid" id="cboxlocationid" disabled class="form-select form-select-sm" data-control="select2" asp-items="ViewBag.Location">
+                                        <option value="">Toutes les régions  </option>
+                                    </select>
+                                }
+                                else
+                                {
+                                    <select asp-for="Locationid" id="cboxlocationid" class="form-select form-select-sm" data-control="select2" asp-items="ViewBag.Location">
+                                        <option selected value="">Toutes les régions  </option>
+                                    </select>
+                                }
+                            </div>
+                        </div>
+                        <div class="col-lg-3">
+                            <div class="input-daterange input-group" style="align-items: center;">
+                                @if (Model.Agencyid is Guid && Model.Agencyid != Guid.Empty)
+                                {
+                                    <select asp-for="Agencyid" disabled id="cboxagencyid" class="form-select form-select-sm" data-control="select2" asp-items="ViewBag.Agencies">
+                                        <option value="">Toutes les  agences </option>
+                                    </select>
+                                }
+                                else
+                                {
+                                    <select asp-for="Agencyid" id="cboxagencyid" class="form-select form-select-sm" data-control="select2" asp-items="ViewBag.Agencies">
+                                        <option selected value="">Toutes les  agences </option>
+                                    </select>
+                                }
+                            </div>
+                        </div>
+                        <div class="col-lg-2">
+                            <div class="input-daterange input-group" style="align-items: center;">
+                                
+                                <select id="comboboxStatusId" class="form-select form-select-sm" data-control="select2">
+                                    <option selected value="">Tous </option>
+                                    <option value="Activé">Activé </option>
+                                    <option value="Désactivé">Désactivé </option>
+                                </select>
+
+                            </div>
+                        </div>
+                       
+                        <div class="col-lg-2 ">
+                            <a id="searchstatsbtn" class="btn btn-primary btn-sm btn btn-hover-scale me-5">
+                                <i class="bi bi-search fs-2"></i>Chercher
+                            </a>
+                        </div>
+
+                    </div>
+
+                </form>
+                <div class="separator border-primary border-3 my-10"></div>
+                <!--begin: Datatable-->
+                <table class="table table-row-bordered gy-5" id="employt_datatable">
+                    <thead>
+                        <tr class="fw-bold fs-6 text-muted">
+                            <th hidden="hidden">
+                                Id
+                            </th>
+                            <th style="font-weight:bold">
+                                Nom / Prénom(s)
+                            </th>
+                            <th style="font-weight:bold">
+                                Identifiant
+                            </th>
+                            <th style="font-weight:bold">
+                                Région
+                            </th>
+                            <th style="font-weight:bold">
+                                Agence
+                            </th>
+                            <th style="font-weight:bold">
+                                Zone
+                            </th>
+                            <th style="font-weight:bold">
+                                Status
+                            </th>
+
+                        </tr>
+
+                    </thead>
+                    <tbody>
+                    </tbody>
+                </table>
+
+                <!--end: Datatable-->
+            </div>
+        </div>
+        <!--end::Card-->
+
+    </div>
+
+</div>
+
+<script src="~/js/jquery-3.7.1.js"></script>
+<script src="~/lib/jquery-validation/dist/jquery.validate.min.js"></script>
+<script src="~/lib/jquery-validation-unobtrusive/jquery.validate.unobtrusive.min.js"></script>
+<script src="https://unpkg.com/sweetalert/dist/sweetalert.min.js"></script>
+
+
+<script type="text/javascript">
+
+    $(document).ready(function () {
+
+    //***** Filtre*/
+
+    $("#searchstatsbtn").click(function (e) {
+        e.preventDefault();
+
+
+        var locationId = $("#cboxlocationid").val();
+        var agencyId = $("#cboxagencyid").val();
+        var collectorStatus = $("#comboboxStatusId").val();
+        $("#chargindexemploy").show();
+
+        $.ajax({
+            url: "@Url.Action("FilterEmployeess", "Employees")",
+            content: "application/json; charset=utf-8",
+            dataType: "json",
+            data: { locationId: locationId, agencyId: agencyId, collectorStatus: collectorStatus },
+            type: "POST",
+            success: function (result) {
+                var table = $('#employt_datatable').DataTable();
+                table.clear();
+                table.rows.add(result).draw();
+                $("#chargindexemploy").hide();
+            },
+            error: function (xhr, status, error) {
+                $("#chargindexemploy").hide();
+                if (xhr.status == 0) {
+                    swal("Erreur !", "Network error", "error");
+                }
+                if (xhr.status == 400) {
+                    swal(error, xhr.responseText, "error");
+                }
+                else {
+                    var errorMessage = xhr.status + ': ' + xhr.statusText
+                    //swal(status, xhr.responseText, "error");
+                    swal("Erreur !", errorMessage, "error");
+
+                }
+            }
+        }).always(function () {
+            // hideLoader("form .modal-dialog");
+        });
+
+    });
+
+    //***** get agency by Location ***********************/
+    $("#cboxlocationid").on('change', function () {
+        var Locationid = $('#cboxlocationid option:selected').val();
+
+        $.ajax({
+            type: 'Get',
+            data: { Locationid: Locationid },
+            url: '@Url.Action("GetAgencyByLocation", "Location")',
+            success: function (result) {
+                var agency = '<option value="">' + 'Toutes les agences' + '</option> ';
+                for (var i = 0; i < result.length; i++) {
+                    agency += '<option value="' + result[i].agencyid + '">' + result[i].name + '</ option> '
+                }
+                $('#cboxagencyid').html(agency);
+
+            }
+        })
+    });
+
+        $('#cboxlocationid').select2({ allowClear: true });
+        $('#cboxagencyid').select2({ allowClear: true });
+        $('#comboboxStatusId').select2({ allowClear: true });
+
+    //* Fin filtre
+
+
+
+    //***** Import list*/
+    $("#Show_ImportModal").click(function (e) {
+        e.preventDefault();
+        $('#modalImport').modal('show');
+
+    });
+    $("#cancelimport").click(function (e) {
+        e.preventDefault();
+        $('#modalImport').modal('hide');
+    });
+
+    $("#csvfileselectedemployees").change(function (event) {
+        var files = event.target.files;
+        var test = files[0].name.split('.');
+        if (test[1] == "csv" || test[1] == "CSV") {
+            // Get the selected file
+            const [file] = event.target.files;
+            // Get the file name and size
+            const { name: fileName, size } = file;
+            // Convert size in bytes to kilo bytes
+            const fileSize = (size / 1000).toFixed(2);
+
+            var file_size = files[0].size;
+            if (file_size > 2000000) {
+                $('#error-message').html("La taille limite de téléchargement est 2MB");
+                $('#error-message').css("display", "block");
+                $('#error-message').css("color", "red");
+            } else {
+                $('#error-message').css("display", "none");
+
+                // Set the text content
+                const fileNameAndSize = `${fileName} - ${fileSize}KB`;
+                document.querySelector('.file-name').textContent = fileNameAndSize;
+            }
+
+
+        }
+        else {
+            document.querySelector('.file-name').textContent = '';
+            $("#csvfileselectedemployees").val('');
+            swal('Attention', 'Choisir un fichier csv', "error");
+        }
+    });
+
+
+    $("#importemploye").click(function (evt) {
+        var fileUpload = $("#csvfileselectedemployees").get(0);
+        var files = fileUpload.files;
+
+        if (files.length < 1) {
+            swal('Attention', 'Choisir un fichier csv', "error");
+        } else {
+            var file = document.querySelector('#csvfileselectedemployees').files[0];
+            var reader = new FileReader();
+            reader.readAsText(file);
+            var listemployee = [];
+            var datatosave = null;
+
+            var data = new FormData();
+
+            $("#charimpor").show();
+
+            reader.onload = function (event) {
+
+                //get the file.
+                var csv = event.target.result;
+
+                //split and get the rows in an array
+                var rows = csv.split('\n');
+
+                //move line by line
+                for (var i = 1; i < rows.length; i++) {
+                    //split by separator (,) and get the columns
+                    employ = rows[i].split(',');
+
+                    if (employ[0] != null && employ[0] != "" && employ[2] != null && employ[2] != "") {
+                        listemployee.push({
+                            login: employ[0],
+                            email: employ[1],
+                            lastname: employ[2],
+                            firstname: employ[3],
+                            gender: employ[4],
+                            job: employ[5],
+                            address: employ[6],
+                            mob1: employ[7]
+
+                        });
+                    }
+                    datatosave = JSON.stringify(listemployee);
+                }
+                data.append("Employees", datatosave);
+
+                $.ajax({
+                    type: "POST",
+                    url: '@Url.Action("UploadFileEmployees", "Employees")',
+                    contentType: false,
+                    processData: false,
+                    data: data,
+                    success: function (result) {
+
+                        document.querySelector('.file-name').textContent = '';
+                        $("#csvfileselectedemployees").val("");
+                        $("#charimpor").hide();
+                        if (result.isSuccess) {
+                            $('#modalImport').modal('hide');
+                            var table = $("#employt_datatable").DataTable();
+                            table.ajax.reload();
+                            swal('', "Importation effectuéée.", "success");
+
+                        } else {
+                            swal('Attention', result.message, "error");
+                        }
+
+                    },
+                    error: function (jqXhr, textStatus, errorMessage) {
+                        $("#charimpor").hide();
+                        swal(textStatus, jqXhr.responseText, "error");
+                    }
+                });
+            }
+        }
+
+    });
+
+
+
+    //**** Fin import liste*/
+
+        var table = $("#employt_datatable").DataTable({
+            responsive: !0,
+            responsive: true,
+            select: {
+                style: 'single'
+            },
+            dom: "<'row'<'col-sm-3'f><'col-sm-8'><'col-sm-1 text-right'B>>\n" + // Recherche à gauche, Bouton à droite
+                "<'row'<'col-sm-12'tr>>\n" +
+                "<'row'<'col-sm-5'i><'col-sm-7'p>>",
+            
+            buttons: [],
+            // buttons: [
+            //     {
+            //         extend: 'excelHtml5',
+            //         header: false,
+            //         filename: 'Liste des utilisateurs',
+            //         fieldBoundary: '',
+            //         customize: function (csvData, btn, tbl) {
+            //             let firstHeader = '"Nom","Prénom(s)","Email","Identifiant","Statut"\r\n'
+            //             return firstHeader + csvData;
+            //         },
+            //         exportOptions: {
+            //             columns: [1,2, 3, 4, 5]
+            //         }
+            //     },
+            // ],
+            language: {
+                decimal: ",",
+                thousands: ".",
+                info: "Affichage de _START_ à _END_ sur _TOTAL_ entrées",
+                infoEmpty: "Affichage de 0 à 0 sur 0 entrées",
+                infoFiltered: "(filtré de _MAX_ entrées au total)",
+                lengthMenu: "Afficher _MENU_ entrées",
+                loadingRecords: "Chargement...",
+                processing: "Traitement...",
+                search: "Rechercher:",
+                zeroRecords: "Aucun enregistrement trouvé",
+                paginate: {
+                    first: "Premier",
+                    last: "Dernier",
+                    next: "Suivant",
+                    previous: "Précédent"
+                },
+                aria: {
+                    sortAscending: ": activer pour trier la colonne par ordre croissant",
+                    sortDescending: ": activer pour trier la colonne par ordre décroissant"
+                }
+            },
+            //************* Url.Action("Action","Controller") *****//
+            ajax: "@Url.Action("GetAllEmployees", "Employees")",
+            "columns": [
+                { "data": "idemployee", "visible": false },
+                { "data": "fullName" },
+                { "data": "login" },
+                { "data": "locationName" },
+                { "data": "agencyName" },
+                { "data": "zonName" },
+                {
+                    "data": "statuemploye",
+                    "render": function (data, type, full, meta) {
+                        var transactionstatusString = {
+                            'Activé': { 'title': 'Activé', 'state': 'success' },
+                            'Désactivé': { 'title': 'Désactivé', 'state': 'danger' },
+                        };
+                        if (typeof transactionstatusString[data] === 'undefined') {
+                            return data;
+                        }
+                        return '<span class="ms-2 badge badge-light-' + transactionstatusString[data]['state'] + ' fw-bold">' + transactionstatusString[data]['title'] + '</span>';
+                    }
+                }
+
+
+            ]
+        });
+
+
+       
+            table.init();
+
+       
+
+    });
+
+
+
+    //*************************************************************
+    $("#cancel").click(function (e) {
+        e.preventDefault();
+        var url = '@Url.Action("Index", "Employee")';
+        window.setTimeout(window.location.href = "/Employee/index");
+    });
+
+
+
+    function onAddClick() {
+        $("#chargindexemploy").show();
+        var url = '@Url.Action("Create", "Employees")';
+        $.get(url,
+            function (result) {
+                $("#chargindexemploy").hide();
+                $("#mymodal").html(result);
+                $('#mymodal').modal('show');
+            });
+    }
+    function onEditButtonClick() {
+        var table = $('#employt_datatable').DataTable();
+        var id = table.cell('.selected', 0).data();
+        var url = '@Url.Action("Edit", "Employees")';
+
+        if (id == null) {
+            $('#alert-modal').modal('show');
+            // alert("Sélectionner l'agent.");
+        }
+        else {
+            $("#chargindexemploy").show();
+            //  'id': id, 'composant': composant  },
+            $.get(url, {
+                'id': id
+            },
+                function (result) {
+                    $("#chargindexemploy").hide();
+                    $("#mymodal").html(result);
+                    $('#mymodal').modal('show');
+                }).always(function () {
+                    //hideLoader();
+                });
+        }
+
+    }
+
+    function onResetClick() {
+        var table = $('#employt_datatable').DataTable();
+        var id = table.cell('.selected', 0).data();
+        var url = '@Url.Action("Resetpass", "Employees")';
+
+
+        if (id == null) {
+            $('#alert-modal').modal('show');
+            return;
+        }
+        else {
+            $("#chargindexemploy").show();
+            //$('#loadMe').modal('show');
+            $.get(url, { 'id': id }, function (result) {
+                $("#chargindexemploy").hide();
+                if (result.isSuccess) {
+
+                    var table = $("#employt_datatable").DataTable();
+                    table.ajax.reload();
+                    //$("#loadMe").modal("hide");
+                    Swal.fire("", result.message, "success");
+                }
+                else {
+                    Swal.fire("Erreur !", result.message, "error");
+                }
+
+            }).always(function () {
+                hideLoader();
+            });
+        }
+
+    }
+
+    function onDisableUserClick() {
+        var table = $('#employt_datatable').DataTable();
+        var id = table.cell('.selected', 0).data();
+        var url = '@Url.Action("DisableUser", "Employees")';
+
+
+        if (id == null) {
+            $('#alert-modal').modal('show');
+            return;
+        }
+        else {
+            $("#chargindexemploy").show();
+            $.get(url, { 'id': id }, function (result) {
+                $("#chargindexemploy").hide();
+                if (result.isSuccess) {
+                    var table = $("#employt_datatable").DataTable();
+                    table.ajax.reload();
+                    Swal.fire('', result.message, "success");
+                }
+                else {
+                    Swal.fire("Erreur !", result.message, "error");
+                }
+
+            }).always(function () {
+                hideLoader();
+            });
+        }
+
+    }
+
+    function onActiveUserClick() {
+        var table = $('#employt_datatable').DataTable();
+        var id = table.cell('.selected', 0).data();
+        var url = '@Url.Action("ActiveUser", "Employees")';
+
+
+        if (id == null) {
+            $('#alert-modal').modal('show');
+            return;
+        }
+        else {
+            $("#chargindexemploy").show();
+            $.get(url, { 'id': id }, function (result) {
+                $("#chargindexemploy").hide();
+                if (result.isSuccess) {
+                    var table = $("#employt_datatable").DataTable();
+                    table.ajax.reload();
+                    Swal.fire('', result.message, "success");
+                }
+                else {
+                    Swal.fire("", result.message, "error");
+                }
+
+            }).always(function () {
+                hideLoader();
+            });
+        }
+
+    }
+
+
+
+</script>

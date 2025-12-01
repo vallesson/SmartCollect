@@ -1,0 +1,189 @@
+﻿
+
+<div id="mymodal_activ" class="modal fade" tabindex="-1" role="dialog" aria-labelledby="appModalLabel" aria-hidden="true"></div>
+@* //********** Modal infos  *************************// *@
+<div class="modal fade" id="alertact" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel"
+     aria-hidden="true" *ngIf="modal">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header" style="background-color: #ffa800; color:white">
+                <h5 class="modal-title" id="exampleModalLabel" style="text-align:center; color:white;padding-left: 190px;font-size: 16px; font-weight: bold;">Infos! </h5>
+                <div class="btn btn-sm btn-icon btn-active-color-white" data-bs-dismiss="modal">
+                    <!--begin::Svg Icon | path: icons/duotune/arrows/arr061.svg-->
+                    <span class="svg-icon svg-icon-1">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
+                            <rect opacity="0.5" x="6" y="17.3137" width="16" height="2" rx="1" transform="rotate(-45 6 17.3137)" fill="black" />
+                            <rect x="7.41422" y="6" width="16" height="2" rx="1" transform="rotate(45 7.41422 6)" fill="black" />
+                        </svg>
+                    </span>
+                    <!--end::Svg Icon-->
+                </div>
+            </div>
+            <div class="modal-body">
+                <h5 style=" text-align:center"> Sélectionner une activité </h5>
+
+            </div>
+            <div class="modal-footer">
+
+                <div class="dropdown dropdown-inline mr-2">
+                    <a data-bs-dismiss="modal" class="btn btn-danger btn-sm btn btn-hover-scale me-5">
+                        <i class="fs-2 me-2"></i>Fermer
+                    </a>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>
+<div class="d-flex flex-column-fluid">
+    <div class="container">
+
+        <!--begin::Card-->
+        <div class="card card-custom gutter-b">
+            <div class="card-header flex-wrap py-3">
+                <div class="card-title">
+                    <h3 class="card-label">
+                        Initier reversement
+                        <span class="d-block text-muted pt-2 font-size-sm"> </span>
+                    </h3>
+                </div>
+                <div class="card-toolbar">
+                    <!--begin::Dropdown-->
+                    <div class="dropdown dropdown-inline mr-2">                      
+
+                        <a onclick="onEditActivityClick()" class="btn btn-sm btn btn-warning btn-hover-scale me-5">
+                            <i class="fas fa-edit fs-2 me-2"></i>Détails
+                        </a>
+                    </div>
+                
+                    <!--end::Dropdown-->
+                    <!--begin::Button-->
+                    <!--end::Button-->
+                </div>
+            </div>
+            <div class="card-body">
+                <div class="alert alert-primary" role="alert" id="chargacti" style="display: none">
+                    <div class="modal-body text-center">
+                        <div class="loader"></div>
+                        <div class="spinner-border text-primary" role="status">
+                            <span class="sr-only"></span>
+                        </div> Chargement en cours...
+                    </div>
+                </div>
+                <!--begin: Datatable-->
+                <table class="table table-row-bordered gy-5" id="activ_datatable">
+                    <thead>
+                        <tr class="fw-bold fs-6 text-muted">
+                            <th hidden> </th>
+                            @*  <th style="font-weight:bold"> Date fin  </th> *@
+                            <th style="font-weight:bold"> Activité  </th>
+                            <th style="font-weight:bold"> Montant  </th>
+                            <th style="font-weight:bold"> Description </th>
+                            <th style="font-weight:bold">  Statut  </th>
+                        </tr>
+                    </thead>
+
+                </table>
+                <!--end: Datatable-->
+            </div>
+        </div>
+        <!--end::Card-->
+
+    </div>
+
+</div>
+
+<script src="~/js/jquery-3.7.1.js"></script>
+<script src="~/lib/jquery-validation/dist/jquery.validate.min.js"></script>
+<script src="~/lib/jquery-validation-unobtrusive/jquery.validate.unobtrusive.min.js"></script>
+<script src="https://unpkg.com/sweetalert/dist/sweetalert.min.js"></script>
+
+<script type="text/javascript">
+
+    $(document).ready(function () {
+
+    $("#activ_datatable").DataTable({
+        responsive: !0,
+        responsive: true,
+        select: {
+            style: 'single'
+        },
+            dom: "<'row'<'col-sm-3'f><'col-sm-8'><'col-sm-1 text-right'B>>\n" + // Recherche à gauche, Bouton à droite
+                "<'row'<'col-sm-12'tr>>\n" +
+                "<'row'<'col-sm-5'i><'col-sm-7'p>>",
+        
+        buttons: [],
+            language: {
+                decimal: ",",
+                thousands: ".",
+                info: "Affichage de _START_ à _END_ sur _TOTAL_ entrées",
+                infoEmpty: "Affichage de 0 à 0 sur 0 entrées",
+                infoFiltered: "(filtré de _MAX_ entrées au total)",
+                lengthMenu: "Afficher _MENU_ entrées",
+                loadingRecords: "Chargement...",
+                processing: "Traitement...",
+                search: "Rechercher:",
+                zeroRecords: "Aucun enregistrement trouvé",
+                paginate: {
+                    first: "Premier",
+                    last: "Dernier",
+                    next: "Suivant",
+                    previous: "Précédent"
+                },
+                aria: {
+                    sortAscending: ": activer pour trier la colonne par ordre croissant",
+                    sortDescending: ": activer pour trier la colonne par ordre décroissant"
+                }
+            },
+        //************* Url.Action("Fonction","Controller") *****//
+        ajax: "@Url.Action("Getactivities", "Settings")",
+        "columns": [
+            { "data": "activityId", visible: false },
+            // { "data": "endDateString" },
+            { "data": "name" },
+            { "data": "amountString" },
+            { "data": "description" },
+            {
+                "data": "statut",
+                    "render": function (data, type, full, meta) {
+                        var statusTransact = {
+                            'Activé': { "title": "Activé", "state": "success" },
+                            'Désactivé': { "title": "Désactivé", "state": "danger" }
+                        };
+                        if (typeof statusTransact[data] === 'undefined') {
+                            return data;
+                        }
+                        return '<span class="ms-2 badge badge-light-' + statusTransact[data]['state'] + ' fw-bold">' + statusTransact[data]['title'] + '</span>';
+                    }
+
+            }
+
+        ]
+
+    });
+
+
+    });
+
+
+
+    function onEditActivityClick() {
+        var table_activ = $('#activ_datatable').DataTable();
+        var id = table_activ.cell('.selected', 0).data();
+        if (id == null) {
+            $('#alertact').modal('show'); return;
+        }
+        $("#chargacti").show();
+        var url = '@Url.Action("EditActivForm", "BackReversalRequest")';
+        $.get(url, { 'id': id },
+            function (result) {
+                $("#chargacti").hide();
+                $("#mymodal_activ").html(result);
+                $('#mymodal_activ').modal('show');
+            }).always(function () {
+
+            });
+    }
+
+
+</script>

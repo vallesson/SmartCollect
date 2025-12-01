@@ -1,0 +1,32 @@
+﻿@model Sotels.SmartCollect.Web.Models.UserProfiles.ProfileMemberVM
+  
+    <!--begin::Form-->
+    <form asp-action="AddMember" id="memb_form" class="kt-form kt-form--label-right" autocomplete="off" method="post">
+        <div class="kt-portlet__body">
+            <div asp-validation-summary="ModelOnly"></div>
+            <div class="form-group">
+                <input type="hidden" value="@ViewBag.ProfileId" name="ProfileId" />
+                <label class="control-label">Ajouter membre</label>
+            <select asp-for="Id" class="form-select form-select-sm" data-control="select2"
+                asp-items="ViewBag.Users" id="kt_select2_3_modal" multiple="multiple" style="width: 300px">
+                    @* <option></option>*@
+                    @*<option value="" selected disabled>Sélectionner</option>*@
+                </select>
+                <br />
+                @* <span asp-validation-for="Id" class="text-danger"></span> *@
+            <span class="text-danger error-message" id="memberError"></span>
+            </div>
+
+        </div>
+    </form>
+    <!--end::Form-->
+
+
+<script>
+    $(document).ready(function () {
+    $('#kt_select2_3_modal').select2({
+        allowClear: true,
+        placeholder: "Sélectionner membre",
+    });
+    });
+</script>

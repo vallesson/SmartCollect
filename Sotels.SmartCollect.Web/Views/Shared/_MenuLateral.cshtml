@@ -1,0 +1,265 @@
+﻿@using Sotels.SmartCollect.Web.Const
+@using Microsoft.AspNetCore.Authorization
+@inject IAuthorizationService AuthorizationService
+<style>
+
+    .aside-menu .menu-item.show > .menu-link {
+        transition: color .2s ease, background-color .2s ease;
+        background-color: #5180d000;
+        color: #fff;
+    }
+
+
+    .aside-menu .menu-item .menu-link {
+        color: #ffffff;
+    }
+
+        .aside-menu .menu-item .menu-link .menu-title {
+            color: #ffffff;
+        }
+
+        .aside-menu .menu-item .menu-link .menu-icon i {
+            color: #ffffff;
+        }
+</style>
+
+<div class="hover-scroll-overlay-y my-2 py-5 py-lg-8" id="kt_aside_menu_wrapper" data-kt-scroll="true" data-kt-scroll-activate="{default: false, lg: true}" data-kt-scroll-height="auto" data-kt-scroll-dependencies="#kt_aside_logo, #kt_aside_footer" data-kt-scroll-wrappers="#kt_aside_menu" data-kt-scroll-offset="0">
+    <!--begin::Menu-->
+    <div class="menu menu-column menu-title-gray-800 menu-state-title-primary menu-state-icon-primary menu-state-bullet-primary menu-arrow-gray-500" id="#kt_aside_menu" data-kt-menu="true">
+
+
+        @if (AuthorizationService.AuthorizeAsync(User, ReportPolicies.DashBoard).Result.Succeeded)
+        {
+            <div class="menu-item menu-accordion hover show menu-active-bg">
+                <div class="menu-item">
+                    <a asp-controller="Home" class="menu-link @ViewBag.TableaudebordActive" asp-action="Index">
+                        <span class="menu-icon">
+                            <i class="bi bi-grid fs-3"></i>
+                        </span>
+                        <span class="menu-title">Tableau de bord</span>
+                    </a>
+                </div>
+            </div>
+        }
+        @if (User.HasClaim(c => c.Type == CollectorPolicies.ModuleName))
+        {
+
+            <div class="menu-item menu-accordion hover show menu-active-bg">
+                <div class="menu-item">
+                    <a asp-controller="Collectors" class="menu-link @ViewBag.CollectorsActive" asp-action="Index">
+                        <span class="menu-icon">
+                            <i class="bi bi-person fs-2"></i>
+                        </span>
+                        <span class="menu-title">Collecteur</span>
+                    </a>
+                </div>
+            </div>
+        }
+        @if (User.HasClaim(c => c.Type == MemberPolicies.ModuleName))
+        {
+            <div class="menu-item menu-accordion hover show menu-active-bg">
+                <div class="menu-item">
+                    <a asp-controller="Members" class="menu-link @ViewBag.MemberActive" asp-action="Index">
+                        <span class="menu-icon">
+                            <i class="bi bi-person fs-2"></i>
+                        </span>
+                        <span class="menu-title">Adhérent</span>
+                    </a>
+                </div>
+            </div>
+        }
+        @if (User.HasClaim(c => c.Type == ComptabPolicies.ModuleName))
+        {
+            <div data-kt-menu-trigger="click" class="menu-item menu-accordion @ViewBag.ReversementOpen">
+                <span class="menu-link">
+                    <span class="menu-icon">
+                        <i class="bi bi-cash-stack fs-2"></i>
+                    </span>
+                    <!--end::Svg Icon-->
+                    <span class="menu-title">Reversement</span>
+                    <span class="menu-arrow"></span>
+                </span>
+                <div class="menu-sub menu-sub-accordion menu-active-bg">
+                    @if (AuthorizationService.AuthorizeAsync(User, ComptabPolicies.InitialReversal).Result.Succeeded)
+                    {
+                        <div class="menu-item">
+                            <a asp-controller="BackReversalRequest" class="menu-link @ViewBag.BackReversalRequestActive" asp-action="Index">
+                                <span class="menu-bullet">
+                                    <span class="bullet bullet-dot"></span>
+                                </span>
+                                <span class="menu-title">Initier reversement</span>
+                            </a>
+                        </div>
+                    }
+                    <div class="menu-item">
+                        <a asp-controller="AskReversal" class="menu-link @ViewBag.AskReversalActive" asp-action="Index">
+                            <span class="menu-bullet">
+                                <span class="bullet bullet-dot"></span>
+                            </span>
+                            <span class="menu-title">Demande reversement </span>
+                        </a>
+                    </div>
+                    }
+                </div>
+            </div>
+
+        }
+
+
+        @if (User.HasClaim(c => c.Type == ReportPolicies.ModuleName))
+        {
+            <div data-kt-menu-trigger="click" class="menu-item menu-accordion @ViewBag.ConsultationsOpen">
+                <span class="menu-link">
+                    <span class="menu-icon">
+                        <i class="bi bi-cash-stack fs-2"></i>
+                    </span>
+                    <!--end::Svg Icon-->
+                    <span class="menu-title">Consultation</span>
+                    <span class="menu-arrow"></span>
+                </span>
+                <div class="menu-sub menu-sub-accordion menu-active-bg">
+                    @if (AuthorizationService.AuthorizeAsync(User, ReportPolicies.ReportTransactions).Result.Succeeded)
+                    {
+                        <div class="menu-item">
+                            <a asp-controller="Payments" class="menu-link @ViewBag.PaymentsActive" asp-action="Index">
+                                <span class="menu-bullet">
+                                    <span class="bullet bullet-dot"></span>
+                                </span>
+                                <span class="menu-title">  Collecté</span>
+                            </a>
+                        </div>
+                    }
+                    <div class="menu-item">
+                        <a asp-controller="Collectcycle" class="menu-link @ViewBag.CollectcycleActive" asp-action="Index">
+                            <span class="menu-bullet">
+                                <span class="bullet bullet-dot"></span>
+                            </span>
+                            <span class="menu-title">Les cycles </span>
+                        </a>
+                    </div>
+                    @if (AuthorizationService.AuthorizeAsync(User, ReportPolicies.ReportLogs).Result.Succeeded)
+                    {
+                        <div class="menu-item">
+                            <a asp-controller="Logs" class="menu-link @ViewBag.LogsActive" asp-action="Index">
+                                <span class="menu-bullet">
+                                    <span class="bullet bullet-dot"></span>
+                                </span>
+                                <span class="menu-title">Log </span>
+                            </a>
+                        </div>
+                    }
+                    
+                </div>
+            </div>
+        }
+
+        @if (AuthorizationService.AuthorizeAsync(User, SettingPolicies.TmsManage).Result.Succeeded)
+        {
+            <div data-kt-menu-trigger="click" class="menu-item menu-accordion @ViewBag.TmsOpen">
+                <span class="menu-link">
+                    <span class="menu-icon">
+                        <i class="bi bi-cash-stack fs-2"></i>
+                    </span>
+                    <!--end::Svg Icon-->
+                    <span class="menu-title">Tms</span>
+                    <span class="menu-arrow"></span>
+                </span>
+                <div class="menu-sub menu-sub-accordion menu-active-bg">
+
+                    <div class="menu-item">
+                        <a asp-controller="Tms" class="menu-link @ViewBag.ListedesTPEActive" asp-action="ListPos">
+                            <span class="menu-bullet">
+                                <span class="bullet bullet-dot"></span>
+                            </span>
+                            <span class="menu-title">  TPE</span>
+                        </a>
+                    </div>
+
+                    <div class="menu-item">
+                        <a asp-controller="Tms" class="menu-link @ViewBag.AffecTPEActive" asp-action="AffectationTPE">
+                            <span class="menu-bullet">
+                                <span class="bullet bullet-dot"></span>
+                            </span>
+                            <span class="menu-title">Affectation </span>
+                        </a>
+                    </div>
+                    
+                </div>
+            </div>
+        }
+
+        @if (User.IsInRole(AuthorizationPolicies.BuitinRoles.Administrator) || User.HasClaim(c => c.Type == SettingPolicies.ModuleName))
+        {
+            <!--Paramètre-->
+            <div data-kt-menu-trigger="click" class="menu-item menu-accordion @ViewBag.ParamètresOpen">
+                <span class="menu-link">
+                    <span class="menu-icon">
+                        <i class="bi bi-gear fs-2"></i>
+                    </span>
+                    <!--end::Svg Icon-->
+                    <span class="menu-title">Paramètre</span>
+                    <span class="menu-arrow"></span>
+                </span>
+                <div class="menu-sub menu-sub-accordion menu-active-bg">
+                    @if (User.IsInRole(AuthorizationPolicies.BuitinRoles.Administrator)
+                   || AuthorizationService.AuthorizeAsync(User, SettingPolicies.ProfilManage).Result.Succeeded)
+                    {
+                        <div class="menu-item">
+                            <a asp-controller="Permissions" class="menu-link @ViewBag.PermissionActive" asp-action="Index">
+                                <span class="menu-bullet">
+                                    <span class="bullet bullet-dot"></span>
+                                </span>
+                                <span class="menu-title">Permission</span>
+                            </a>
+                        </div>
+                    }
+                    @if (User.IsInRole(AuthorizationPolicies.BuitinRoles.Administrator)
+                   || AuthorizationService.AuthorizeAsync(User, SettingPolicies.ProfilManage).Result.Succeeded)
+                    {
+                        <div class="menu-item">
+                            <a asp-controller="UserProfiles" class="menu-link @ViewBag.UserProfileActive" asp-action="Index">
+                                <span class="menu-bullet">
+                                    <span class="bullet bullet-dot"></span>
+                                </span>
+                                <span class="menu-title">Gestion des rôles</span>
+                            </a>
+                        </div>
+                    }
+
+                    @if (User.IsInRole(AuthorizationPolicies.BuitinRoles.Administrator)
+                   || AuthorizationService.AuthorizeAsync(User, SettingPolicies.EditUser).Result.Succeeded
+                   || AuthorizationService.AuthorizeAsync(User, SettingPolicies.CreateUser).Result.Succeeded
+                   || AuthorizationService.AuthorizeAsync(User, SettingPolicies.DisableUser).Result.Succeeded
+                   || AuthorizationService.AuthorizeAsync(User, SettingPolicies.UserPasswordReset).Result.Succeeded
+                   )
+                    {
+                        <div class="menu-item">
+                            <a asp-controller="Employees" class="menu-link @ViewBag.EmployesActive" asp-action="Index">
+                                <span class="menu-bullet">
+                                    <span class="bullet bullet-dot"></span>
+                                </span>
+                                <span class="menu-title">Utilisateur </span>
+                            </a>
+                        </div>
+                    }
+
+                    @if (User.IsInRole(AuthorizationPolicies.BuitinRoles.Administrator) ||
+                   AuthorizationService.AuthorizeAsync(User, SettingPolicies.MasterData).Result.Succeeded)
+                    {
+                    <div class="menu-item">
+                            <a asp-controller="Settings" class="menu-link @ViewBag.SettingsActive" asp-action="Index">
+                            <span class="menu-bullet">
+                                <span class="bullet bullet-dot"></span>
+                            </span>
+                                <span class="menu-title">Données de base</span>
+                        </a>
+                    </div>
+                    }
+                    
+                </div>
+            </div>
+        }
+
+    </div>
+    <!--end::Menu-->
+</div>

@@ -1,0 +1,131 @@
+﻿
+@using System.Globalization
+
+<script src="https://unpkg.com/sweetalert/dist/sweetalert.min.js"></script>
+<script src="~/lib/jquery-validation/dist/jquery.validate.min.js"></script>
+<script src="~/lib/jquery-validation-unobtrusive/jquery.validate.unobtrusive.min.js"></script>
+
+<style>
+    #m_modal_1 {
+        overflow: scroll;
+    }
+
+    table {
+        table-layout: fixed;
+        word-wrap: break-word;
+    }
+</style>
+
+<div class="modal fade show bd-example-modal-xl" id="m_modal_1" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" style="display: block;">
+    <div class="modal-dialog modal-xl">
+        <div class="modal-content">
+            <div class="modal-header bg-darkblue" style="background-color: @ViewBag.ModalHeaderColor">
+                <h5 class="modal-title" id="exampleModalLabel" style=" color:white">Détails  </h5>
+                <button id="cancel" type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <i aria-hidden="true" class="ki ki-close"></i>
+                </button>
+            </div>
+
+            <div class="modal-body">
+
+                <table class="table table-bordered" id="Table">
+                    <thead>
+                        <tr>
+                            <th hidden></th>
+                            <th>  Date  </th>
+                            @* <th>  Collecteur  </th>
+                            <th>  Adhérent  </th> *@
+                            <th>  Opérateur  </th>
+                            <th>Montant</th>
+                            <th>Statut</th>
+                        </tr>
+                    </thead>
+                    <tfoot align="right">
+                        <tr>
+                            <th></th>
+                            <th></th>
+                            <th></th>
+                            <th></th>
+                            <th></th>
+                        </tr>
+                    </tfoot>
+                </table>
+              
+
+            </div>
+            <div class="modal-footer">
+                <button type="button" data-dismiss="modal" class="btn btn-sm btn-outline-danger ">Fermer</button>
+
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    var table = $("#Table").DataTable({
+
+        responsive: !0,
+        responsive: true,
+        ordering: true,
+        info: true,
+        select: {
+            style: 'single',
+        },
+        dom: "<'row'<'col-sm-6 text-left'f><'col-sm-6 text-right'B>>\n\t\t\t<'row'<'col-sm-12'tr>>\n\t\t\t<'row'<'col-sm-12 col-md-5'i><'col-sm-12 col-md-7 dataTables_pager'lp>>",
+        buttons: [
+            { filename: 'Détails du cycle', extend: 'csvHtml5', exportOptions: { columns: [1, 2, 3] } }
+        ],
+        language: {
+            "url": '//cdn.datatables.net/plug-ins/9dcbecd42ad/i18n/French.json'
+        },
+        aoColumnDefs: [{
+            "aTargets": [3],
+            "mRender": function (data, type, full) {
+                var formmatedvalue = data.toLocaleString()
+                return formmatedvalue;
+            }
+        }],
+        ajax: "@Url.Action("GetTransactionByCollectcycle", "Collectcycle", new { id = ViewBag.id })",
+        "columns": [
+        { "data": "transactionId", "visible": false },
+        { "data": "transactiondateString" },
+        // { "data": "collectorName" },
+        // { "data": "memberName" },
+        { "data": "provider" },
+        { "data": "amount", "className": "text-right" },
+        {
+            "data": "status",
+            "render": function (data, type, full, meta) {
+                var transactionstatusString = {
+                    'Effectué': { 'title': 'Effectué', 'class': ' label-light-success' },
+                    'Annulé': { 'title': 'Annulé', 'class': ' label-light-warning' },
+                    'En cours': { 'title': 'En cours', 'class': ' label-light-primary' },
+                    'Echoué': { 'title': 'Echoué', 'class': ' label-light-danger' },
+                };
+                if (typeof transactionstatusString[data] === 'undefined') {
+                    return data;
+                }
+                return '<span class="label label-lg font-weight-bold' + transactionstatusString[data].class + ' label-inline">' + transactionstatusString[data].title + '</span>';
+            }
+        }
+
+    ],
+        footerCallback: function (row, data, start, end, display) {
+            var api = this.api();
+            var intval = function (i) {
+                return typeof i === 'string' ? i.replace(/ /g, '') * 1 : typeof i === 'number' ? i : 0;
+            };
+            $(api.column(1).footer()).html('Total');
+            pageTotal = api.column(3, { page: 'current' }).data().reduce(function (a, b) { return intval(a) + intval(b) }, 0);
+            $(api.column(3).footer()).html(pageTotal.toLocaleString());
+        },
+
+
+    });
+
+    $(document).ready(function () {
+
+        table.init();
+
+    });
+</script>

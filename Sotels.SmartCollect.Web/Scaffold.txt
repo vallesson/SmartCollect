@@ -1,0 +1,15 @@
+
+Scaffold-DbContext "Host=stssql;Database=sg_public_app_account;Username=smartgame;Password=P@ssw0rd" Npgsql.EntityFrameworkCore.PostgreSQL -OutputDir Db -Force
+Scaffold-DbContext "Host=stssql;Database=sg_agent_management;Username=smartgame;Password=P@ssw0rd" Npgsql.EntityFrameworkCore.PostgreSQL -OutputDir Db -Force
+
+
+
+Scaffold-DbContext -Context LatourFatServiceDbContext "Host=localhost;Database=LatourFatServiceDb;Username=postgres;Password=Vallesse12" Npgsql.EntityFrameworkCore.PostgreSQL -OutputDir Data\Db -NoPluralize -Force
+
+
+#Migration from check
+Add-Migration -Name accountTypeAdded -Context SmartGameIdentityDbContext -OutputDir Db\Migrations\AspNetIdentity -Project Sotels.SmartGame.AuthenticationService -Verbose -StartupProject Sotels.SmartGame.AuthenticationService
+
+Add-Migration Update -Context SmatCollectIdentityDbContext -OutputDir Data\Migrations
+ Update-Database -Context SmatCollectIdentityDbContext
+

@@ -1,0 +1,143 @@
+﻿@model Sotels.SmartCollect.Web.Models.Reversal.ReversalRequestMd;
+@using System.Globalization
+
+
+<div class="alert alert-primary" role="alert" id="chargeid" style="display: none">
+    <div class="modal-body text-center">
+        <div class="loader"></div>
+        <div class="spinner-border text-primary" role="status">
+            <span class="sr-only"></span>
+        </div> Chargement en cours...
+    </div>
+</div>
+<label>Approbation de reversement avec les informations suivantes:</label>
+
+<br />
+<p></p>
+
+@{
+    NumberFormatInfo nfi1 = new CultureInfo("fr-FR", false).NumberFormat;
+    nfi1.NumberGroupSeparator = " ";
+    var amountTotal = Convert.ToInt64(Model.Amount).ToString("N0", nfi1);
+}
+<table class="table">
+    @*<thead>
+    <tr>
+
+    <th scope="col">Libellé</th>
+    <th class="text-right" scope="col">Date</th>
+    </tr>
+    </thead>*@
+    <tbody>
+        @*   @if (Model.IsMobile)
+        {
+        <tr>
+        <td class="text-left">Numéro</td>
+        <td class="text-right" scope="col">@Model.Msisdn</td>
+        </tr>
+        }
+        else
+        {
+        <tr>
+        <td class="text-left">RIB</td>
+        <td class="text-right" scope="col">@Model.Iban</td>
+        </tr>
+        } *@
+        <tr>
+            <td class="text-left">Date</td>
+            <td class="text-right" scope="col">@Model.CreateDate.ToString("dd/MM/yyyy")</td>
+        </tr>
+        <tr>
+            <td class="text-left">Adhérent</td>
+            <td class="text-right" scope="col">@Model.MemberFullName</td>
+        </tr>
+
+        <tr>
+            <td class="text-left">Numéro</td>
+            <td class="text-right" scope="col">@Model.Msisdn</td>
+        </tr>
+
+        <tr>
+            <td class="text-left">Opérateur</td>
+            <td class="text-right" scope="col">@Model.Provider</td>
+        </tr>
+      @*   @if (Model.Provider == "orange")
+        {
+            <div class="form-group" id="otpField" style="display: none;">
+                <label for="otp">OTP<span class="text-danger">*</span>:</label>
+            <input type="text" class="form-control" oninput="this.value = this.value.replace(/[^0-9]/g, '').replace(/(\..*)\./g, '$1');" id="otp" placeholder="Entrer l'OTP">
+            <span class="text-danger error-message" id="otpError"></span>
+        </div>
+        } *@
+        <tr>
+            <td class="text-left">Montant</td>
+            <td class="text-right" scope="col"> @amountTotal FCFA</td>
+        </tr>
+
+
+    </tbody>
+</table>
+<input hidden asp-for="ReversalId" id="reversalid" />
+<input hidden asp-for="Amount" id="totalid" />
+<input hidden asp-for="Msisdn" id="msisdnid" />
+<input hidden asp-for="Provider" id="operator" />
+
+@* @if (!Model.IsMobile)
+{
+    <div class="uppy" id="kt_uppy_5">
+        <div class="uppy-wrapper">
+            <div class="uppy-Root uppy-FileInput-container">
+                <input class="uppy-FileInput-input uppy-input-control" type="file" name="csvfileselectedTpe" id="csvfileselectedTpe" accept=".png,.jpeg,.pdf">
+                <label class="uppy-input-label btn btn-light-primary btn-sm btn-bold" for="csvfileselectedTpe">Joindre la preuve de paiement</label>
+                <span style="font-weight: bold" class="form-text file-name"></span>
+            </div>
+        </div>
+    </div>
+} *@
+
+<script src="~/lib/jquery-validation/dist/jquery.validate.min.js"></script>
+<script src="~/lib/jquery-validation-unobtrusive/jquery.validate.unobtrusive.min.js"></script>
+<script src="https://unpkg.com/sweetalert/dist/sweetalert.min.js"></script>
+
+<script type="text/javascript">
+
+    // $(document).ready(function () {
+    
+    //     if ("@Model.Provider" === "orange") {
+    //         $("#otpField").show();
+    //     } else {
+    //         $("#otpField").hide();
+    //     }
+    
+    // });
+
+
+
+    // $("#csvfileselectedTpe").change(function (event) {
+    //     var files = event.target.files;
+    //     console.log(files);
+    //     var test = files[0].name.split('.');     
+    //     const [file] = event.target.files;      
+    //     const { name: fileName, size } = file;      
+    //     const fileSize = (size / 1000).toFixed(2);        
+    //     const fileNameAndSize = `${fileName} - ${fileSize}KB`;
+    //     document.querySelector('.file-name').textContent = fileNameAndSize;
+    // });
+
+
+    // $(document).ready(function () {
+       
+
+    //     $('#myModal').on('shown.bs.modal', function () {
+
+    //     });
+
+    //     $(".m_selectpicker").selectpicker({
+    //         noneSelectedText: '-------- Sélectionner --------',
+    //         noneResultsText: 'Aucun résultat trouvé pour {0}',
+    //         selectAllText: 'Sélectionner tout',
+    //         deselectAllText: 'Désélectionner tout'
+    //     });
+    // });
+
+</script>

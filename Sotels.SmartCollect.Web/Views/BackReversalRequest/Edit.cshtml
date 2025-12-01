@@ -1,0 +1,352 @@
+﻿@model Sotels.SmartCollect.Web.Models.Collects.Activity
+@using System.Globalization;
+
+
+@if (Model.Isactive)
+{
+
+    <form class="kt-form kt-form--label-right" id="activ_form">
+        @Html.AntiForgeryToken()
+        <div class="modal fade show" id="m_modal_1" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" style="display: block;">
+            <div class="modal-dialog modal-xl" role="document">
+                <div class="modal-content">
+                    <div class="modal-header bg-darkblue" style="background-color:  @ViewBag.ModalHeaderColor">
+                        <h5 class="modal-title" id="exampleModalLabel" style=" color:white">
+
+                            @{
+                                string eatpVerse = Model.ReversalNumber == 1 ? "1er" : $"{Model.ReversalNumber}ème";
+                            }
+
+                            @Model.Name:  @eatpVerse versement / @Model.MemberCount
+
+                        </h5>
+                        <div class="btn btn-sm btn-icon btn-active-color-white" onclick="CloseEditModal()">
+                            <!--begin::Svg Icon | path: icons/duotune/arrows/arr061.svg-->
+                            <span class="svg-icon svg-icon-1">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
+                                    <rect opacity="0.5" x="6" y="17.3137" width="16" height="2" rx="1" transform="rotate(-45 6 17.3137)" fill="black" />
+                                    <rect x="7.41422" y="6" width="16" height="2" rx="1" transform="rotate(45 7.41422 6)" fill="black" />
+                                </svg>
+                            </span>
+                            <!--end::Svg Icon-->
+                        </div>
+                    </div>
+                    <div class="modal-body">
+
+                        <div class="d-flex flex-column-fluid">
+                            <div class="container">
+
+                                <!--begin::Card-->
+                                <div class="card card-custom gutter-b">
+                                    <div class="card-header flex-wrap py-3">
+                                        <div class="card-title">
+                                            <h3 class="card-label">
+                                                @{
+                                                    NumberFormatInfo nfi1 = new CultureInfo("fr-FR", false).NumberFormat;
+                                                    nfi1.NumberGroupSeparator = " ";
+                                                    decimal totalToPay = Model.Amount * Model.PaymentCount;
+                                                    var amountTotal = Convert.ToInt64(totalToPay).ToString("N0", nfi1);
+                                                }
+                                                <h3>
+                                                    Montant à reverser:  @amountTotal
+                                                </h3>
+                                                <span class="d-block text-muted pt-2 font-size-sm"> </span>
+                                            </h3>
+                                        </div>
+                                        <div class="card-toolbar">
+                                            <!--begin::Dropdown-->
+
+                                            <div class="dropdown dropdown-inline mr-2">
+                                                <a onclick="onAddReversal()" id="reversalbtnid" class="btn btn-primary btn-sm btn btn-hover-scale me-5">
+                                                    Paiement
+                                                </a>
+                                            </div>
+
+                                        </div>
+                                    </div>
+
+                                    <div class="card-body">
+
+                                        <div class="alert alert-primary" role="alert" id="chargereversal" style="display: none">
+                                            <div class="modal-body text-center">
+                                                <div class="loader"></div>
+                                                <div class="spinner-border text-primary" role="status">
+                                                    <span class="sr-only"></span>
+                                                </div> Chargement en cours...
+                                            </div>
+                                        </div>
+                                        <!--begin: Datatable-->
+                                        <table class="table table-row-bordered gy-5" id="memb_datatable">
+                                            <thead>
+                                                <tr class="fw-bold fs-6 text-muted">
+                                                    <th hidden></th>
+                                                    <th style="font-weight:bold"> Adhérent  </th>
+                                                    <th style="font-weight:bold"> Nombre paiement / Total  </th>
+                                                    <th style="font-weight:bold"> Montant payé / Total </th>
+                                                    <th style="font-weight:bold"> Statut  </th>
+                                                </tr>
+                                            </thead>
+
+                                        </table>
+                                        <!--end: Datatable-->
+                                    </div>
+                                </div>
+                                <!--end::Card-->
+
+                            </div>
+
+                        </div>
+
+                    </div>
+                    <div class="modal-footer">
+                        <div class="dropdown dropdown-inline mr-2">
+                            <a onclick="CloseEditModal()" class="btn btn-danger btn-sm btn btn-hover-scale me-5">
+                                <i class="fs-2 me-2"></i>Fermer
+                            </a>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </form>
+
+
+
+   
+
+    <div class="modal fade" id="kt_modal" tabindex="-1" data-bs-backdrop="static">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <div class="modal-header bg-darkblue" style="background-color: #834cf3;">
+                    <h5 class="modal-title" id="exampleModalLabel" style=" color:white">  </h5>
+                   
+                </div>
+
+                <div class="modal-body">
+                    <div id="error-summary" class="row"></div>
+                    <div id="modalBody" class="row">
+                    </div>
+                </div>
+                <div class="modal-footer">
+
+                    <a id="submitReversal" class="btn btn-success btn-sm btn btn-hover-scale me-5">
+                        <i class="fas fa-save fs-2 me-2"></i>Enregistrer
+                    </a>
+                    <a onclick="Closekt_modal()" class="btn btn-danger btn-sm btn btn-hover-scale me-5">
+                        <i class="fas fa-times fs-2 me-2"></i>Fermer
+                    </a>
+
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="~/lib/jquery-validation/dist/jquery.validate.min.js"></script>
+    <script src="~/lib/jquery-validation-unobtrusive/jquery.validate.unobtrusive.min.js"></script>
+    <script src="https://unpkg.com/sweetalert/dist/sweetalert.min.js"></script>
+
+    <script type="text/javascript">
+
+        function onAddReversal() {
+            $("#chargereversal").show();
+            $.ajax({
+                url: '@Url.Action("AddReversal")/@Model.ActivityId',
+                type: 'GET',  // http method
+                beforeSend: function () {
+                    //toggleMouseLoading();
+                },
+                success: function (data, status, xhr) {
+                    $("#chargereversal").hide();
+                    $('#modalBody').html("");
+                    $('#modalBody').html(data);
+                    $('#kt_modal').modal('show');
+                },
+                complete: function () {
+                    //toggleMouseLoading();
+                    $("#modalBody form").each(function () { $.data($(this)[0], 'validator', false); });
+                    $.validator.unobtrusive.parse("#modalBody form");
+                },
+                error: function (xhr, status, error) {
+                    $("#chargereversal").hide();
+                    console.error(xhr);
+                    if (xhr.status == 0) {
+                        swal("Erreur !", "Network error", "error");
+                    }
+                    if (xhr.status == 400) {
+                        swal(error, xhr.responseText, "error");
+                    }
+                    else {
+                        swal(status, xhr.responseText, "error");
+                    }
+                }
+            });
+        }
+
+        function Closekt_modal() {
+            $("#kt_modal").modal("hide");
+        }       
+
+        function CloseEditModal() {
+            $("#mymodal_activ").modal("hide");
+        }
+
+
+        $(document).ready(function () {
+
+
+           
+
+
+        
+
+
+       
+      
+
+        var table_memb = $("#memb_datatable").DataTable({
+            responsive: !0,
+            responsive: true,
+            select: {
+                style: 'single'
+            },
+            dom: "<'row'<'col-sm-3'f><'col-sm-8'><'col-sm-1 text-right'B>>\n" + // Recherche à gauche, Bouton à droite
+                "<'row'<'col-sm-12'tr>>\n" +
+                "<'row'<'col-sm-5'i><'col-sm-7'p>>",
+
+            buttons: [],
+            language: {
+                decimal: ",",
+                thousands: ".",
+                info: "Affichage de _START_ à _END_ sur _TOTAL_ entrées",
+                infoEmpty: "Affichage de 0 à 0 sur 0 entrées",
+                infoFiltered: "(filtré de _MAX_ entrées au total)",
+                lengthMenu: "Afficher _MENU_ entrées",
+                loadingRecords: "Chargement...",
+                processing: "Traitement...",
+                search: "Rechercher:",
+                zeroRecords: "Aucun enregistrement trouvé",
+                paginate: {
+                    first: "Premier",
+                    last: "Dernier",
+                    next: "Suivant",
+                    previous: "Précédent"
+                },
+                aria: {
+                    sortAscending: ": activer pour trier la colonne par ordre croissant",
+                    sortDescending: ": activer pour trier la colonne par ordre décroissant"
+                }
+            },
+            //************* Url.Action("Fonction","Controller") *****//
+            ajax: "@Url.Action("GetActivityPayByMember", "BackReversalRequest", new { id = ViewBag.id })",
+            "columns": [
+                { "data": "memberId", visible: false },
+                { "data": "memberName" },
+                { "data": "nbrePaiement" },
+                { "data": "paiementTotal" },
+                {
+                    "data": "status",
+                    "render": function (data, type, full, meta) {
+                        var statusTransact = {
+                            'En cours': { "title": "En cours", "state": "warning" },
+                            'Terminé': { "title": "Terminé", "state": "danger" }
+                        };
+                        if (typeof statusTransact[data] === 'undefined') {
+                            return data;
+                        }
+                        return '<span class="ms-2 badge badge-light-' + statusTransact[data]['state'] + ' fw-bold">' + statusTransact[data]['title'] + '</span>';
+                    }
+
+                },
+                { "data": "paymentCount", visible: false },
+            ],
+            initComplete: function () {
+                checkEqualPayments(); // Exécute la fonction après le chargement des données
+            }
+
+        });
+
+        //Vérifier si tous les membres ont le même nombre de paiements
+        function checkEqualPayments() {
+            var paymentCounts = [];
+
+            // Récupérer toutes les valeurs de la colonne "paymentCount"
+            table_memb.rows().data().each(function (rowData) {
+                if (rowData.paymentCount !== undefined) {
+                    paymentCounts.push(rowData.paymentCount);
+                }
+            });
+
+            // Vérifier si tous les éléments du tableau sont identiques
+            var allEqual = paymentCounts.length > 0 && paymentCounts.every(val => val === paymentCounts[0]);
+
+            console.log("eeee");
+            let revernum = "@Model.ReversalNumber";
+            var paymentStep = parseFloat(revernum.replace(/\s/g, ''));
+            var matchesStep = allEqual && paymentCounts[0] === paymentStep;
+
+            // $("#reversalbtnid").attr('disabled', !matchesStep);
+
+            if (!matchesStep) {
+                $("#reversalbtnid").hide();
+                $("#reversalbtnid").after("<p class='text-danger'>- Attendez que tous les membres soient au même nombre de paiements.</p>");
+            }
+
+        }
+
+        // Vérifier si le reversement précédent est validé.
+        var activityId = "@Model.ActivityId";
+
+        $.get("/BackReversalRequest/CanAccessReversalForm", { activityId: activityId }, function (data) {
+            if (!data.canAccess) {
+        @*  $("#reversalbtnid").prop("disabled", true); *@
+                    $("#reversalbtnid").hide();
+                $("#reversalbtnid").after("<p class='text-danger'>- Le versement précédent n'est pas encore validé.</p>");
+            }
+        });
+                
+    });
+
+    </script>
+
+}
+else
+{
+
+    <div class="modal position-relative d-block" tabindex="-1" role="dialog">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                </div>
+                <div class="modal-body">
+
+                    <!--begin::Alert-->
+                    <div class="alert alert-danger">
+                        <!--begin::Icon-->
+                        <span class="svg-icon svg-icon-2hx svg-icon-danger me-3">...</span>
+                        <!--end::Icon-->
+                        <!--begin::Wrapper-->
+                        <div class="d-flex flex-column">
+                            <!--begin::Title-->
+                            <h4 class="mb-1 text-dark">Cette activité est désactivée</h4>
+                            <!--end::Title-->
+                            <!--begin::Content-->
+                            @*  <span>The alert component can be used to highlight certain parts of your page for higher content visibility.</span> *@
+                            <!--end::Content-->
+                        </div>
+                        <!--end::Wrapper-->
+                    </div>
+                    <!--end::Alert-->
+
+                </div>
+                <div class="modal-footer">
+                    <a onclick="CloseEditModal()" class="btn btn-danger btn-sm btn btn-hover-scale me-5">
+                        <i class="fs-2 me-2"></i>Fermer
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+}

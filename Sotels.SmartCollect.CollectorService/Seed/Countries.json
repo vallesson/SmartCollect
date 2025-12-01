@@ -1,0 +1,893 @@
+﻿[
+  {
+    "currencies": [
+      {
+        "code": "DZD",
+        "name": "Algerian dinar",
+        "symbol": "د.ج"
+      }
+    ],
+    "name": "Algeria",
+    "topLevelDomain": [ ".dz" ],
+    "alpha2Code": "DZ",
+    "alpha3Code": "DZA",
+    "nativeName": "الجزائر"
+  },
+  {
+    "currencies": [
+      {
+        "code": "AOA",
+        "name": "Angolan kwanza",
+        "symbol": "Kz"
+      }
+    ],
+    "name": "Angola",
+    "topLevelDomain": [ ".ao" ],
+    "alpha2Code": "AO",
+    "alpha3Code": "AGO",
+    "nativeName": "Angola"
+  },
+  {
+    "currencies": [
+      {
+        "code": "XOF",
+        "name": "West African CFA franc",
+        "symbol": "Fr"
+      }
+    ],
+    "name": "Benin",
+    "topLevelDomain": [ ".bj" ],
+    "alpha2Code": "BJ",
+    "alpha3Code": "BEN",
+    "nativeName": "Bénin"
+  },
+  {
+    "currencies": [
+      {
+        "code": "BWP",
+        "name": "Botswana pula",
+        "symbol": "P"
+      }
+    ],
+    "name": "Botswana",
+    "topLevelDomain": [ ".bw" ],
+    "alpha2Code": "BW",
+    "alpha3Code": "BWA",
+    "nativeName": "Botswana"
+  },
+  {
+    "currencies": [
+      {
+        "code": "USD",
+        "name": "United States dollar",
+        "symbol": "$"
+      }
+    ],
+    "name": "British Indian Ocean Territory",
+    "topLevelDomain": [ ".io" ],
+    "alpha2Code": "IO",
+    "alpha3Code": "IOT",
+    "nativeName": "British Indian Ocean Territory"
+  },
+  {
+    "currencies": [
+      {
+        "code": "XOF",
+        "name": "West African CFA franc",
+        "symbol": "Fr"
+      }
+    ],
+    "name": "Burkina Faso",
+    "topLevelDomain": [ ".bf" ],
+    "alpha2Code": "BF",
+    "alpha3Code": "BFA",
+    "nativeName": "Burkina Faso"
+  },
+  {
+    "currencies": [
+      {
+        "code": "BIF",
+        "name": "Burundian franc",
+        "symbol": "Fr"
+      }
+    ],
+    "name": "Burundi",
+    "topLevelDomain": [ ".bi" ],
+    "alpha2Code": "BI",
+    "alpha3Code": "BDI",
+    "nativeName": "Burundi"
+  },
+  {
+    "currencies": [
+      {
+        "code": "XAF",
+        "name": "Central African CFA franc",
+        "symbol": "Fr"
+      }
+    ],
+    "name": "Cameroon",
+    "topLevelDomain": [ ".cm" ],
+    "alpha2Code": "CM",
+    "alpha3Code": "CMR",
+    "nativeName": "Cameroon"
+  },
+  {
+    "currencies": [
+      {
+        "code": "CVE",
+        "name": "Cape Verdean escudo",
+        "symbol": "Esc"
+      }
+    ],
+    "name": "Cabo Verde",
+    "topLevelDomain": [ ".cv" ],
+    "alpha2Code": "CV",
+    "alpha3Code": "CPV",
+    "nativeName": "Cabo Verde"
+  },
+  {
+    "currencies": [
+      {
+        "code": "XAF",
+        "name": "Central African CFA franc",
+        "symbol": "Fr"
+      }
+    ],
+    "name": "Central African Republic",
+    "topLevelDomain": [ ".cf" ],
+    "alpha2Code": "CF",
+    "alpha3Code": "CAF",
+    "nativeName": "Ködörösêse tî Bêafrîka"
+  },
+  {
+    "currencies": [
+      {
+        "code": "XAF",
+        "name": "Central African CFA franc",
+        "symbol": "Fr"
+      }
+    ],
+    "name": "Chad",
+    "topLevelDomain": [ ".td" ],
+    "alpha2Code": "TD",
+    "alpha3Code": "TCD",
+    "nativeName": "Tchad"
+  },
+  {
+    "currencies": [
+      {
+        "code": "KMF",
+        "name": "Comorian franc",
+        "symbol": "Fr"
+      }
+    ],
+    "name": "Comoros",
+    "topLevelDomain": [ ".km" ],
+    "alpha2Code": "KM",
+    "alpha3Code": "COM",
+    "nativeName": "Komori"
+  },
+  {
+    "currencies": [
+      {
+        "code": "XAF",
+        "name": "Central African CFA franc",
+        "symbol": "Fr"
+      }
+    ],
+    "name": "Congo",
+    "topLevelDomain": [ ".cg" ],
+    "alpha2Code": "CG",
+    "alpha3Code": "COG",
+    "nativeName": "République du Congo"
+  },
+  {
+    "currencies": [
+      {
+        "code": "CDF",
+        "name": "Congolese franc",
+        "symbol": "Fr"
+      }
+    ],
+    "name": "Congo (Democratic Republic of the)",
+    "topLevelDomain": [ ".cd" ],
+    "alpha2Code": "CD",
+    "alpha3Code": "COD",
+    "nativeName": "République démocratique du Congo"
+  },
+  {
+    "currencies": [
+      {
+        "code": "DJF",
+        "name": "Djiboutian franc",
+        "symbol": "Fr"
+      }
+    ],
+    "name": "Djibouti",
+    "topLevelDomain": [ ".dj" ],
+    "alpha2Code": "DJ",
+    "alpha3Code": "DJI",
+    "nativeName": "Djibouti"
+  },
+  {
+    "currencies": [
+      {
+        "code": "EGP",
+        "name": "Egyptian pound",
+        "symbol": "£"
+      }
+    ],
+    "name": "Egypt",
+    "topLevelDomain": [ ".eg" ],
+    "alpha2Code": "EG",
+    "alpha3Code": "EGY",
+    "nativeName": "مصر‎"
+  },
+  {
+    "currencies": [
+      {
+        "code": "XAF",
+        "name": "Central African CFA franc",
+        "symbol": "Fr"
+      }
+    ],
+    "name": "Equatorial Guinea",
+    "topLevelDomain": [ ".gq" ],
+    "alpha2Code": "GQ",
+    "alpha3Code": "GNQ",
+    "nativeName": "Guinea Ecuatorial"
+  },
+  {
+    "currencies": [
+      {
+        "code": "ERN",
+        "name": "Eritrean nakfa",
+        "symbol": "Nfk"
+      }
+    ],
+    "name": "Eritrea",
+    "topLevelDomain": [ ".er" ],
+    "alpha2Code": "ER",
+    "alpha3Code": "ERI",
+    "nativeName": "ኤርትራ"
+  },
+  {
+    "currencies": [
+      {
+        "code": "ETB",
+        "name": "Ethiopian birr",
+        "symbol": "Br"
+      }
+    ],
+    "name": "Ethiopia",
+    "topLevelDomain": [ ".et" ],
+    "alpha2Code": "ET",
+    "alpha3Code": "ETH",
+    "nativeName": "ኢትዮጵያ"
+  },
+  {
+    "currencies": [
+      {
+        "code": "EUR",
+        "name": "Euro",
+        "symbol": "€"
+      }
+    ],
+    "name": "French Southern Territories",
+    "topLevelDomain": [ ".tf" ],
+    "alpha2Code": "TF",
+    "alpha3Code": "ATF",
+    "nativeName": "Territoire des Terres australes et antarctiques françaises"
+  },
+  {
+    "currencies": [
+      {
+        "code": "XAF",
+        "name": "Central African CFA franc",
+        "symbol": "Fr"
+      }
+    ],
+    "name": "Gabon",
+    "topLevelDomain": [ ".ga" ],
+    "alpha2Code": "GA",
+    "alpha3Code": "GAB",
+    "nativeName": "Gabon"
+  },
+  {
+    "currencies": [
+      {
+        "code": "GMD",
+        "name": "Gambian dalasi",
+        "symbol": "D"
+      }
+    ],
+    "name": "Gambia",
+    "topLevelDomain": [ ".gm" ],
+    "alpha2Code": "GM",
+    "alpha3Code": "GMB",
+    "nativeName": "Gambia"
+  },
+  {
+    "currencies": [
+      {
+        "code": "GHS",
+        "name": "Ghanaian cedi",
+        "symbol": "₵"
+      }
+    ],
+    "name": "Ghana",
+    "topLevelDomain": [ ".gh" ],
+    "alpha2Code": "GH",
+    "alpha3Code": "GHA",
+    "nativeName": "Ghana"
+  },
+  {
+    "currencies": [
+      {
+        "code": "GNF",
+        "name": "Guinean franc",
+        "symbol": "Fr"
+      }
+    ],
+    "name": "Guinea",
+    "topLevelDomain": [ ".gn" ],
+    "alpha2Code": "GN",
+    "alpha3Code": "GIN",
+    "nativeName": "Guinée"
+  },
+  {
+    "currencies": [
+      {
+        "code": "XOF",
+        "name": "West African CFA franc",
+        "symbol": "Fr"
+      }
+    ],
+    "name": "Guinea-Bissau",
+    "topLevelDomain": [ ".gw" ],
+    "alpha2Code": "GW",
+    "alpha3Code": "GNB",
+    "nativeName": "Guiné-Bissau"
+  },
+  {
+    "currencies": [
+      {
+        "code": "XOF",
+        "name": "West African CFA franc",
+        "symbol": "Fr"
+      }
+    ],
+    "name": "Côte d'Ivoire",
+    "topLevelDomain": [ ".ci" ],
+    "alpha2Code": "CI",
+    "alpha3Code": "CIV",
+    "nativeName": "Côte d'Ivoire"
+  },
+  {
+    "currencies": [
+      {
+        "code": "KES",
+        "name": "Kenyan shilling",
+        "symbol": "Sh"
+      }
+    ],
+    "name": "Kenya",
+    "topLevelDomain": [ ".ke" ],
+    "alpha2Code": "KE",
+    "alpha3Code": "KEN",
+    "nativeName": "Kenya"
+  },
+  {
+    "currencies": [
+      {
+        "code": "LSL",
+        "name": "Lesotho loti",
+        "symbol": "L"
+      },
+      {
+        "code": "ZAR",
+        "name": "South African rand",
+        "symbol": "R"
+      }
+    ],
+    "name": "Lesotho",
+    "topLevelDomain": [ ".ls" ],
+    "alpha2Code": "LS",
+    "alpha3Code": "LSO",
+    "nativeName": "Lesotho"
+  },
+  {
+    "currencies": [
+      {
+        "code": "LRD",
+        "name": "Liberian dollar",
+        "symbol": "$"
+      }
+    ],
+    "name": "Liberia",
+    "topLevelDomain": [ ".lr" ],
+    "alpha2Code": "LR",
+    "alpha3Code": "LBR",
+    "nativeName": "Liberia"
+  },
+  {
+    "currencies": [
+      {
+        "code": "LYD",
+        "name": "Libyan dinar",
+        "symbol": "ل.د"
+      }
+    ],
+    "name": "Libya",
+    "topLevelDomain": [ ".ly" ],
+    "alpha2Code": "LY",
+    "alpha3Code": "LBY",
+    "nativeName": "‏ليبيا"
+  },
+  {
+    "currencies": [
+      {
+        "code": "MGA",
+        "name": "Malagasy ariary",
+        "symbol": "Ar"
+      }
+    ],
+    "name": "Madagascar",
+    "topLevelDomain": [ ".mg" ],
+    "alpha2Code": "MG",
+    "alpha3Code": "MDG",
+    "nativeName": "Madagasikara"
+  },
+  {
+    "currencies": [
+      {
+        "code": "MWK",
+        "name": "Malawian kwacha",
+        "symbol": "MK"
+      }
+    ],
+    "name": "Malawi",
+    "topLevelDomain": [ ".mw" ],
+    "alpha2Code": "MW",
+    "alpha3Code": "MWI",
+    "nativeName": "Malawi"
+  },
+  {
+    "currencies": [
+      {
+        "code": "XOF",
+        "name": "West African CFA franc",
+        "symbol": "Fr"
+      }
+    ],
+    "name": "Mali",
+    "topLevelDomain": [ ".ml" ],
+    "alpha2Code": "ML",
+    "alpha3Code": "MLI",
+    "nativeName": "Mali"
+  },
+  {
+    "currencies": [
+      {
+        "code": "MRO",
+        "name": "Mauritanian ouguiya",
+        "symbol": "UM"
+      }
+    ],
+    "name": "Mauritania",
+    "topLevelDomain": [ ".mr" ],
+    "alpha2Code": "MR",
+    "alpha3Code": "MRT",
+    "nativeName": "موريتانيا"
+  },
+  {
+    "currencies": [
+      {
+        "code": "MUR",
+        "name": "Mauritian rupee",
+        "symbol": "₨"
+      }
+    ],
+    "name": "Mauritius",
+    "topLevelDomain": [ ".mu" ],
+    "alpha2Code": "MU",
+    "alpha3Code": "MUS",
+    "nativeName": "Maurice"
+  },
+  {
+    "currencies": [
+      {
+        "code": "EUR",
+        "name": "Euro",
+        "symbol": "€"
+      }
+    ],
+    "name": "Mayotte",
+    "topLevelDomain": [ ".yt" ],
+    "alpha2Code": "YT",
+    "alpha3Code": "MYT",
+    "nativeName": "Mayotte"
+  },
+  {
+    "currencies": [
+      {
+        "code": "MAD",
+        "name": "Moroccan dirham",
+        "symbol": "د.م."
+      }
+    ],
+    "name": "Morocco",
+    "topLevelDomain": [ ".ma" ],
+    "alpha2Code": "MA",
+    "alpha3Code": "MAR",
+    "nativeName": "المغرب"
+  },
+  {
+    "currencies": [
+      {
+        "code": "MZN",
+        "name": "Mozambican metical",
+        "symbol": "MT"
+      }
+    ],
+    "name": "Mozambique",
+    "topLevelDomain": [ ".mz" ],
+    "alpha2Code": "MZ",
+    "alpha3Code": "MOZ",
+    "nativeName": "Moçambique"
+  },
+  {
+    "currencies": [
+      {
+        "code": "NAD",
+        "name": "Namibian dollar",
+        "symbol": "$"
+      },
+      {
+        "code": "ZAR",
+        "name": "South African rand",
+        "symbol": "R"
+      }
+    ],
+    "name": "Namibia",
+    "topLevelDomain": [ ".na" ],
+    "alpha2Code": "NA",
+    "alpha3Code": "NAM",
+    "nativeName": "Namibia"
+  },
+  {
+    "currencies": [
+      {
+        "code": "XOF",
+        "name": "West African CFA franc",
+        "symbol": "Fr"
+      }
+    ],
+    "name": "Niger",
+    "topLevelDomain": [ ".ne" ],
+    "alpha2Code": "NE",
+    "alpha3Code": "NER",
+    "nativeName": "Niger"
+  },
+  {
+    "currencies": [
+      {
+        "code": "NGN",
+        "name": "Nigerian naira",
+        "symbol": "₦"
+      }
+    ],
+    "name": "Nigeria",
+    "topLevelDomain": [ ".ng" ],
+    "alpha2Code": "NG",
+    "alpha3Code": "NGA",
+    "nativeName": "Nigeria"
+  },
+  {
+    "currencies": [
+      {
+        "code": "EUR",
+        "name": "Euro",
+        "symbol": "€"
+      }
+    ],
+    "name": "Réunion",
+    "topLevelDomain": [ ".re" ],
+    "alpha2Code": "RE",
+    "alpha3Code": "REU",
+    "nativeName": "La Réunion"
+  },
+  {
+    "currencies": [
+      {
+        "code": "RWF",
+        "name": "Rwandan franc",
+        "symbol": "Fr"
+      }
+    ],
+    "name": "Rwanda",
+    "topLevelDomain": [ ".rw" ],
+    "alpha2Code": "RW",
+    "alpha3Code": "RWA",
+    "nativeName": "Rwanda"
+  },
+  {
+    "currencies": [
+      {
+        "code": "SHP",
+        "name": "Saint Helena pound",
+        "symbol": "£"
+      }
+    ],
+    "name": "Saint Helena, Ascension and Tristan da Cunha",
+    "topLevelDomain": [ ".sh" ],
+    "alpha2Code": "SH",
+    "alpha3Code": "SHN",
+    "nativeName": "Saint Helena"
+  },
+  {
+    "currencies": [
+      {
+        "code": "STD",
+        "name": "São Tomé and Príncipe dobra",
+        "symbol": "Db"
+      }
+    ],
+    "name": "Sao Tome and Principe",
+    "topLevelDomain": [ ".st" ],
+    "alpha2Code": "ST",
+    "alpha3Code": "STP",
+    "nativeName": "São Tomé e Príncipe"
+  },
+  {
+    "currencies": [
+      {
+        "code": "XOF",
+        "name": "West African CFA franc",
+        "symbol": "Fr"
+      }
+    ],
+    "name": "Senegal",
+    "topLevelDomain": [ ".sn" ],
+    "alpha2Code": "SN",
+    "alpha3Code": "SEN",
+    "nativeName": "Sénégal"
+  },
+  {
+    "currencies": [
+      {
+        "code": "SCR",
+        "name": "Seychellois rupee",
+        "symbol": "₨"
+      }
+    ],
+    "name": "Seychelles",
+    "topLevelDomain": [ ".sc" ],
+    "alpha2Code": "SC",
+    "alpha3Code": "SYC",
+    "nativeName": "Seychelles"
+  },
+  {
+    "currencies": [
+      {
+        "code": "SLL",
+        "name": "Sierra Leonean leone",
+        "symbol": "Le"
+      }
+    ],
+    "name": "Sierra Leone",
+    "topLevelDomain": [ ".sl" ],
+    "alpha2Code": "SL",
+    "alpha3Code": "SLE",
+    "nativeName": "Sierra Leone"
+  },
+  {
+    "currencies": [
+      {
+        "code": "SOS",
+        "name": "Somali shilling",
+        "symbol": "Sh"
+      }
+    ],
+    "name": "Somalia",
+    "topLevelDomain": [ ".so" ],
+    "alpha2Code": "SO",
+    "alpha3Code": "SOM",
+    "nativeName": "Soomaaliya"
+  },
+  {
+    "currencies": [
+      {
+        "code": "ZAR",
+        "name": "South African rand",
+        "symbol": "R"
+      }
+    ],
+    "name": "South Africa",
+    "topLevelDomain": [ ".za" ],
+    "alpha2Code": "ZA",
+    "alpha3Code": "ZAF",
+    "nativeName": "South Africa"
+  },
+  {
+    "currencies": [
+      {
+        "code": "SSP",
+        "name": "South Sudanese pound",
+        "symbol": "£"
+      }
+    ],
+    "name": "South Sudan",
+    "topLevelDomain": [ ".ss" ],
+    "alpha2Code": "SS",
+    "alpha3Code": "SSD",
+    "nativeName": "South Sudan"
+  },
+  {
+    "currencies": [
+      {
+        "code": "SDG",
+        "name": "Sudanese pound",
+        "symbol": "ج.س."
+      }
+    ],
+    "name": "Sudan",
+    "topLevelDomain": [ ".sd" ],
+    "alpha2Code": "SD",
+    "alpha3Code": "SDN",
+    "nativeName": "السودان"
+  },
+  {
+    "currencies": [
+      {
+        "code": "SZL",
+        "name": "Swazi lilangeni",
+        "symbol": "L"
+      }
+    ],
+    "name": "Swaziland",
+    "topLevelDomain": [ ".sz" ],
+    "alpha2Code": "SZ",
+    "alpha3Code": "SWZ",
+    "nativeName": "Swaziland"
+  },
+  {
+    "currencies": [
+      {
+        "code": "TZS",
+        "name": "Tanzanian shilling",
+        "symbol": "Sh"
+      }
+    ],
+    "name": "Tanzania, United Republic of",
+    "topLevelDomain": [ ".tz" ],
+    "alpha2Code": "TZ",
+    "alpha3Code": "TZA",
+    "nativeName": "Tanzania"
+  },
+  {
+    "currencies": [
+      {
+        "code": "XOF",
+        "name": "West African CFA franc",
+        "symbol": "Fr"
+      }
+    ],
+    "name": "Togo",
+    "topLevelDomain": [ ".tg" ],
+    "alpha2Code": "TG",
+    "alpha3Code": "TGO",
+    "nativeName": "Togo"
+  },
+  {
+    "currencies": [
+      {
+        "code": "TND",
+        "name": "Tunisian dinar",
+        "symbol": "د.ت"
+      }
+    ],
+    "name": "Tunisia",
+    "topLevelDomain": [ ".tn" ],
+    "alpha2Code": "TN",
+    "alpha3Code": "TUN",
+    "nativeName": "تونس"
+  },
+  {
+    "currencies": [
+      {
+        "code": "UGX",
+        "name": "Ugandan shilling",
+        "symbol": "Sh"
+      }
+    ],
+    "name": "Uganda",
+    "topLevelDomain": [ ".ug" ],
+    "alpha2Code": "UG",
+    "alpha3Code": "UGA",
+    "nativeName": "Uganda"
+  },
+  {
+    "currencies": [
+      {
+        "code": "MAD",
+        "name": "Moroccan dirham",
+        "symbol": "د.م."
+      },
+      {
+        "code": "DZD",
+        "name": "Algerian dinar",
+        "symbol": "د.ج"
+      }
+    ],
+    "name": "Western Sahara",
+    "topLevelDomain": [ ".eh" ],
+    "alpha2Code": "EH",
+    "alpha3Code": "ESH",
+    "nativeName": "الصحراء الغربية"
+  },
+  {
+    "currencies": [
+      {
+        "code": "ZMW",
+        "name": "Zambian kwacha",
+        "symbol": "ZK"
+      }
+    ],
+    "name": "Zambia",
+    "topLevelDomain": [ ".zm" ],
+    "alpha2Code": "ZM",
+    "alpha3Code": "ZMB",
+    "nativeName": "Zambia"
+  },
+  {
+    "currencies": [
+      {
+        "code": "BWP",
+        "name": "Botswana pula",
+        "symbol": "P"
+      },
+      {
+        "code": "GBP",
+        "name": "British pound",
+        "symbol": "£"
+      },
+      {
+        "code": "CNY",
+        "name": "Chinese yuan",
+        "symbol": "¥"
+      },
+      {
+        "code": "EUR",
+        "name": "Euro",
+        "symbol": "€"
+      },
+      {
+        "code": "INR",
+        "name": "Indian rupee",
+        "symbol": "₹"
+      },
+      {
+        "code": "JPY",
+        "name": "Japanese yen",
+        "symbol": "¥"
+      },
+      {
+        "code": "ZAR",
+        "name": "South African rand",
+        "symbol": "Rs"
+      },
+      {
+        "code": "USD",
+        "name": "United States dollar",
+        "symbol": "$"
+      },
+      { "code": "(none)" }
+    ],
+    "name": "Zimbabwe",
+    "topLevelDomain": [ ".zw" ],
+    "alpha2Code": "ZW",
+    "alpha3Code": "ZWE",
+    "nativeName": "Zimbabwe"
+  }
+]

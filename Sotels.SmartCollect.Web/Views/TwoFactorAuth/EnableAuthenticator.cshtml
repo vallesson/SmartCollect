@@ -1,0 +1,151 @@
+﻿@model Sotels.SmartCollect.Web.Models.Auth2FA.EnableAuthenticatorViewModel
+
+
+    <!--begin::Heading-->
+    <!--end::Heading-->
+    <!--begin::Description-->
+    <div class="text-gray-500 fw-bold fs-6 mb-10">
+        <p>
+            Téléchargez une application d'authentification à deux facteurs comme Microsoft Authenticator pour
+            <a href="https://go.microsoft.com/fwlink/?Linkid=825071" target="_blank" rel="noopener">Windows Phone</a>,
+            <a href="https://go.microsoft.com/fwlink/?Linkid=825072" target="_blank" rel="noopener">Android</a> et
+            <a href="https://go.microsoft.com/fwlink/?Linkid=825073" target="_blank" rel="noopener">iOS</a>
+        </p>
+
+        <!--begin::QR code image-->
+        <div class="pt-5 text-center">
+            <div class="row">
+                <div class="col-lg-4"></div>
+                <div class="col-lg-4">
+                    <div id="qrCode"></div>
+                </div>
+                <div class="col-lg-4"></div>
+            </div>
+            <!--end::QR code image-->
+        </div>
+        <p></p>
+        <!--end::Description-->
+        <!--begin::Notice-->
+        <div class="notice d-flex bg-light-warning rounded border-warning border border-dashed mb-10 p-6">
+            <!--begin::Icon-->
+            <!--begin::Svg Icon | path: icons/duotune/general/gen044.svg-->
+            <span class="svg-icon svg-icon-2tx svg-icon-warning me-4">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
+                    <rect opacity="0.3" x="2" y="2" width="20" height="20" rx="10" fill="black" />
+                    <rect x="11" y="14" width="7" height="2" rx="1" transform="rotate(-90 11 14)" fill="black" />
+                    <rect x="11" y="17" width="2" height="2" rx="1" transform="rotate(-90 11 17)" fill="black" />
+                </svg>
+            </span>
+            <!--end::Svg Icon-->
+            <!--end::Icon-->
+            <!--begin::Wrapper-->
+            <div class="d-flex flex-stack flex-grow-1">
+                <!--begin::Content-->
+                <div class="fw-bold">
+                    <div class="fs-6 text-gray-700">
+                        Une fois que vous avez scanné le code QR ou saisi la clé ci-dessus, votre application d'authentification à deux facteurs vous fournira un code unique. <br />
+                        Saisissez le code dans la boîte de confirmation ci-dessous.
+                    </div>
+                </div>
+                <!--end::Content-->
+            </div>
+            <!--end::Wrapper-->
+        </div>
+        <p></p>
+        <div class="row">
+            <div class="col-lg-3"></div>
+            <div class="col-lg-6">
+                <div class="form-group">
+                    <label class="control-label required" style="font-weight:bold">Code de vérification</label>
+                    <input asp-for="Code" class="form-control" id="code" />
+                    <input asp-for="SecretKey" hidden id="secretKey" />
+                    <input asp-for="AuthenticatorUri" hidden id="authenticatorUri" />
+                    <input asp-for="Username" hidden id="username" />
+                </div>
+            </div>
+            <div class="col-lg-3"></div>
+        </div>
+
+        <!--end::Notice-->
+        <!--begin::Form-->
+        <!--end::Form-->
+    </div>
+
+
+
+    <script src="~/js/qrcode.js"></script>
+
+    <script type="text/javascript">
+
+        function saveCreationChange() {
+            // console.log("eeeeeee");
+
+            var code = $('#code').val();
+            if (!code) {
+                Swal.fire("", "Saisir le code", "error"); return;
+            }
+            else {
+
+
+                $("#chargRecharg").show();
+
+
+                var data = {
+                    Code: $('#code').val(),
+                    SecretKey: $('#secretKey').val(),
+                    firstName: $('#firstName').val(),
+                    AuthenticatorUri: $('#authenticatorUri').val(),
+                    Username: $('#username').val()
+                };
+
+                $.ajax({
+                    url: '/TwoFactorAuth/EnableAuthention',
+                    type: 'POST',
+                    contentType: 'application/json', // Définir le type de contenu
+                    data: JSON.stringify(data), // Convertir les données en JSON
+                    success: function (result) {
+
+                        $("#chargRecharg").hide();
+                        if (!result.isSuccess) {
+                            Swal.fire("", result.errorMessage, "error");
+                        }
+                        else {
+                            $('#create_modal').modal('hide');
+                            Swal.fire("", "Effectué !!", "success");
+                        }
+
+                    },
+                    error: function (xhr, status, error) {
+                        console.error(xhr);
+                        $("#chargRecharg").hide();
+                        if (xhr.status == 0) {
+                            Swal.fire("Erreur !", "Network error", "error");
+                        }
+                        if (xhr.status == 400) {
+                            swal(error, xhr.responseText, "error");
+                        }
+                        else {
+                            var errorMessage = xhr.status + ': ' + xhr.statusText;
+                            Swal.fire("Erreur !", errorMessage, "error");
+
+                        }
+                    }
+                });
+
+            }
+
+
+        }
+
+
+
+
+        new QRCode(document.getElementById("qrCode"),
+            {
+                text: "@Html.Raw(Model.AuthenticatorUri)",
+                width: 150,
+                height: 150
+            });
+
+
+    </script>

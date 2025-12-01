@@ -1,0 +1,415 @@
+﻿
+@{
+    ViewData["Title"] = "Profils";
+    ViewData["child"] = "Liste des profils";
+}
+
+<div id="mymodal" class="modal fade" tabindex="-1" role="dialog" aria-labelledby="appModalLabel" aria-hidden="true"></div>
+<div id="mymodalagentVendors" class="modal  fade" role="dialog" aria-labelledby="appModalLabel" aria-hidden="true"></div>
+<div id="mymodalagentGamType" class="modal  fade" role="dialog" aria-labelledby="appModalLabel" aria-hidden="true"></div>
+<div id="mymodalagentcontact" class="modal  fade" role="dialog" aria-labelledby="appModalLabel" aria-hidden="true"></div>
+<div id="mymodalagentaccount" class="modal  fade" role="dialog" aria-labelledby="appModalLabel" aria-hidden="true"></div>
+<div id="mymodalagentCpte" class="modal  fade" role="dialog" aria-labelledby="appModalLabel" aria-hidden="true"></div>
+<div id="mymodalagentAddTPE" class="modal  fade" role="dialog" aria-labelledby="appModalLabel" aria-hidden="true"></div>
+<div class="modal fade" id="mydeletemodal" tabindex="-1" role="dialog" aria-labelledby="exampleModalCenterTitle" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="exampleModalLongTitle">Confirmation</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="alert alert-success" role="alert" id="success" style="display: none">
+                    <div class="alert-text">L'élément supprimez avec success !</div>
+                </div>
+                <div class="alert alert-danger" role="alert" id="danger" style="display: none">
+                    <div class="alert-text">Un problème est survenue !</div>
+                </div>
+                <p>Voulez-vous supprimer cet élément ?.</p>
+            </div>
+            <div class="modal-footer">
+                <button type="button" onclick="Delete()" class="btn btn-primary btn-sm">Confirmer</button>
+                <button type="button" class="btn btn-secondary btn-sm" data-dismiss="modal">Annuler</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+@* //********** Modal infos  *************************// *@
+<div class="modal fade" id="alert-modal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel"
+     aria-hidden="true" *ngIf="modal">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header" style="background-color: #ffa800; color:white">
+                <h5 class="modal-title" id="exampleModalLabel" style="text-align:center; color:white;padding-left: 190px;font-size: 16px; font-weight: bold;">Infos! </h5>
+                <div class="btn btn-sm btn-icon btn-active-color-white" data-bs-dismiss="modal">
+                    <!--begin::Svg Icon | path: icons/duotune/arrows/arr061.svg-->
+                    <span class="svg-icon svg-icon-1">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
+                            <rect opacity="0.5" x="6" y="17.3137" width="16" height="2" rx="1" transform="rotate(-45 6 17.3137)" fill="black" />
+                            <rect x="7.41422" y="6" width="16" height="2" rx="1" transform="rotate(45 7.41422 6)" fill="black" />
+                        </svg>
+                    </span>
+                    <!--end::Svg Icon-->
+                </div>
+            </div>
+            <div class="modal-body">
+                <h5 style=" text-align:center">Sélectionner un profile</h5>
+
+            </div>
+            <div class="modal-footer">
+                <a data-bs-dismiss="modal" class="btn btn-danger btn-sm btn btn-hover-scale me-5">
+                    <i class="fas fa-times fs-2 me-2"></i>Fermer
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+@* //********** Modal Delete confirm  *************************// *@
+<div class="modal fade" id="alert-modalConfirmdelete" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel"
+     aria-hidden="true" *ngIf="modal">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header" style="  background-color: #f64e60;  color: white">
+                <h5 class="modal-title" id="exampleModalLabel" style="text-align:center; color:white;padding-left: 190px;font-size: 16px; font-weight: bold;">Confirmation </h5>
+                <div class="btn btn-sm btn-icon btn-active-color-white" data-bs-dismiss="modal">
+                    <!--begin::Svg Icon | path: icons/duotune/arrows/arr061.svg-->
+                    <span class="svg-icon svg-icon-1">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
+                            <rect opacity="0.5" x="6" y="17.3137" width="16" height="2" rx="1" transform="rotate(-45 6 17.3137)" fill="black" />
+                            <rect x="7.41422" y="6" width="16" height="2" rx="1" transform="rotate(45 7.41422 6)" fill="black" />
+                        </svg>
+                    </span>
+                    <!--end::Svg Icon-->
+                </div>
+            </div>
+            <div class="modal-body">
+                <h5 style=" text-align:center">Voulez-vous supprimer</h5>
+
+            </div>
+            <div class="modal-footer">
+
+                <a onclick="onRemoveProfile()" class="btn btn-success btn-sm btn btn-hover-scale me-5">
+                    <i class="fas fa-times fs-2 me-2"></i>Confirmer
+                </a>
+                <a data-bs-dismiss="modal" class="btn btn-danger btn-sm btn btn-hover-scale me-5">
+                    <i class="fas fa-times fs-2 me-2"></i>Fermer
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="d-flex flex-column-fluid">
+    <div class="container">
+
+        <!--begin::Card-->
+        <div class="card card-custom gutter-b">
+            <div class="card-header flex-wrap py-3">
+                <div class="card-title">
+                    <h3 class="card-label">
+                        Profils
+                        <span class="d-block text-muted pt-2 font-size-sm"> </span>
+                    </h3>
+                </div>
+                <div class="card-toolbar">
+                    <!--begin::Dropdown-->
+                    <div class="dropdown dropdown-inline mr-2">                       
+                        <a onclick="onEditButtonClick()" class="btn btn-warning btn-sm btn btn-hover-scale me-5">
+                            <i class="fas fa-edit fs-2 me-2"></i>Gérer
+                        </a>
+                    </div>
+
+                    <div class="dropdown dropdown-inline mr-2">
+                        <a onclick="onAddClick()" class="btn btn-success btn-sm btn btn-hover-scale me-5">
+                            <i class="fas fa-plus fs-2 me-2"></i>Créer
+                        </a>
+
+                    </div>
+
+                    <div class="dropdown dropdown-inline mr-2">                  
+
+                        <a onclick="onEditNameClick()" class="btn btn-primary btn-sm btn btn-hover-scale me-5">
+                            <i class="fas fa-edit fs-2 me-2"></i>Editer
+                        </a>
+
+                    </div>
+
+                    @*<div class="dropdown dropdown-inline mr-2">
+                    <button type="button" onclick="confirmDelete()" class="btn btn-danger btn-shadow font-weight-bold mr-2 btn-sm">
+                    <span>
+                    <i class="la la-trash-o"></i>
+                    <span>@localizer["Supprimer"]</span>
+                    </span>
+                    </button>
+                    </div>*@
+                    <!--end::Dropdown-->
+                    <!--begin::Button-->
+                    <!--end::Button-->
+                </div>
+            </div>
+            <div class="card-body">
+                <div class="alert alert-primary" role="alert" id="loginExist" style="display: none">
+                    <div class="modal-body text-center">
+                        <div class="loader"></div>
+                        <div class="spinner-border text-primary" role="status">
+                            <span class="sr-only"></span>
+                        </div> Chargement en cours...
+                    </div>
+                </div>
+                <!--begin: Datatable-->
+                <table class="table table-row-bordered gy-5" id="userProfile_datatable">
+                    <thead>
+                        <tr class="fw-bold fs-6 text-muted">
+                            <th hidden="hidden"> </th>
+                            <th style="font-weight:bold">
+                               Nom
+                            </th>
+                        </tr>
+                    </thead>
+
+                </table>
+                <!--end: Datatable-->
+            </div>
+        </div>
+        <!--end::Card-->
+
+
+
+    </div>
+
+</div>
+
+<script src="~/js/jquery-3.7.1.js"></script>
+<script src="https://unpkg.com/sweetalert/dist/sweetalert.min.js"></script>
+<script src="~/lib/jquery-validation/dist/jquery.validate.min.js"></script>
+<script src="~/lib/jquery-validation-unobtrusive/jquery.validate.unobtrusive.min.js"></script>
+
+<script>
+    $(document).ready(function () {
+ 
+       $("#userProfile_datatable").DataTable({
+
+        responsive: !0,
+        responsive: true,
+        select: {
+            style: 'single'
+        },
+        dom: "<'row'<'col-sm-3'f><'col-sm-8'><'col-sm-1 text-right'B>>\n" + // Recherche à gauche, Bouton à droite
+            "<'row'<'col-sm-12'tr>>\n" +
+            "<'row'<'col-sm-5'i><'col-sm-7'p>>",
+        buttons: [],
+        language: {
+            decimal: ",",
+            thousands: ".",
+            info: "Affichage de _START_ à _END_ sur _TOTAL_ entrées",
+            infoEmpty: "Affichage de 0 à 0 sur 0 entrées",
+            infoFiltered: "(filtré de _MAX_ entrées au total)",
+            lengthMenu: "Afficher _MENU_ entrées",
+            loadingRecords: "Chargement...",
+            processing: "Traitement...",
+            search: "Rechercher:",
+            zeroRecords: "Aucun enregistrement trouvé",
+            paginate: {
+                first: "Premier",
+                last: "Dernier",
+                next: "Suivant",
+                previous: "Précédent"
+            },
+            aria: {
+                sortAscending: ": activer pour trier la colonne par ordre croissant",
+                sortDescending: ": activer pour trier la colonne par ordre décroissant"
+            }
+        },
+        ajax: "@Url.Action("GetProfiles", "UserProfiles")",
+        "columns": [
+            { "data": "id", visible: false },
+            { "data": "name" }
+        ]
+    });
+
+
+    });
+
+    function confirmDelete() {
+        var table = $('#userProfile_datatable').DataTable();
+        var profileId = table.cell('.selected', 0).data();
+
+        if (profileId == null) {
+
+            $('#alert-modal').modal('show');
+        } else {
+            $('#alert-modalConfirmdelete').modal('show');
+        }
+
+    }
+    function onRemoveProfile() {
+        var table = $('#userProfile_datatable').DataTable();
+        var profileId = table.cell('.selected', 0).data();
+
+        $.ajax({
+            type: "POST",
+            url: '@Url.Action("RemoveProfile", "UserProfiles")',
+            content: "application/json; charset=utf-8",
+            dataType: "json",
+            data: { profileId: profileId },
+            success: function (result) {
+                //var table = $('#userProfile_datatable').DataTable();
+                //table.clear();
+                //table.rows.add(result).draw();
+                window.setTimeout(window.location.href = "/UserProfiles/index");
+            },
+            error: function (xhr, status, error) {
+                console.error(xhr);
+                if (xhr.status == 0) {
+                    swal("Erreur !", "Network error", "error");
+                }
+                if (xhr.status == 400) {
+                    swal(error, xhr.responseText, "error");
+                }
+                else {
+                    swal(status, xhr.responseText, "error");
+                }
+            }
+        });
+
+    }
+    function onAddClick() {
+        $("#loginExist").show();
+        var url = '@Url.Action("Create")';
+        $.get(url,
+            function (result) {
+                $("#loginExist").hide();
+                $("#mymodal").html(result);
+                $('#mymodal').modal('show');
+            });
+    }
+
+    function onAccountClick() {
+        var table = $('#userProfile_datatable').DataTable();
+        var id = table.cell('.selected', 0).data();
+        var url = '@Url.Action("Details")';
+
+        if (id == null) {
+            $('#alert-modal').modal('show');
+            //   alert("Sélectionner l'userProfile.");
+        }
+        else {
+           
+            $("#loginExist").show();
+            $.get(url, { 'id': id },
+                function (result) {
+                    $("#loginExist").hide();
+                    $("#mymodal").html(result);
+                    $('#mymodal').modal({
+                        keyboard: true,
+                        backdrop: 'static',
+                    }, 'show');
+                }).always(function () {
+                    hideLoader();
+                });
+        }
+    }
+
+
+    function TPEAccount() {
+
+        try {
+            var table = $('#userProfile_datatable').DataTable();
+            var id = table.cell('.selected', 0).data();
+            var url = '@Url.Action("CreateTPEAccount", "userProfile")';
+
+            if (id == null) {
+                $('#alert-modal').modal('show');
+
+                // alert("Sélectionner l'userProfile.");
+            }
+            
+            $.get(url, { 'id': id },
+                function (result) {
+                    $("#mymodal").html(result);
+                    $('#mymodal').modal({
+                        keyboard: true,
+                        backdrop: 'static',
+                    }, 'show');
+                }).always(function () {
+                    hideLoader();
+                });
+        } catch (error) {
+            console.error(error);
+
+        }
+    }
+
+    function onEditButtonClick() {
+        var table = $('#userProfile_datatable').DataTable();
+        var id = table.cell('.selected', 0).data();
+        var url = '@Url.Action("Edit")/' + id;
+        var composant = "general";
+        if (id == null) {
+            $('#alert-modal').modal('show');
+            // alert("Sélectionner l'userProfile.");
+        }
+        else {
+            
+            var name = table.cell('.selected', 1).data();
+            url = url + "?name=" + name;
+            window.setTimeout(window.location.href = url, 5000);
+
+        }
+
+    }
+
+    function onEditNameClick() {
+        var table = $('#userProfile_datatable').DataTable();
+        var id = table.cell('.selected', 0).data();
+
+        var url = '@Url.Action("EditName", "UserProfiles")';
+        if (id == null) {
+            $('#alert-modal').modal('show'); return;
+        }
+        else {
+            $("#loginExist").show();
+            $.get(url, { 'id': id },
+                function (result) {                
+                    $("#loginExist").hide();
+                    $("#mymodal").html(result);
+                    $('#mymodal').modal('show');
+                });
+
+        }
+
+    }
+
+
+
+    function onDetailsClick() {
+        var table = $('#userProfile_datatable').DataTable();
+        var data = table.row({ selected: true }).data();
+        console.log(data);
+        var id = data['userProfileid'];
+        //alert(id);
+
+        if (typeof id !== 'undefined') {
+            var urltemplate = "@Url.Action("Details", "userProfile", new { @id = -1 })";
+            window.location = urltemplate.replace(-1, id);
+        }
+
+
+    }
+
+
+
+    function onDeleteClick() {
+        var table = $('#userProfile_datatable').DataTable();
+        var data = table.row('.selected').data();
+        console.log(data);
+        var idrow = data['userProfileid'];
+        alert(idrow);
+
+    }
+
+
+</script>

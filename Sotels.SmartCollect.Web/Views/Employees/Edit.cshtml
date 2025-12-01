@@ -1,0 +1,188 @@
+﻿@model Sotels.SmartCollect.Web.Models.EmployeeModel
+
+    <script src="~/lib/jquery-validation/dist/jquery.validate.min.js"></script>
+    <script src="~/lib/jquery-validation-unobtrusive/jquery.validate.unobtrusive.min.js"></script>
+    <script src="https://unpkg.com/sweetalert/dist/sweetalert.min.js"></script>
+
+<form class="kt-form kt-form--label-right" id="employ_form">
+    @Html.AntiForgeryToken()
+    <div class="alert alert-success" role="alert" id="success" style="display: none">
+        <div class="alert-text">L'enregistrement effectué avec success !</div>
+    </div>
+    <div class="alert alert-danger" role="alert" id="danger" style="display: none">
+        <div class="alert-text">Un problème est survenue !</div>
+    </div>
+    <div class="modal-dialog modal-lg modal-dialog-centered" role="document">
+        <div class="modal-content">
+            <div class="modal-header bg-darkblue" style="background-color: @ViewBag.ModalHeaderColor">
+                <h5 class="modal-title" id="exampleModalLabel" style=" color:white">Gestion</h5>
+                <div class="btn btn-sm btn-icon btn-active-color-white" onclick="CloseEditModal()">
+                    <!--begin::Svg Icon | path: icons/duotune/arrows/arr061.svg-->
+                    <span class="svg-icon svg-icon-1">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
+                            <rect opacity="0.5" x="6" y="17.3137" width="16" height="2" rx="1" transform="rotate(-45 6 17.3137)" fill="black" />
+                            <rect x="7.41422" y="6" width="16" height="2" rx="1" transform="rotate(45 7.41422 6)" fill="black" />
+                        </svg>
+                    </span>
+                    <!--end::Svg Icon-->
+                </div>
+            </div>
+            <div class="modal-body">              
+
+                <div class="d-flex flex-column flex-row-fluid gap-7 gap-lg-10">
+                    <!--begin:::Tabs-->
+                    <ul class="nav nav-custom nav-tabs nav-line-tabs nav-line-tabs-2x border-0 fs-4 fw-bold mb-n2">
+                        <!--begin:::Tab item-->
+                        <li class="nav-item">
+                            <a class="nav-link text-active-primary pb-4 active" data-bs-toggle="tab" href="#infos_gle">Infos générales</a>
+                        </li>
+                        <!--end:::Tab item-->
+                        <!--begin:::Tab item-->
+                        <li class="nav-item">
+                            <a class="nav-link text-active-primary pb-4" data-bs-toggle="tab" href="#user_account">Compte utilisateur</a>
+                        </li>
+                        <!--end:::Tab item-->
+                        <!--begin:::Tab item-->
+                        <li class="nav-item">
+                            <a class="nav-link text-active-primary pb-4" data-bs-toggle="tab" href="#user_role">Rôles</a>
+                        </li>
+                        <!--end:::Tab item-->
+
+
+                    </ul>
+                    <!--end:::Tabs-->
+                    <!--begin::Tab content-->
+                    <p></p>
+                    <div class="tab-content">
+                        <!--begin::Tab pane-->
+                        <div class="tab-pane fade active show" id="infos_gle" role="tab-panel">
+                            <div class="d-flex flex-column gap-7 gap-lg-10">
+                                <!--begin::Card-->
+                                <div class="card card-custom gutter-b">
+                                    <div class="alert alert-primary" role="alert" id="addchargeid" style="display: none">
+                                        <div class="modal-body text-center">
+                                            <div class="loader"></div>
+                                            <div class="spinner-border text-primary" role="status">
+                                                <span class="sr-only"></span>
+                                            </div> Chargement en cours...
+                                        </div>
+                                    </div>
+
+                                    <partial name="_PartialForm" model="Model" />
+                                </div>
+                                <!--end::Card-->
+
+                            </div>
+                        </div>
+                        <!--end::Tab pane-->
+                        <!--begin::Tab pane-->
+                        <div class="tab-pane fade" id="user_account" role="tab-panel">
+                            <div class="d-flex flex-column gap-7 gap-lg-10">
+                                <!--begin::Card-->
+                                <div class="card card-custom gutter-b">
+                                    <partial name="_EmployeeUserAccount" />
+                                </div>
+                                <!--end::Card-->
+                            </div>
+                        </div>
+
+                        <!--begin::Tab pane-->
+                        <div class="tab-pane fade" id="user_role" role="tab-panel">
+                            <div class="d-flex flex-column gap-7 gap-lg-10">
+                                <!--begin::Card-->
+                                <div class="card card-custom gutter-b">
+                                    <partial name="RolesManager" model="Model" />
+                                </div>
+                                <!--end::Card-->
+                            </div>
+                        </div>
+
+                    </div>
+                    <!--end::Tab content-->
+
+                </div>
+            </div>
+            <div class="modal-footer">
+        
+                <a id="submit" class="btn btn-success btn-sm btn btn-hover-scale me-5">
+                    <i class="fas fa-save fs-2 me-2"></i>Enregistrer
+                </a>
+                <a onclick="CloseEditModal()" class="btn btn-danger btn-sm btn btn-hover-scale me-5">
+                    <i class="fas fa-times fs-2 me-2"></i>Fermer
+                </a>
+            </div>
+        </div>
+    </div>
+
+</form>
+
+<script src="~/lib/jquery-validation/dist/jquery.validate.min.js"></script>
+<script src="~/lib/jquery-validation-unobtrusive/jquery.validate.unobtrusive.min.js"></script>
+
+
+<script type="text/javascript">
+
+    function CloseEditModal() {
+        $("#mymodal").modal("hide");
+    }
+
+
+$(document).ready(function() {
+
+       
+
+    $("#submit").click(function(e) {
+        e.preventDefault();
+        var form = $("#employ_form");
+            // Effacer les messages d'erreur précédents
+            $('span.text-danger').text('');
+                $("#submit").attr('disabled', true);
+            $.ajax({
+                url: "@Url.Action("UpdateEmployee", "Employees")",
+                data: form.serialize(),
+                type: "POST",
+                success: function(result) {
+                   
+                    if (!result.isSuccess && result.errorCode == "420") {
+                        // Afficher les erreurs
+                        result.errors.forEach(function (error) {
+                            $('span[data-valmsg-for="' + error.propertyName + '"]').text(error.errorMessage);
+                        });
+                        $("#submit").attr('disabled', false);
+                    }
+                    else if (result.isSuccess) {
+                        var table = $('#employt_datatable').DataTable();
+                        table.clear();
+                        table.ajax.reload();
+                        $("#mymodal").modal("hide");
+                        Swal.fire("", "Modification effectuéée !!", "success");
+                    }
+                    else {
+                        $("#submit").attr('disabled', false);
+                        Swal.fire("", result.message, "error");
+
+                    }
+
+                },
+                error: function(xhr, status, error) {
+                    console.error(xhr);
+
+                    if (xhr.status == 0) {
+                        swal("Erreur !", "Network error", "error");
+                    }
+                    if (xhr.status == 400) {
+                        swal(error, xhr.responseText, "error");
+                    }
+                    else {
+                        var errorMessage = xhr.status + ': ' + xhr.statusText
+                        //swal(status, xhr.responseText, "error");
+                        swal("Erreur !", errorMessage, "error");
+
+                    }
+                }
+            });
+        
+    });
+
+});
+</script>

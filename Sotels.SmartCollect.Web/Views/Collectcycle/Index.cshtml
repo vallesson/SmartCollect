@@ -1,0 +1,322 @@
+﻿
+<div id="mymodal" class="modal fade" tabindex="-1" role="dialog" aria-labelledby="appModalLabel" aria-hidden="true"></div>
+<style>
+
+    .select2 {
+        width: 350px;
+    }
+</style>
+
+@* //********** Modal infos  *************************// *@
+<div class="modal fade" id="alert-modal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel"
+     aria-hidden="true" *ngIf="modal">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header" style="background-color: #ffa800; color:white">
+                <h5 class="modal-title" id="exampleModalLabel" style="text-align:center; color:white;padding-left: 190px;font-size: 16px; font-weight: bold;">Infos! </h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <h5 style=" text-align:center"> Sélectionner un élément</h5>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-sm btn-outline-danger" data-dismiss="modal"> Fermer </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="d-flex flex-column-fluid">
+    <div class="container">
+
+        <!--begin::Card-->
+        <div class="card card-custom gutter-b">
+            <div class="card-header flex-wrap py-3">
+                <div class="card-title">
+                    <h3 class="card-label">
+                        Les cycles
+                        <span class="d-block text-muted pt-2 font-size-sm"> </span>
+                    </h3>
+                </div>
+                <div class="card-toolbar">
+                    <!--begin::Dropdown-->
+                    <!--end::Dropdown-->
+                    <!--begin::Button-->
+                    <!--end::Button-->
+                </div>
+            </div>
+
+            <div class="card-body">
+
+
+                <div class="alert alert-primary" role="alert" id="loginExist" style="display: none">
+                    <div class="modal-body text-center">
+                        <div class="loader"></div>
+                        <div class="spinner-border text-primary" role="status">
+                            <span class="sr-only"></span>
+                        </div> Chargement en cours...
+                    </div>
+                </div>
+
+                <form>
+                    <div class="form-group row">
+                        <div class="col-lg-3">
+                            <div class="input-daterange input-group" style="align-items: center;">
+                                <div class="input-daterange input-group" id="kt_datepicker">
+                                    <input style="width: 90px;" class="form-control" id="datedebut" type="text" name="datedebut" placeholder="Date début" required />
+                                    &#160;&#160;
+                                    <input style="width: 90px;" class="form-control" id="datefin" type="text" name="datefin" placeholder="Date fin" required />
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-lg-3">
+                            <div class="input-daterange input-group" style="align-items: center;">
+                                <div class="input-daterange input-group" id="kt_datepicker">
+
+                                    <select class="form-select form-select-sm" id="combomembersid" data-control="select2" asp-items="ViewBag.Members">
+                                        <option selected value=null>Tous les adhérents</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-lg-2 ">
+                            <a id="searchcycles" class="btn btn-primary btn-sm btn btn-hover-scale me-5">
+                                <i class="bi bi-search fs-2"></i>Chercher
+                            </a>
+                        </div>
+
+                    </div>
+
+                </form>
+
+
+                <div class="separator border-primary border-3 my-10"></div>
+                <!--begin: Datatable-->
+                <table class="table table-row-bordered gy-5" id="cycle_table">
+                    <thead>
+                        <tr class="fw-bold fs-6 text-muted">
+                            <th hidden></th>
+                            <th>  Date souscription </th>
+                            <th>  Adhérent  </th>
+                            @*  <th>  Type  </th> *@
+                            <th>Nom</th>
+                            <th>Statut</th>
+                        </tr>
+                    </thead>
+
+                </table>
+                <!--end: Datatable-->
+            </div>
+        </div>
+        <!--end::Card-->
+
+    </div>
+</div>
+
+
+<script src="~/js/jquery-3.7.1.js"></script>
+<script src="~/lib/jquery-validation/dist/jquery.validate.min.js"></script>
+<script src="~/lib/jquery-validation-unobtrusive/jquery.validate.unobtrusive.min.js"></script>
+<script src="https://unpkg.com/sweetalert/dist/sweetalert.min.js"></script>
+
+
+<script>
+
+
+
+    $(document).ready(function () {
+
+        $("#details").click(function (e) {
+
+
+            var table = $('#cycle_table').DataTable();
+            var id = table.cell('.selected', 0).data();
+            var url = '@Url.Action("Details", "Collectcycle")';
+
+            if (id == null) {
+                $('#alert-modal').modal('show'); return;
+            }
+            else {
+                $("#loginExist").show();
+                $.get(url, { 'id': id },
+                    function (result) {
+                        $("#loginExist").hide();
+                        $("#mymodal").html(result);
+                        $('#mymodal').modal({
+                            keyboard: true,
+                            backdrop: 'static',
+                        }, 'show');
+                    }).always(function () {
+                        //hideLoader();
+                    });
+            }
+        });
+
+
+
+      $('#combomembersid').select2({
+            placeholder: "Tous les adhérents",
+            allowClear: true
+      });
+
+
+
+        //  bindDatatable();  // ********************* Fonction pour le DataTable **************************
+        $("#cycle_table").DataTable({
+
+            responsive: !0,
+            responsive: true,
+            // searching: false,
+            "order": [[1, "desc"]],
+            select: {
+                style: 'single'
+            },
+            //columnDefs: [
+            //    { "targets": 2, "className": "text-right" },
+            //    { "targets": 3, "className": "text-right" }
+            //],
+            dom: "<'row'<'col-sm-3'f><'col-sm-8'><'col-sm-1 text-right'B>>\n" + // Recherche à gauche, Bouton à droite
+                "<'row'<'col-sm-12'tr>>\n" +
+                "<'row'<'col-sm-5'i><'col-sm-7'p>>",
+            buttons: [],
+            language: {
+                decimal: ",",
+                thousands: ".",
+                info: "Affichage de _START_ à _END_ sur _TOTAL_ entrées",
+                infoEmpty: "Affichage de 0 à 0 sur 0 entrées",
+                infoFiltered: "(filtré de _MAX_ entrées au total)",
+                lengthMenu: "Afficher _MENU_ entrées",
+                loadingRecords: "Chargement...",
+                processing: "Traitement...",
+                search: "Rechercher:",
+                zeroRecords: "Aucun enregistrement trouvé",
+                paginate: {
+                    first: "Premier",
+                    last: "Dernier",
+                    next: "Suivant",
+                    previous: "Précédent"
+                },
+                aria: {
+                    sortAscending: ": activer pour trier la colonne par ordre croissant",
+                    sortDescending: ": activer pour trier la colonne par ordre décroissant"
+                }
+            },
+
+                                        //************* Url.Action("Fonction","Controller") *****//
+    @*ajax: "@Url.Action("AllTransaction1111111", "Transactions")",*@
+            "columns": [
+            { "data": "collectcycleid", "visible": false },
+            { "data": "cyclesubscriptiondateString" },
+            { "data": "memberName" },
+            // { "data": "type" },
+            { "data": "name" },
+            {
+                "data": "statut",
+                "render": function (data, type, full, meta) {
+                    var statusTransact = {
+                        'En cours': { "title": "En cours", "state": "warning" },
+                        'Fermé': { "title": "Fermé", "state": "danger" }
+                    };
+                    if (typeof statusTransact[data] === 'undefined') {
+                        return data;
+                    }
+                    return '<span class="ms-2 badge badge-light-' + statusTransact[data]['state'] + ' fw-bold">' + statusTransact[data]['title'] + '</span>';
+                }
+
+            }
+
+
+
+
+        ]
+           });
+
+
+
+    $("#searchcycles").click(function (e) {
+        e.preventDefault();
+        var memberid = $('#combomembersid').val();
+        var datedebut = $('#datedebut').val();
+        var datefin = $('#datefin').val();
+        $("#loginExist").show();
+
+        $.ajax({
+            url: "@Url.Action("SearchCollectCycles", "Collectcycle")",
+            content: "application/json; charset=utf-8",
+            dataType: "json",
+            data: { memberid: memberid, datedebut: datedebut, datefin: datefin },
+            type: "POST",
+            success: function (result) {
+                $("#loginExist").hide();
+                //  console.log(result);
+                var table = $('#cycle_table').DataTable();
+                table.clear();
+                table.rows.add(result).draw();
+            },
+            error: function (xhr, status, error) {
+                if (xhr.status == 0) {
+                    swal("Erreur !", "Network error", "error");
+                }
+                if (xhr.status == 400) {
+                    swal(error, xhr.responseText, "error");
+                }
+                else {
+                    var errorMessage = xhr.status + ': ' + xhr.statusText
+                    //swal(status, xhr.responseText, "error");
+                    swal("Erreur !", errorMessage, "error");
+
+                }
+            }
+        }).always(function () {
+        });
+
+    });
+        });
+
+
+</script>
+<script>
+    $(document).ready(function () {
+
+        $("#datedebut").daterangepicker({
+            singleDatePicker: true,
+            showDropdowns: true,
+            minYear: 2022,
+            maxYear: parseInt(moment().format("YYYY"), 10) + 10,
+            autoApply: true, // Fermeture automatique après sélection
+            locale: {
+                format: 'DD/MM/YYYY',
+                daysOfWeek: ["Di", "Lu", "Ma", "Me", "Je", "Ve", "Sa"],
+                monthNames: [
+                    "Janvier", "Février", "Mars", "Avril", "Mai", "Juin",
+                    "Juillet", "Août", "Septembre", "Octobre", "Novembre", "Décembre"
+                ],
+                firstDay: 1 // Lundi comme premier jour de la semaine
+            }
+        }
+        );
+
+        $("#datefin").daterangepicker({
+            singleDatePicker: true,
+            showDropdowns: true,
+            minYear: 2022,
+            maxYear: parseInt(moment().format("YYYY"), 10) + 10,
+            autoApply: true, // Fermeture automatique après sélection
+            locale: {
+                format: 'DD/MM/YYYY',
+                daysOfWeek: ["Di", "Lu", "Ma", "Me", "Je", "Ve", "Sa"],
+                monthNames: [
+                    "Janvier", "Février", "Mars", "Avril", "Mai", "Juin",
+                    "Juillet", "Août", "Septembre", "Octobre", "Novembre", "Décembre"
+                ],
+                firstDay: 1 // Lundi comme premier jour de la semaine
+            }
+        }
+        );
+
+    });
+</script>

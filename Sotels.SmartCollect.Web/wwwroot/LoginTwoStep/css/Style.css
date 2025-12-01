@@ -1,0 +1,89 @@
+﻿/* Style de la page */
+/*body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background-color: #0e356f;
+}*/
+
+/* Conteneur du formulaire OTP */
+.otp-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+    padding: 20px;
+    width: 700px;
+    background-color: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0px 4px 12px rgb(0 0 0 / 20%);
+}
+
+/* Style du titre */
+.otp-title {
+    font-size: 24px;
+    font-weight: bold;
+    color: #4f4f4f;
+    margin-bottom: 10px;
+    text-align: center;
+}
+
+/* Style des champs d'entrée OTP */
+.otp-input {
+    width: 60px;
+    height: 60px;
+    text-align: center;
+    font-size: 24px;
+    border: 2px solid #cbcbcb;
+    border-radius: 100px;
+    padding: 20px 20px;
+    transition: border-color 0.3s;
+}
+
+    .otp-input:focus {
+        outline: none;
+        border-color: deepskyblue;
+    }
+
+    .otp-input.green-border {
+        border-color: #38bd38; /* Bordure verte */
+        box-shadow: 0px 4px 12px #00b771;
+    }
+
+
+/* Style du bouton de validation */
+.otp-button {
+    padding: 10px 20px;
+    font-size: 18px;
+    color: white;
+    background-color: #00b771;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+    .otp-button:disabled {
+        background-color: #999999;
+        cursor: not-allowed;
+    }
+/* Spinner blanc pour le bouton */
+.spinner {
+    width: 20px;
+    height: 20px;
+    border: 3px solid rgba(255, 255, 255, 0.3);
+    border-top-color: white;
+    border-radius: 50%;
+    animation: spin 0.7s linear infinite;
+    margin-left: 10px;
+}
+
+/* Animation pour le spinner */
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}

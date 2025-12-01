@@ -1,0 +1,160 @@
+﻿@model Collector
+
+<form class="kt-form kt-form--label-right" id="tpe_form">
+    @Html.AntiForgeryToken()
+    <div class="modal fade show" id="m_modal_1" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" style="display: block;">
+        <div class="modal-dialog modal-lg" role="document">
+            <div class="modal-content">
+                <div class="modal-header bg-darkblue" style="background-color: @ViewBag.ModalHeaderColor">
+                    <h5 class="modal-title" id="exampleModalLabel" style=" color:white">Nouveau collecteur </h5>
+                    <div class="btn btn-sm btn-icon btn-active-color-white" onclick="CloseAddModal()">
+                        <!--begin::Svg Icon | path: icons/duotune/arrows/arr061.svg-->
+                        <span class="svg-icon svg-icon-1">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
+                                <rect opacity="0.5" x="6" y="17.3137" width="16" height="2" rx="1" transform="rotate(-45 6 17.3137)" fill="black" />
+                                <rect x="7.41422" y="6" width="16" height="2" rx="1" transform="rotate(45 7.41422 6)" fill="black" />
+                            </svg>
+                        </span>
+                        <!--end::Svg Icon-->
+                    </div>
+                </div>
+                <div class="modal-body">
+                    @if (ViewBag.Message == null)
+                    {
+                        <div class="alert alert-primary" role="alert" id="chargadd" style="display: none">
+                            <div class="modal-body text-center">
+                                <div class="loader"></div>
+                                <div class="spinner-border text-primary" role="status">
+                                    <span class="sr-only"></span>
+                                </div> Chargement en cours...
+                            </div>
+                        </div>
+                        <partial name="_CreatePartial" model="Model" view-data="ViewData" />
+                    }
+                    else
+                    {
+                        <div class="alert alert-danger" role="alert" id="danger" style="display: none">
+                            <div class="alert-text">@ViewBag.Message</div>
+                        </div>
+                    }
+                   
+                </div>
+                <div class="modal-footer">
+
+                    <a id="submitcoll" class="btn btn-success btn-sm btn btn-hover-scale me-5">
+                        <i class="fas fa-save fs-2 me-2"></i>Enregistrer
+                    </a>
+                    <a onclick="CloseAddModal()" class="btn btn-danger btn-sm btn btn-hover-scale me-5">
+                        <i class="fas fa-times fs-2 me-2"></i>Fermer
+                    </a>
+
+                </div>
+            </div>
+        </div>
+    </div>
+</form>
+
+<script src="~/lib/jquery-validation/dist/jquery.validate.min.js"></script>
+<script src="~/lib/jquery-validation-unobtrusive/jquery.validate.unobtrusive.min.js"></script>
+<script src="https://unpkg.com/sweetalert/dist/sweetalert.min.js"></script>
+
+<script type="text/javascript">
+
+    function CloseAddModal() {
+        $("#mymodal").modal("hide");
+    }
+        $(document).ready(function () {
+            //demo1();
+
+
+
+        $("#submitcoll").click(function () {
+            var form = $("#tpe_form");
+            var agency = $("#comboboxAgencyId").val();
+
+            // Effacer les messages d'erreur précédents
+            $('span.text-danger').text('');
+                    $("#chargadd").show();
+                    var formData = new FormData();
+
+                    var comfix = document.getElementById("commissioIsfix").checked;
+                    var amoutcomm = 0;
+                    var ratecomm = 0;
+                    if (comfix) {
+                        amoutcomm = parseInt($("#commissionAmount").val());
+                    } else {
+                        ratecomm = parseInt($("#rateCommission").val());
+                    }
+
+                    var oStudent = {
+
+                        Collectorid: $("#collectorid").val(),
+                        Collectorcode: $("#collectorcode").val(),
+                        Contactpersonlastname: $("#contactpersonlastname").val(),
+                        Contactpersonfirstname: $("#contactpersonfirstname").val(),
+                        Gendercode: $("#gendid").val(),
+                        Localisation: $("#location").val(),
+                        Tel1: $("#tel1").val(),
+                        Agencyid: $("#comboboxAgencyId").val(),
+                        Login: $("#login").val(),
+                        CommissioIsfix: document.getElementById("commissioIsfix").checked,
+                        Tel2: $("#tel2").val(),
+                        RateCommission: ratecomm,
+                        Email: $("#email").val(),
+                        Ididentity: $("#ididentity").val(),
+                        Localisation: $("#localisation").val(),
+                        Password: $("#password").val(),
+                        CommissionAmount: amoutcomm,
+                        // Isactive: document.getElementById("isactive").checked,
+                        Maxallowedamountperday: $("#amountid").val()
+                    };
+
+
+                    formData.append("collector", JSON.stringify(oStudent));
+                    $.ajax({
+                        type: "POST",
+                        url: "/Collectors/CreateCollector",
+                        data: formData,
+                        processData: false,
+                        contentType: false,
+                        success: function (result) {
+                            $("#chargadd").hide();
+                    if (!result.isSuccess && result.errorCode == "420") {
+                        // Afficher les erreurs
+                        result.errors.forEach(function (error) {
+                            $('span[data-valmsg-for="' + error.propertyName + '"]').text(error.errorMessage);
+                        });
+                    }
+                    else if (result.isSuccess) {
+                        $("#mymodal").modal("hide");
+                        Swal.fire('', 'Enregistré !!', "success");
+                        var table = $("#Collector_datatable").DataTable();
+                        table.ajax.reload();
+                    }
+                    else {
+                        Swal.fire("", result.message, "error");
+
+                    }
+
+                        },
+                        error: function (jqXhr, textStatus, errorMessage) {
+                            console.debug(jqXhr);
+                            $("#chargadd").hide();
+                            swal(textStatus, jqXhr.responseText, "error");
+                        }
+                    }).always(function () {
+                        // hideLoader("form .modal-dialog");
+                    });
+
+                
+            
+            
+
+        });
+
+        $('#gendid').select2({
+            placeholder: "Sélectionner",
+        });
+
+    });
+</script>

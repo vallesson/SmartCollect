@@ -1,0 +1,108 @@
+﻿@page
+@model LoginTwoStepModel
+@{
+    Layout = null;
+}
+
+
+<!--===============================================================================================-->
+<link rel="stylesheet" type="text/css" href="~/LoginPage/vendor/bootstrap/css/bootstrap.min.css">
+<!--===============================================================================================-->
+<link rel="stylesheet" type="text/css" href="~/LoginPage/fonts/font-awesome-4.7.0/css/font-awesome.min.css">
+<!--===============================================================================================-->
+<link rel="stylesheet" type="text/css" href="~/LoginPage/fonts/Linearicons-Free-v1.0.0/icon-font.min.css">
+<!--===============================================================================================-->
+<link rel="stylesheet" type="text/css" href="~/LoginPage/vendor/animate/animate.css">
+<!--===============================================================================================-->
+<link rel="stylesheet" type="text/css" href="~/LoginPage/vendor/css-hamburgers/hamburgers.min.css">
+<!--===============================================================================================-->
+<link rel="stylesheet" type="text/css" href="~/LoginPage/vendor/animsition/css/animsition.min.css">
+<!--===============================================================================================-->
+<link rel="stylesheet" type="text/css" href="~/LoginPage/vendor/select2/select2.min.css">
+<!--===============================================================================================-->
+<link rel="stylesheet" type="text/css" href="~/LoginPage/vendor/daterangepicker/daterangepicker.css">
+<!--===============================================================================================-->
+<link rel="stylesheet" type="text/css" href="~/LoginPage/css/util.css">
+<link rel="stylesheet" type="text/css" href="~/LoginPage/css/main.css">
+<!--===============================================================================================-->
+
+<link href="~/assets_dotNet8/plugins/global/plugins.bundle.css" rel="stylesheet" />
+<link href="~/assets_dotNet8/css/style.bundle.css" rel="stylesheet" type="text/css" />
+
+
+
+
+<style>
+    .login100-form {
+        width: 100%;
+        border-radius: 10px;
+        background-color: #fff;
+        padding: 40px;
+    }
+
+    .wrap-login100 {
+        width: 500px;
+        border-radius: 10px;
+        overflow: hidden;
+        background: transparent;
+    }
+</style>
+
+<div class="limiter">
+    <div class="container-login100" style="background-image: url('@Url.Content("~/LoginPage/images/bg-01.jpg")')">
+        <div class="wrap-login100 p-t-30 p-b-50">
+
+            <form method="post" class="login100-form validate-form p-b-33 p-t-5">
+                <span style="color:black" class="login100-form-title p-b-41">
+
+                    <h2 class="otp-title">Vérification OTP</h2> <!-- Titre ajouté ici -->
+
+                </span>
+                <p style="color: #5f5f5f;">Veuillez saisir le code de validation à deux facteurs de votre application Authenticator.</p>
+
+
+
+                <div class="container-login100-form-btn m-t-32">
+                    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+                </div>
+
+                <div class="wrap-input100 validate-input" data-validate="Entrer le code ">
+                    <input asp-for="Username" hidden name="username" />
+                    <input asp-for="Password" hidden name="password" />
+                    <input asp-for="Code" type="hidden" name="OTP" id="otp-hidden" />
+
+                    <div class="otp-inputs">
+                        <input maxlength="1" class="otp-input" id="otp-1" autofocus asp-for="Otp1" />
+                        <input maxlength="1" class="otp-input" id="otp-2" asp-for="Otp2" />
+                        <input maxlength="1" class="otp-input" id="otp-3" asp-for="Otp3" />
+                        <input maxlength="1" class="otp-input" id="otp-4" asp-for="Otp4" />
+                        <input maxlength="1" class="otp-input" id="otp-5" asp-for="Otp5" />
+                        <input maxlength="1" class="otp-input" id="otp-6" asp-for="Otp6" />
+
+                    </div>
+                    <p></p>
+
+                </div>
+
+
+
+                <div class="container-login100-form-btn m-t-32">
+                    <button class="otp-button " type="submit" id="validate-btn" disabled>
+                        Valider
+                        <span class="spinner" id="spinner" style="display: none;"></span>
+                    </button>
+
+                </div>
+
+            </form>
+        </div>
+    </div>
+</div>
+
+
+
+<script src="~/js/jquery-3.7.1.js"></script>
+<link href="~/LoginTwoStep/css/Style.css" rel="stylesheet" />
+<script src="~/LoginTwoStep/js/loginTwoStep.js"></script>
+
